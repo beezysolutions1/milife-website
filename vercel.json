@@ -579,11 +579,19 @@
    "destination": "/treatments.html"
   },
   {
-   "source": "/(en|ar)/(.*/)?images/(.*)",
+   "source": "/(en|ar)/images/(.*)",
+   "destination": "/images/$2"
+  },
+  {
+   "source": "/(en|ar)/([A-Za-z0-9._-]+\\.(?:html|css|js|xml|txt))",
+   "destination": "/$2"
+  },
+  {
+   "source": "/(en|ar)/(.+)/images/(.*)",
    "destination": "/images/$3"
   },
   {
-   "source": "/(en|ar)/(.*/)?([A-Za-z0-9._-]+\\.(?:html|css|js|xml|txt))",
+   "source": "/(en|ar)/(.+)/([A-Za-z0-9._-]+\\.(?:html|css|js|xml|txt))",
    "destination": "/$3"
   }
  ],
