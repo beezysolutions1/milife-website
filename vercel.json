@@ -1,0 +1,642 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "trailingSlash": false,
+ "rewrites": [
+  {
+   "source": "/ar/about",
+   "destination": "/about-ar.html"
+  },
+  {
+   "source": "/en/about",
+   "destination": "/about.html"
+  },
+  {
+   "source": "/ar",
+   "destination": "/ar.html"
+  },
+  {
+   "source": "/ar/blog/advanced-rehabilitation-centre",
+   "destination": "/blog-advanced-rehabilitation-centre-ar.html"
+  },
+  {
+   "source": "/en/blog/advanced-rehabilitation-centre",
+   "destination": "/blog-advanced-rehabilitation-centre.html"
+  },
+  {
+   "source": "/ar/blog",
+   "destination": "/blog-ar.html"
+  },
+  {
+   "source": "/ar/blog/ayurveda-and-rehabilitation-services",
+   "destination": "/blog-ayurveda-and-rehabilitation-services-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurveda-and-rehabilitation-services",
+   "destination": "/blog-ayurveda-and-rehabilitation-services.html"
+  },
+  {
+   "source": "/ar/blog/ayurveda-multi-specialty-hospital",
+   "destination": "/blog-ayurveda-multi-specialty-hospital-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurveda-multi-specialty-hospital",
+   "destination": "/blog-ayurveda-multi-specialty-hospital.html"
+  },
+  {
+   "source": "/ar/blog/ayurvedic-and-rehabilitation-center-in-kerala",
+   "destination": "/blog-ayurvedic-and-rehabilitation-center-in-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurvedic-and-rehabilitation-center-in-kerala",
+   "destination": "/blog-ayurvedic-and-rehabilitation-center-in-kerala.html"
+  },
+  {
+   "source": "/ar/blog/ayurvedic-brain-injury-treatment-kottakkal",
+   "destination": "/blog-ayurvedic-brain-injury-treatment-kottakkal-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurvedic-brain-injury-treatment-kottakkal",
+   "destination": "/blog-ayurvedic-brain-injury-treatment-kottakkal.html"
+  },
+  {
+   "source": "/ar/blog/ayurvedic-panchakarma-rejuvenation-kerala",
+   "destination": "/blog-ayurvedic-panchakarma-rejuvenation-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurvedic-panchakarma-rejuvenation-kerala",
+   "destination": "/blog-ayurvedic-panchakarma-rejuvenation-kerala.html"
+  },
+  {
+   "source": "/ar/blog/ayurvedic-reflexology-treatment-kerala",
+   "destination": "/blog-ayurvedic-reflexology-treatment-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurvedic-reflexology-treatment-kerala",
+   "destination": "/blog-ayurvedic-reflexology-treatment-kerala.html"
+  },
+  {
+   "source": "/ar/blog/ayurvedic-treatment",
+   "destination": "/blog-ayurvedic-treatment-ar.html"
+  },
+  {
+   "source": "/ar/blog/ayurvedic-treatment-centres-kerala-milife-medicity",
+   "destination": "/blog-ayurvedic-treatment-centres-kerala-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurvedic-treatment-centres-kerala-milife-medicity",
+   "destination": "/blog-ayurvedic-treatment-centres-kerala-milife-medicity.html"
+  },
+  {
+   "source": "/en/blog/ayurvedic-treatment",
+   "destination": "/blog-ayurvedic-treatment.html"
+  },
+  {
+   "source": "/ar/blog/ayurvedic-treatments-kerala-milife-medicity",
+   "destination": "/blog-ayurvedic-treatments-kerala-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/ayurvedic-treatments-kerala-milife-medicity",
+   "destination": "/blog-ayurvedic-treatments-kerala-milife-medicity.html"
+  },
+  {
+   "source": "/ar/blog/best-ayurveda-hospital-in-kerala",
+   "destination": "/blog-best-ayurveda-hospital-in-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/best-ayurveda-hospital-in-kerala",
+   "destination": "/blog-best-ayurveda-hospital-in-kerala.html"
+  },
+  {
+   "source": "/ar/blog/best-ayurveda-specialty-hospital",
+   "destination": "/blog-best-ayurveda-specialty-hospital-ar.html"
+  },
+  {
+   "source": "/en/blog/best-ayurveda-specialty-hospital",
+   "destination": "/blog-best-ayurveda-specialty-hospital.html"
+  },
+  {
+   "source": "/ar/blog/best-ayurvedic-hospitals-india",
+   "destination": "/blog-best-ayurvedic-hospitals-india-ar.html"
+  },
+  {
+   "source": "/en/blog/best-ayurvedic-hospitals-india",
+   "destination": "/blog-best-ayurvedic-hospitals-india.html"
+  },
+  {
+   "source": "/ar/blog/best-ayurvedic-hospitals-kerala",
+   "destination": "/blog-best-ayurvedic-hospitals-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/best-ayurvedic-hospitals-kerala",
+   "destination": "/blog-best-ayurvedic-hospitals-kerala.html"
+  },
+  {
+   "source": "/ar/blog/best-neuro-rehabilitation-hospital",
+   "destination": "/blog-best-neuro-rehabilitation-hospital-ar.html"
+  },
+  {
+   "source": "/en/blog/best-neuro-rehabilitation-hospital",
+   "destination": "/blog-best-neuro-rehabilitation-hospital.html"
+  },
+  {
+   "source": "/ar/blog/best-rehabilitation-centres-kerala-milife-medicity",
+   "destination": "/blog-best-rehabilitation-centres-kerala-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/best-rehabilitation-centres-kerala-milife-medicity",
+   "destination": "/blog-best-rehabilitation-centres-kerala-milife-medicity.html"
+  },
+  {
+   "source": "/ar/blog/discover-wellness-at-milife-medicity-kerala",
+   "destination": "/blog-discover-wellness-at-milife-medicity-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/discover-wellness-at-milife-medicity-kerala",
+   "destination": "/blog-discover-wellness-at-milife-medicity-kerala.html"
+  },
+  {
+   "source": "/ar/blog/green-clay-body-treatment",
+   "destination": "/blog-green-clay-body-treatment-ar.html"
+  },
+  {
+   "source": "/en/blog/green-clay-body-treatment",
+   "destination": "/blog-green-clay-body-treatment.html"
+  },
+  {
+   "source": "/ar/blog/hijama-therapy-kerala",
+   "destination": "/blog-hijama-therapy-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/hijama-therapy-kerala",
+   "destination": "/blog-hijama-therapy-kerala.html"
+  },
+  {
+   "source": "/ar/blog/international-yoga-day-milife-medicity",
+   "destination": "/blog-international-yoga-day-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/international-yoga-day-milife-medicity",
+   "destination": "/blog-international-yoga-day-milife-medicity.html"
+  },
+  {
+   "source": "/ar/blog/milife-hospital",
+   "destination": "/blog-milife-hospital-ar.html"
+  },
+  {
+   "source": "/en/blog/milife-hospital",
+   "destination": "/blog-milife-hospital.html"
+  },
+  {
+   "source": "/ar/blog/physiotherapy-treatment-kottakkal-milife-medicity",
+   "destination": "/blog-physiotherapy-treatment-kottakkal-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/physiotherapy-treatment-kottakkal-milife-medicity",
+   "destination": "/blog-physiotherapy-treatment-kottakkal-milife-medicity.html"
+  },
+  {
+   "source": "/ar/blog/sirodhara-treatment-kottakkal",
+   "destination": "/blog-sirodhara-treatment-kottakkal-ar.html"
+  },
+  {
+   "source": "/en/blog/sirodhara-treatment-kottakkal",
+   "destination": "/blog-sirodhara-treatment-kottakkal.html"
+  },
+  {
+   "source": "/ar/blog/stroke-recovery-ayurveda-kerala",
+   "destination": "/blog-stroke-recovery-ayurveda-kerala-ar.html"
+  },
+  {
+   "source": "/en/blog/stroke-recovery-ayurveda-kerala",
+   "destination": "/blog-stroke-recovery-ayurveda-kerala.html"
+  },
+  {
+   "source": "/ar/blog/top-10-ayurvedic-hospitals-kerala-milife-medicity",
+   "destination": "/blog-top-10-ayurvedic-hospitals-kerala-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/top-10-ayurvedic-hospitals-kerala-milife-medicity",
+   "destination": "/blog-top-10-ayurvedic-hospitals-kerala-milife-medicity.html"
+  },
+  {
+   "source": "/ar/blog/top-ayurvedic-hospital-in-india",
+   "destination": "/blog-top-ayurvedic-hospital-in-india-ar.html"
+  },
+  {
+   "source": "/en/blog/top-ayurvedic-hospital-in-india",
+   "destination": "/blog-top-ayurvedic-hospital-in-india.html"
+  },
+  {
+   "source": "/ar/blog/top-ayurvedic-hospital-in-kerala-milife-medicity-ayurveda-centre",
+   "destination": "/blog-top-ayurvedic-hospital-in-kerala-milife-medicity-ayurveda-centre-ar.html"
+  },
+  {
+   "source": "/en/blog/top-ayurvedic-hospital-in-kerala-milife-medicity-ayurveda-centre",
+   "destination": "/blog-top-ayurvedic-hospital-in-kerala-milife-medicity-ayurveda-centre.html"
+  },
+  {
+   "source": "/ar/blog/top-ayurvedic-treatment-centres-india-milife-medicity",
+   "destination": "/blog-top-ayurvedic-treatment-centres-india-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/top-ayurvedic-treatment-centres-india-milife-medicity",
+   "destination": "/blog-top-ayurvedic-treatment-centres-india-milife-medicity.html"
+  },
+  {
+   "source": "/ar/blog/top-benefits-ayurveda-modern-medicine-milife-medicity",
+   "destination": "/blog-top-benefits-ayurveda-modern-medicine-milife-medicity-ar.html"
+  },
+  {
+   "source": "/en/blog/top-benefits-ayurveda-modern-medicine-milife-medicity",
+   "destination": "/blog-top-benefits-ayurveda-modern-medicine-milife-medicity.html"
+  },
+  {
+   "source": "/ar/blog/treatment-cerebral-palsy-autism-developmental-delays",
+   "destination": "/blog-treatment-cerebral-palsy-autism-developmental-delays-ar.html"
+  },
+  {
+   "source": "/en/blog/treatment-cerebral-palsy-autism-developmental-delays",
+   "destination": "/blog-treatment-cerebral-palsy-autism-developmental-delays.html"
+  },
+  {
+   "source": "/ar/blog/treatment-stroke-brain-spinal-injuries-parkinsons-sciatica",
+   "destination": "/blog-treatment-stroke-brain-spinal-injuries-parkinsons-sciatica-ar.html"
+  },
+  {
+   "source": "/en/blog/treatment-stroke-brain-spinal-injuries-parkinsons-sciatica",
+   "destination": "/blog-treatment-stroke-brain-spinal-injuries-parkinsons-sciatica.html"
+  },
+  {
+   "source": "/ar/blog/why-milife-medicity-is-the-right-choice-for-family-health",
+   "destination": "/blog-why-milife-medicity-is-the-right-choice-for-family-health-ar.html"
+  },
+  {
+   "source": "/en/blog/why-milife-medicity-is-the-right-choice-for-family-health",
+   "destination": "/blog-why-milife-medicity-is-the-right-choice-for-family-health.html"
+  },
+  {
+   "source": "/en/blog",
+   "destination": "/blog.html"
+  },
+  {
+   "source": "/ar/book-now",
+   "destination": "/book-ar.html"
+  },
+  {
+   "source": "/en/book-now",
+   "destination": "/book.html"
+  },
+  {
+   "source": "/ar/cancellation",
+   "destination": "/cancellation-ar.html"
+  },
+  {
+   "source": "/en/cancellation",
+   "destination": "/cancellation.html"
+  },
+  {
+   "source": "/ar/contact",
+   "destination": "/contact-ar.html"
+  },
+  {
+   "source": "/en/contact",
+   "destination": "/contact.html"
+  },
+  {
+   "source": "/ar/doctors",
+   "destination": "/doctors-ar.html"
+  },
+  {
+   "source": "/en/doctors",
+   "destination": "/doctors.html"
+  },
+  {
+   "source": "/ar/faq",
+   "destination": "/faq-ar.html"
+  },
+  {
+   "source": "/en/faq",
+   "destination": "/faq.html"
+  },
+  {
+   "source": "/ar/gallery",
+   "destination": "/gallery-ar.html"
+  },
+  {
+   "source": "/en/gallery",
+   "destination": "/gallery.html"
+  },
+  {
+   "source": "/ar/gcc",
+   "destination": "/gcc-ar.html"
+  },
+  {
+   "source": "/en/gcc",
+   "destination": "/gcc.html"
+  },
+  {
+   "source": "/en",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/ar/pricing",
+   "destination": "/pricing-ar.html"
+  },
+  {
+   "source": "/en/pricing",
+   "destination": "/pricing.html"
+  },
+  {
+   "source": "/ar/privacy",
+   "destination": "/privacy-ar.html"
+  },
+  {
+   "source": "/en/privacy",
+   "destination": "/privacy.html"
+  },
+  {
+   "source": "/ar/refund",
+   "destination": "/refund-ar.html"
+  },
+  {
+   "source": "/en/refund",
+   "destination": "/refund.html"
+  },
+  {
+   "source": "/ar/specialities",
+   "destination": "/specialities-ar.html"
+  },
+  {
+   "source": "/en/specialities",
+   "destination": "/specialities.html"
+  },
+  {
+   "source": "/ar/stay",
+   "destination": "/stay-ar.html"
+  },
+  {
+   "source": "/en/stay",
+   "destination": "/stay.html"
+  },
+  {
+   "source": "/ar/stories",
+   "destination": "/stories-ar.html"
+  },
+  {
+   "source": "/en/stories",
+   "destination": "/stories.html"
+  },
+  {
+   "source": "/ar/terms",
+   "destination": "/terms-ar.html"
+  },
+  {
+   "source": "/en/terms",
+   "destination": "/terms.html"
+  },
+  {
+   "source": "/ar/therapies",
+   "destination": "/therapies-ar.html"
+  },
+  {
+   "source": "/en/therapies",
+   "destination": "/therapies.html"
+  },
+  {
+   "source": "/ar/treatments/autism-rehabilitation-support",
+   "destination": "/treatment-autism-rehabilitation-support-ar.html"
+  },
+  {
+   "source": "/en/treatments/autism-rehabilitation-support",
+   "destination": "/treatment-autism-rehabilitation-support.html"
+  },
+  {
+   "source": "/ar/treatments/brain-injury-rehabilitation",
+   "destination": "/treatment-brain-injury-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/brain-injury-rehabilitation",
+   "destination": "/treatment-brain-injury-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/cerebral-palsy-rehabilitation",
+   "destination": "/treatment-cerebral-palsy-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/cerebral-palsy-rehabilitation",
+   "destination": "/treatment-cerebral-palsy-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/dialysis-medical-support",
+   "destination": "/treatment-dialysis-medical-support-ar.html"
+  },
+  {
+   "source": "/en/treatments/dialysis-medical-support",
+   "destination": "/treatment-dialysis-medical-support.html"
+  },
+  {
+   "source": "/ar/treatments/infertility-support",
+   "destination": "/treatment-infertility-support-ar.html"
+  },
+  {
+   "source": "/en/treatments/infertility-support",
+   "destination": "/treatment-infertility-support.html"
+  },
+  {
+   "source": "/ar/treatments/metabolic-lifestyle-disorders",
+   "destination": "/treatment-metabolic-lifestyle-disorders-ar.html"
+  },
+  {
+   "source": "/en/treatments/metabolic-lifestyle-disorders",
+   "destination": "/treatment-metabolic-lifestyle-disorders.html"
+  },
+  {
+   "source": "/ar/treatments/motor-neurone-disease-rehabilitation",
+   "destination": "/treatment-motor-neurone-disease-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/motor-neurone-disease-rehabilitation",
+   "destination": "/treatment-motor-neurone-disease-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/multiple-sclerosis-rehabilitation",
+   "destination": "/treatment-multiple-sclerosis-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/multiple-sclerosis-rehabilitation",
+   "destination": "/treatment-multiple-sclerosis-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/muscular-dystrophy-rehabilitation",
+   "destination": "/treatment-muscular-dystrophy-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/muscular-dystrophy-rehabilitation",
+   "destination": "/treatment-muscular-dystrophy-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/obesity-management-weight-loss",
+   "destination": "/treatment-obesity-management-weight-loss-ar.html"
+  },
+  {
+   "source": "/en/treatments/obesity-management-weight-loss",
+   "destination": "/treatment-obesity-management-weight-loss.html"
+  },
+  {
+   "source": "/ar/treatments/ortho-neuro-rehabilitation",
+   "destination": "/treatment-ortho-neuro-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/ortho-neuro-rehabilitation",
+   "destination": "/treatment-ortho-neuro-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/pain-management",
+   "destination": "/treatment-pain-management-ar.html"
+  },
+  {
+   "source": "/en/treatments/pain-management",
+   "destination": "/treatment-pain-management.html"
+  },
+  {
+   "source": "/ar/treatments/panchakarma",
+   "destination": "/treatment-panchakarma-ar.html"
+  },
+  {
+   "source": "/en/treatments/panchakarma",
+   "destination": "/treatment-panchakarma.html"
+  },
+  {
+   "source": "/ar/treatments/paralysis-rehabilitation",
+   "destination": "/treatment-paralysis-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/paralysis-rehabilitation",
+   "destination": "/treatment-paralysis-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/parkinsons-rehabilitation",
+   "destination": "/treatment-parkinsons-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/parkinsons-rehabilitation",
+   "destination": "/treatment-parkinsons-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/physiotherapy",
+   "destination": "/treatment-physiotherapy-ar.html"
+  },
+  {
+   "source": "/en/treatments/physiotherapy",
+   "destination": "/treatment-physiotherapy.html"
+  },
+  {
+   "source": "/ar/treatments/post-surgery-recovery",
+   "destination": "/treatment-post-surgery-recovery-ar.html"
+  },
+  {
+   "source": "/en/treatments/post-surgery-recovery",
+   "destination": "/treatment-post-surgery-recovery.html"
+  },
+  {
+   "source": "/ar/treatments/rejuvenation-lifestyle-programs",
+   "destination": "/treatment-rejuvenation-lifestyle-programs-ar.html"
+  },
+  {
+   "source": "/en/treatments/rejuvenation-lifestyle-programs",
+   "destination": "/treatment-rejuvenation-lifestyle-programs.html"
+  },
+  {
+   "source": "/ar/treatments/spinal-cord-injury-rehabilitation",
+   "destination": "/treatment-spinal-cord-injury-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/spinal-cord-injury-rehabilitation",
+   "destination": "/treatment-spinal-cord-injury-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/sports-injury-rehabilitation",
+   "destination": "/treatment-sports-injury-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/treatments/sports-injury-rehabilitation",
+   "destination": "/treatment-sports-injury-rehabilitation.html"
+  },
+  {
+   "source": "/ar/treatments/stroke-recovery",
+   "destination": "/treatment-stroke-recovery-ar.html"
+  },
+  {
+   "source": "/en/treatments/stroke-recovery",
+   "destination": "/treatment-stroke-recovery.html"
+  },
+  {
+   "source": "/ar/treatments",
+   "destination": "/treatments-ar.html"
+  },
+  {
+   "source": "/en/treatments",
+   "destination": "/treatments.html"
+  },
+  {
+   "source": "/(en|ar)/(.*/)?images/(.*)",
+   "destination": "/images/$3"
+  },
+  {
+   "source": "/(en|ar)/(.*/)?([A-Za-z0-9._-]+\\.(?:html|css|js|xml|txt))",
+   "destination": "/$3"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/images/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=2592000, stale-while-revalidate=86400"
+    }
+   ]
+  },
+  {
+   "source": "/(styles\\.css|main\\.js)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400, stale-while-revalidate=604800"
+    }
+   ]
+  },
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "strict-origin-when-cross-origin"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "SAMEORIGIN"
+    }
+   ]
+  },
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "(?<h>.*)\\.vercel\\.app"
+    }
+   ],
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  }
+ ]
+}

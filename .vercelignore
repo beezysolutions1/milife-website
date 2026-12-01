@@ -1,0 +1,8 @@
+# Build sources: kept in the repo, not served on the website
+*.py
+legal.json
+blog.json
+i18n/
+.htaccess
+README.md
+__pycache__/
