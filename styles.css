@@ -2394,3 +2394,72 @@ html[lang="ar"] .bl-card h2[dir="rtl"] { line-height: 1.5; }
   :is(#treatments, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::before { width: 280px; opacity: .26; }
 }
 @media print { :is(.trust, #treatments, #why, #stories, #contact:not(.close), main > .ip-sec, .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::before, :is(.trust, #treatments, #why, #stories, #contact:not(.close), main > .ip-sec, .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::after { display: none; } }
+
+/* ==========================================================================
+   MILIFE EMBLEM ELEMENTS
+   The real logo emblem (star + M-heart) used as brand detailing:
+   watermarks, dividers, hero mark, footer seal. Mask = recolourable shape.
+   ========================================================================== */
+:root { --emblem-mask: url("images/emblem-mask-640.webp"); --emblem-color: url("images/emblem-96.webp"); }
+
+/* 1. White sections: the emblem replaces the generic star watermark */
+:is(#treatments, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::before {
+  background: var(--gold) !important;
+  -webkit-mask: var(--emblem-mask) center / contain no-repeat; mask: var(--emblem-mask) center / contain no-repeat;
+  opacity: .075;
+}
+
+/* 2. Dark green sections: a faint light emblem, cropped by the edge */
+.band--forest { position: relative; isolation: isolate; overflow: clip; }
+.band--forest::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(320px, 38vw, 620px); aspect-ratio: 1;
+  inset-block-start: 50%; inset-inline-end: clamp(-200px, -9vw, -90px); translate: 0 -50%;
+  background: var(--gold-soft);
+  -webkit-mask: var(--emblem-mask) center / contain no-repeat; mask: var(--emblem-mask) center / contain no-repeat;
+  opacity: .06;
+}
+
+/* 3. Gold dividers between light sections carry the colour emblem at the centre */
+:is(.trust + #treatments, #stories + #contact:not(.close), main > .ip-sec:not(.band) + .ip-sec:not(.band), .lg-sec + .ar-more, .ar-sec + .ar-more) {
+  background-image: linear-gradient(90deg, transparent, rgba(184, 151, 88, .55) 44%, transparent 44.01%, transparent 55.99%, rgba(184, 151, 88, .55) 56%, transparent), var(--emblem-color) !important;
+  background-size: min(600px, 76%) 1px, 30px 30px !important;
+  background-position: center 0, center -15px !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 4. Homepage hero: the emblem leads the location line */
+.hero-place::before {
+  width: 22px !important; height: 22px !important; flex: none;
+  background: var(--gold-soft) !important;
+  -webkit-mask: var(--emblem-mask) center / contain no-repeat; mask: var(--emblem-mask) center / contain no-repeat;
+}
+
+/* 5. Text-only page headers: a large emblem watermark on the far side */
+:is(.ip-hero:not(.ip-hero--photo), .dt-hero-solo)::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  width: clamp(260px, 30vw, 440px); aspect-ratio: 1;
+  inset-block-start: 50%; inset-inline-end: clamp(-60px, 2vw, 60px); translate: 0 -50%;
+  background: var(--gold);
+  -webkit-mask: var(--emblem-mask) center / contain no-repeat; mask: var(--emblem-mask) center / contain no-repeat;
+  opacity: .09;
+}
+:is(.ip-hero:not(.ip-hero--photo), .dt-hero-solo) > .wrap { position: relative; z-index: 1; }
+
+/* 6. Footer: an emblem seal above the brand text, and a large watermark */
+.footer { position: relative; isolation: isolate; overflow: clip; }
+.footer::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(360px, 40vw, 640px); aspect-ratio: 1;
+  inset-block-end: clamp(-220px, -12vw, -120px); inset-inline-end: clamp(-160px, -8vw, -80px);
+  background: var(--forest);
+  -webkit-mask: var(--emblem-mask) center / contain no-repeat; mask: var(--emblem-mask) center / contain no-repeat;
+  opacity: .045;
+}
+
+@media (max-width: 640px) {
+  .band--forest::before { width: 300px; inset-inline-end: -120px; opacity: .05; }
+  :is(.ip-hero:not(.ip-hero--photo), .dt-hero-solo)::after { width: 200px; inset-inline-end: -50px; opacity: .08; }
+  .footer::after { width: 320px; }
+}
+:is(.ip-hero, .dt-hero, .tp-hero) { overflow: clip; }
