@@ -2329,3 +2329,68 @@ html[lang="ar"] .bl-card h2[dir="rtl"] { line-height: 1.5; }
   .crumbs > [aria-current="page"] { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (max-width: 640px) { .hero h1 { line-height: 1.1; } html[lang="ar"] .hero h1 { line-height: 1.35; } }
+
+/* ==========================================================================
+   LUXURY LAYER FOR WHITE SECTIONS
+   Warm paper tone, faint gold 8-point star (brand motif) watermarks,
+   soft gold corner glows, ornamental dividers. Pure CSS, behind content.
+   ========================================================================== */
+:root {
+  --lux-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23B89758' stroke-width='1.1'%3E%3Crect x='82' y='82' width='236' height='236'/%3E%3Crect x='82' y='82' width='236' height='236' transform='rotate(45 200 200)'/%3E%3Crect x='122' y='122' width='156' height='156'/%3E%3Crect x='122' y='122' width='156' height='156' transform='rotate(45 200 200)'/%3E%3Crect x='160' y='160' width='80' height='80' transform='rotate(22.5 200 200)'/%3E%3Ccircle cx='200' cy='200' r='166'/%3E%3Ccircle cx='200' cy='200' r='190' stroke-dasharray='2 7'/%3E%3Ccircle cx='200' cy='200' r='22'/%3E%3C/g%3E%3C/svg%3E");
+  --lux-paper: #FFFEFB;
+}
+:is(.trust, #treatments, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more) {
+  position: relative; isolation: isolate; overflow: clip;
+  background-color: var(--lux-paper);
+}
+/* Star watermark */
+:is(#treatments, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(300px, 34vw, 520px); aspect-ratio: 1;
+  inset-block-start: clamp(-120px, -6vw, -60px); inset-inline-end: clamp(-140px, -7vw, -70px);
+  background: var(--lux-star) center / contain no-repeat;
+  opacity: .32;
+  -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 72%); mask-image: radial-gradient(circle at center, #000 30%, transparent 72%);
+}
+/* Alternate sides so the page has rhythm */
+:is(#why, #contact:not(.close), main > .ip-sec:not(.band):nth-of-type(even), .lg-sec, .ar-more)::before {
+  inset-block-start: auto; inset-block-end: clamp(-140px, -7vw, -70px);
+  inset-inline-end: auto; inset-inline-start: clamp(-140px, -7vw, -70px);
+}
+/* Soft gold glow in the opposite corner */
+:is(.trust, #treatments, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::after {
+  content: ""; position: absolute; z-index: -2; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 0% 100%, rgba(227, 206, 159, .16), transparent 70%),
+    radial-gradient(40% 40% at 100% 0%, rgba(184, 151, 88, .07), transparent 70%);
+}
+[dir="rtl"] :is(.trust, #treatments, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::after {
+  background:
+    radial-gradient(60% 55% at 100% 100%, rgba(227, 206, 159, .16), transparent 70%),
+    radial-gradient(40% 40% at 0% 0%, rgba(184, 151, 88, .07), transparent 70%);
+}
+/* Fine gold dot texture behind the "Why" cards */
+#why::after {
+  background:
+    radial-gradient(rgba(184, 151, 88, .22) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    radial-gradient(60% 55% at 0% 100%, rgba(227, 206, 159, .16), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+}
+/* Numbers strip: hairline gold frame top and bottom */
+.trust { border-bottom: 0; box-shadow: inset 0 1px 0 rgba(184, 151, 88, .18), inset 0 -1px 0 rgba(184, 151, 88, .18); }
+
+/* Ornamental divider where two light sections meet */
+.lux-orn { display: none; }
+:is(.trust + #treatments, #stories + #contact:not(.close):not(.close), main > .ip-sec:not(.band) + .ip-sec:not(.band), .lg-sec + .ar-more, .ar-sec + .ar-more) {
+  background-image: linear-gradient(90deg, transparent, rgba(184, 151, 88, .5) 42%, transparent 42.01%, transparent 57.99%, rgba(184, 151, 88, .5) 58%, transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cg fill='none' stroke='%23B89758' stroke-width='1'%3E%3Cpath d='M20 1 26 7 20 13 14 7Z'/%3E%3Cpath d='M20 4.5 22.5 7 20 9.5 17.5 7Z' fill='%23B89758' stroke='none'/%3E%3Cpath d='M2 7h9M29 7h9'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-size: min(560px, 70%) 1px, 40px 14px;
+  background-position: center 0, center 0;
+}
+
+
+@media (max-width: 640px) {
+  :is(#treatments, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::before { width: 280px; opacity: .26; }
+}
+@media print { :is(.trust, #treatments, #why, #stories, #contact:not(.close), main > .ip-sec, .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::before, :is(.trust, #treatments, #why, #stories, #contact:not(.close), main > .ip-sec, .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more)::after { display: none; } }
