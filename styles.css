@@ -2616,3 +2616,8 @@ html[dir="rtl"] body .dh-hero.dh-hero::after { transform: scaleX(-1); } html[dir
 html body .ab-hero.ab-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .88) 0%, rgba(5, 38, 39, .62) 42%, rgba(5, 38, 39, .15) 78%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 58% / cover no-repeat !important; }
 html[dir="rtl"] body .ab-hero.ab-hero::after { background: linear-gradient(270deg, rgba(5, 38, 39, .88) 0%, rgba(5, 38, 39, .62) 42%, rgba(5, 38, 39, .15) 78%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 58% / cover no-repeat !important; }
 @media (max-width: 760px) { html body .ab-hero.ab-hero::after, html[dir="rtl"] body .ab-hero.ab-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .35), rgba(5, 38, 39, .88) 72%), var(--hero-img) 60% center / cover no-repeat !important; } }
+/* Patient stories hero: patient and therapist together, faces in frame */
+@media (min-width: 761px) { html body .st-hero.st-hero { min-height: clamp(460px, 66vh, 620px); } }
+html body .st-hero.st-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 40%, rgba(5, 38, 39, .15) 75%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 28% / cover no-repeat !important; }
+html[dir="rtl"] body .st-hero.st-hero::after { transform: scaleX(-1); background: linear-gradient(90deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 40%, rgba(5, 38, 39, .15) 75%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 28% / cover no-repeat !important; }
+@media (max-width: 760px) { html body .st-hero.st-hero::after, html[dir="rtl"] body .st-hero.st-hero::after { transform: none; background: linear-gradient(180deg, rgba(5, 38, 39, .35), rgba(5, 38, 39, .88) 72%), var(--hero-img) 70% 25% / cover no-repeat !important; } }

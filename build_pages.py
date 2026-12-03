@@ -703,7 +703,7 @@ def seo_files():
 # ---- Photo heroes on inner pages (same treatment as the Treatments page) -----
 HERO_IMG = {
     "about": "campus-kottakkal-1800", "gcc": "gcc-guest-1300", "stay": "stay-room-1300", "specialities": "sp-hero-1300",
-    "doctors": "tx-brain-injury-rehabilitation-1300", "therapies": "ay-1-1000", "gallery": "stay-pool-1300", "stories": "stay-veranda-1300",
+    "doctors": "tx-brain-injury-rehabilitation-1300", "therapies": "ay-1-1000", "gallery": "stay-pool-1300", "stories": "about-courtyard-1300",
     "faq": "stay-walkway-1300", "contact": "hero-kottakkal-1600", "blog": "ay-5-1000",
     "privacy": "campus-kottakkal-1200", "refund": "campus-kottakkal-1200", "cancellation": "campus-kottakkal-1200",
     "pricing": "campus-kottakkal-1200", "terms": "campus-kottakkal-1200",
@@ -734,7 +734,7 @@ def photo_heroes():
             if base.startswith("blog-"):
                 hm = re.search(r'<figure class="dt-photo ar-photo[^>]*><img src="images/([a-z0-9-]+?)-700\.webp', s)
             img = (hm.group(1) + "-1300") if hm else "campus-kottakkal-1200"
-        extra = {"doctors": " dh-hero", "about": " ab-hero"}.get(base, "")
+        extra = {"doctors": " dh-hero", "about": " ab-hero", "stories": " st-hero"}.get(base, "")
         tag = f'<section class="{m.group(1)} ph-hero{extra}" style="--hero-img:url(images/{img}.webp)"'
         s = s[:m.start()] + tag + s[m.end():]
         open(f, "w", encoding="utf-8").write(s)
