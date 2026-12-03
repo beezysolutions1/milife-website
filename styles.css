@@ -2504,27 +2504,3 @@ html[lang="ar"] :is(.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1) { letter-sp
 .hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.03em; line-height: 1.04; }
 @media (max-width: 640px) { h1, h2, .ip-h, .hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.018em; line-height: 1.08; } }
 html[lang="ar"] :is(h1, h2, .ip-h) { letter-spacing: 0 !important; }
-
-/* ==========================================================================
-   HOMEPAGE DETAILS IN WHITE SPACE
-   1. Gold emblem label above section titles  2. GCC flags in the numbers strip
-   ========================================================================== */
-.kicker-em { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 .82rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
-.kicker-em span { width: 22px; height: 22px; flex: none; background: var(--gold); -webkit-mask: url("images/emblem-mask-640.webp") center / contain no-repeat; mask: url("images/emblem-mask-640.webp") center / contain no-repeat; }
-.kicker-em::after { content: ""; width: 36px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
-[dir="rtl"] .kicker-em::after { background: linear-gradient(270deg, var(--gold), transparent); }
-.band--forest .kicker-em { color: var(--gold-soft); }
-.band--forest .kicker-em span { background: var(--gold-soft); }
-html[lang="ar"] .kicker-em { letter-spacing: 0; font-size: .92rem; }
-
-@media (min-width: 641px) { .trust ul { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
-.trust-flags { display: flex; gap: 6px; height: 52px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
-.trust-flags svg { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(11, 43, 44, .12), 0 4px 10px -6px rgba(5, 38, 39, .5); }
-.trust-gcc .trust-label { max-width: 22ch; }
-@media (max-width: 1000px) and (min-width: 641px) { .trust-flags svg { width: 24px; height: 16px; } }
-@media (max-width: 640px) {
-  .trust li.trust-gcc { grid-column: 1 / -1; border-inline-start: 0 !important; padding-inline-start: 0 !important; border-top: 1px solid var(--line); padding-top: 22px; margin-top: 4px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
-  .trust-gcc .trust-flags { grid-column: 1 / -1; height: auto; margin-bottom: 8px; }
-  .trust-gcc b { font-size: 2.1rem; }
-}
-@media (max-width: 640px) { .trust li.trust-gcc { border-left: 0 !important; border-right: 0 !important; } }
