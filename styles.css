@@ -2524,16 +2524,20 @@ html body .header, html body .header.is-scrolled, html body .header.menu-open { 
 @media (max-width: 1100px) { html body .nav { background: var(--champ) !important; } }
 html body .lang-switch { background: #fff; }
 
-/* Treatments page header: real Ayurveda photo faded into champagne (text side stays clear) */
-html body .tp-hero { position: relative; isolation: isolate; overflow: clip; }
+/* Treatments page header: the real Ayurveda photo, full strength.
+   A dark green wash keeps the white text readable. */
+html body .tp-hero { position: relative; isolation: isolate; overflow: clip; background: #0B2B2C !important; border-bottom: 0; }
 html body .tp-hero > * { position: relative; z-index: 1; }
 html body .tp-hero::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(90deg, #F1E7D6 0%, rgba(241, 231, 214, .96) 38%, rgba(241, 231, 214, .55) 70%, rgba(241, 231, 214, .35) 100%), url("images/ay-2-1000.webp") right center / cover no-repeat;
+  background: linear-gradient(90deg, rgba(5, 38, 39, .82) 0%, rgba(5, 38, 39, .55) 45%, rgba(5, 38, 39, .1) 100%), url("images/ay-2-1000.webp") center / cover no-repeat;
 }
-html[dir="rtl"] body .tp-hero::after {
-  background: linear-gradient(270deg, #F1E7D6 0%, rgba(241, 231, 214, .96) 38%, rgba(241, 231, 214, .55) 70%, rgba(241, 231, 214, .35) 100%), url("images/ay-2-1000.webp") left center / cover no-repeat;
-}
+html[dir="rtl"] body .tp-hero::after { background: linear-gradient(270deg, rgba(5, 38, 39, .82) 0%, rgba(5, 38, 39, .55) 45%, rgba(5, 38, 39, .1) 100%), url("images/ay-2-1000.webp") center / cover no-repeat; }
 @media (max-width: 760px) {
-  html body .tp-hero::after, html[dir="rtl"] body .tp-hero::after { background: linear-gradient(180deg, rgba(241, 231, 214, .82) 0%, rgba(241, 231, 214, .96) 30%, #F1E7D6 50%), url("images/ay-2-600.webp") center top / 100% auto no-repeat; }
+  html body .tp-hero::after, html[dir="rtl"] body .tp-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .45) 0%, rgba(5, 38, 39, .7) 60%, rgba(5, 38, 39, .85) 100%), url("images/ay-2-600.webp") center / cover no-repeat; }
 }
+html body .tp-hero :is(h1, .tp-lede, p) { color: #fff; }
+html body .tp-hero .tp-lede, html body .tp-hero p { color: rgba(255, 255, 255, .86); }
+html body .tp-hero .crumbs { color: rgba(255, 255, 255, .7); }
+html body .tp-hero .crumbs a { color: var(--gold-soft); border-color: rgba(227, 206, 159, .4); }
+html body .tp-hero .tp-stats { background: rgba(5, 38, 39, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(227, 206, 159, .3); }
