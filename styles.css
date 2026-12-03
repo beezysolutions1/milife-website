@@ -2486,3 +2486,5 @@ html[lang="ar"] :is(h1, h2, h3, h4, .ip-h) { font-weight: 500; letter-spacing: 0
 html[lang="ar"] .hero h1 { line-height: 1.32; }
 html[lang="ar"] p, html[lang="ar"] li { line-height: 1.9; }
 html[lang="ar"] .btn, html[lang="ar"] .nav a { font-weight: 500; }
+/* No emblem watermark behind the campus cards */
+.band--forest.campuses::before { content: none !important; display: none !important; }
