@@ -2605,3 +2605,9 @@ html body .ph-hero .lg-tabs a[aria-current="page"] { background: var(--gold-soft
 html body .dh-hero.dh-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .92) 0%, rgba(5, 38, 39, .75) 55%, rgba(5, 38, 39, .55) 100%), var(--hero-img) center / cover no-repeat !important; }
 html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(270deg, rgba(5, 38, 39, .92) 0%, rgba(5, 38, 39, .75) 55%, rgba(5, 38, 39, .55) 100%), var(--hero-img) center / cover no-repeat !important; }
 @media (max-width: 760px) { html body .dh-hero.dh-hero::after, html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .7), rgba(5, 38, 39, .92)), var(--hero-img) center / cover no-repeat !important; } }
+/* Doctors hero photo: keep the therapist and patient (right side) in frame */
+html body .dh-hero.dh-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 42%, rgba(5, 38, 39, .2) 75%, rgba(5, 38, 39, .1) 100%), var(--hero-img) center 10% / cover no-repeat !important; }
+html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(270deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 42%, rgba(5, 38, 39, .2) 75%, rgba(5, 38, 39, .1) 100%), var(--hero-img) center 10% / cover no-repeat !important; }
+@media (max-width: 760px) { html body .dh-hero.dh-hero::after, html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .45), rgba(5, 38, 39, .9) 70%), var(--hero-img) 70% 22% / cover no-repeat !important; } }
+html[dir="rtl"] body .dh-hero.dh-hero::after { transform: scaleX(-1); } html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 42%, rgba(5, 38, 39, .2) 75%, rgba(5, 38, 39, .1) 100%), var(--hero-img) center 10% / cover no-repeat !important; }
+@media (min-width: 761px) { html body .dh-hero.dh-hero { min-height: clamp(460px, 66vh, 620px); } }

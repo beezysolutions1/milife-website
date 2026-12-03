@@ -703,7 +703,7 @@ def seo_files():
 # ---- Photo heroes on inner pages (same treatment as the Treatments page) -----
 HERO_IMG = {
     "about": "about-hero-1300", "gcc": "gcc-guest-1300", "stay": "stay-room-1300", "specialities": "sp-hero-1300",
-    "doctors": "real-physio-hall-1600", "therapies": "ay-1-1000", "gallery": "stay-pool-1300", "stories": "stay-veranda-1300",
+    "doctors": "tx-brain-injury-rehabilitation-1300", "therapies": "ay-1-1000", "gallery": "stay-pool-1300", "stories": "stay-veranda-1300",
     "faq": "stay-walkway-1300", "contact": "hero-kottakkal-1600", "blog": "ay-5-1000",
     "privacy": "campus-kottakkal-1200", "refund": "campus-kottakkal-1200", "cancellation": "campus-kottakkal-1200",
     "pricing": "campus-kottakkal-1200", "terms": "campus-kottakkal-1200",
