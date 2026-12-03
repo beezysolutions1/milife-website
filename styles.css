@@ -2541,3 +2541,8 @@ html body .tp-hero .tp-lede, html body .tp-hero p { color: rgba(255, 255, 255, .
 html body .tp-hero .crumbs { color: rgba(255, 255, 255, .7); }
 html body .tp-hero .crumbs a { color: var(--gold-soft); border-color: rgba(227, 206, 159, .4); }
 html body .tp-hero .tp-stats { background: rgba(5, 38, 39, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(227, 206, 159, .3); }
+/* Treatments header: lighter, frosted numbers panel over the photo */
+html body .tp-hero .tp-stats { background: rgba(255, 255, 255, .14) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .28) !important; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45); }
+html body .tp-hero .tp-stats > * { border-color: rgba(255, 255, 255, .2) !important; background: transparent !important; }
+html body .tp-hero .tp-stats b, html body .tp-hero .tp-stats b * { color: #fff !important; }
+html body .tp-hero .tp-stats span:not([data-count]) { color: rgba(255, 255, 255, .82) !important; }
