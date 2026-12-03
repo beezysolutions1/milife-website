@@ -2583,3 +2583,25 @@ html body .ph-hero .lg-tabs a { background: rgba(5, 38, 39, .55) !important; col
 html body .ph-hero .lg-tabs a[aria-current="page"] { background: var(--gold-soft) !important; color: #052627 !important; border-color: var(--gold-soft) !important; }
 /* Blog article: hero shows the photo, so the duplicate photo below is hidden */
 .page-article .ar-photo { display: none; }
+
+/* Doctors page hero: glass badge with overlapping portraits + key facts */
+.dh-hero > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 4vw, 64px); align-items: end; }
+.dh-card { padding: 22px 24px; border-radius: 18px; background: rgba(5, 38, 39, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(227, 206, 159, .35); box-shadow: 0 24px 50px -26px rgba(0, 0, 0, .7); }
+.dh-faces { display: flex; margin-bottom: 18px; }
+.dh-faces img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid #E3CE9F; background: #0E3334; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .6); }
+.dh-faces img + img { margin-inline-start: -16px; }
+.dh-stats { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; }
+.dh-stats li { display: flex; flex-direction: column; gap: 2px; padding-inline: 18px; border-inline-start: 1px solid rgba(227, 206, 159, .25); }
+.dh-stats li:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.dh-stats b { font: 700 1.7rem/1 var(--serif); color: #fff; letter-spacing: -.02em; }
+.dh-stats span { font-size: .8rem; color: rgba(255, 255, 255, .75); white-space: nowrap; }
+@media (max-width: 900px) {
+  .dh-hero > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .dh-card { justify-self: start; padding: 16px 18px; }
+  .dh-faces img { width: 52px; height: 52px; }
+  .dh-stats li { padding-inline: 12px; }
+  .dh-stats b { font-size: 1.4rem; }
+}
+html body .dh-hero.dh-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .92) 0%, rgba(5, 38, 39, .75) 55%, rgba(5, 38, 39, .55) 100%), var(--hero-img) center / cover no-repeat !important; }
+html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(270deg, rgba(5, 38, 39, .92) 0%, rgba(5, 38, 39, .75) 55%, rgba(5, 38, 39, .55) 100%), var(--hero-img) center / cover no-repeat !important; }
+@media (max-width: 760px) { html body .dh-hero.dh-hero::after, html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .7), rgba(5, 38, 39, .92)), var(--hero-img) center / cover no-repeat !important; } }

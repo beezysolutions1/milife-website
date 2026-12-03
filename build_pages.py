@@ -734,8 +734,20 @@ def photo_heroes():
             if base.startswith("blog-"):
                 hm = re.search(r'<figure class="dt-photo ar-photo[^>]*><img src="images/([a-z0-9-]+?)-700\.webp', s)
             img = (hm.group(1) + "-1300") if hm else "campus-kottakkal-1200"
-        tag = f'<section class="{m.group(1)} ph-hero" style="--hero-img:url(images/{img}.webp)"'
+        extra = " dh-hero" if base == "doctors" else ""
+        tag = f'<section class="{m.group(1)} ph-hero{extra}" style="--hero-img:url(images/{img}.webp)"'
         s = s[:m.start()] + tag + s[m.end():]
+        if base == "doctors":
+            docs = re.findall(r'<img src="images/(dr-[a-z-]+)-400\.webp".*?class="doc-name">([^<]*)</h3>', s, re.S)
+            ar = f.endswith("-ar.html")
+            faces = "".join(f'<img src="images/{d}-400.webp" alt="" width="400" height="489" fetchpriority="high" />' for d, nm in docs[:4])
+            facts = ([("4", "كبار الأطباء"), ("400+", "خبير طبي"), ("14", "تخصصًا")] if ar else
+                     [("4", "Senior doctors"), ("400+", "Medical experts"), ("14", "Specialities")])
+            stats = "".join(f'<li><b><bdi dir="ltr">{n}</bdi></b><span>{t}</span></li>' for n, t in facts)
+            card = f'<div class="dh-card reveal"><div class="dh-faces" aria-hidden="true">{faces}</div><ul class="dh-stats">{stats}</ul></div>'
+            end = s.index("</section>", m.start())
+            close = s.rindex("</div></div>", m.start(), end)
+            s = s[:close] + "</div>" + card + "</div>" + s[close + len("</div></div>"):]
         open(f, "w", encoding="utf-8").write(s)
         n += 1
     print(f"Photo heroes on {n} pages")
