@@ -2523,3 +2523,17 @@ html body .band--linen, html body :is(.ip-hero, .dt-hero, .tp-hero, .footer) { b
 html body .header, html body .header.is-scrolled, html body .header.menu-open { background: var(--champ) !important; border-bottom-color: rgba(133, 105, 47, .12) !important; }
 @media (max-width: 1100px) { html body .nav { background: var(--champ) !important; } }
 html body .lang-switch { background: #fff; }
+
+/* Treatments page header: real Ayurveda photo faded into champagne (text side stays clear) */
+html body .tp-hero { position: relative; isolation: isolate; overflow: clip; }
+html body .tp-hero > * { position: relative; z-index: 1; }
+html body .tp-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, #F1E7D6 0%, rgba(241, 231, 214, .96) 38%, rgba(241, 231, 214, .55) 70%, rgba(241, 231, 214, .35) 100%), url("images/ay-2-1000.webp") right center / cover no-repeat;
+}
+html[dir="rtl"] body .tp-hero::after {
+  background: linear-gradient(270deg, #F1E7D6 0%, rgba(241, 231, 214, .96) 38%, rgba(241, 231, 214, .55) 70%, rgba(241, 231, 214, .35) 100%), url("images/ay-2-1000.webp") left center / cover no-repeat;
+}
+@media (max-width: 760px) {
+  html body .tp-hero::after, html[dir="rtl"] body .tp-hero::after { background: linear-gradient(180deg, rgba(241, 231, 214, .82) 0%, rgba(241, 231, 214, .96) 30%, #F1E7D6 50%), url("images/ay-2-600.webp") center top / 100% auto no-repeat; }
+}
