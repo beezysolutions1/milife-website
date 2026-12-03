@@ -2523,3 +2523,51 @@ html body .band--linen, html body :is(.ip-hero, .dt-hero, .tp-hero, .footer) { b
 html body .header, html body .header.is-scrolled, html body .header.menu-open { background: var(--champ) !important; border-bottom-color: rgba(133, 105, 47, .12) !important; }
 @media (max-width: 1100px) { html body .nav { background: var(--champ) !important; } }
 html body .lang-switch { background: #fff; }
+
+/* ==========================================================================
+   TRUST STRIP: ongoing premium motion (starts after the entrance)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Gold shimmer sweeping across the numbers */
+  .trust.is-live b > span:first-child {
+    background: linear-gradient(100deg, var(--forest) 0%, var(--forest) 40%, #C9A961 50%, var(--forest) 60%, var(--forest) 100%);
+    background-size: 250% 100%; background-position: 100% 0;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: trustShimmer 6s ease-in-out 2.4s infinite;
+  }
+  .trust.is-live li:nth-child(2) b > span:first-child { animation-delay: 3s; }
+  .trust.is-live li:nth-child(3) b > span:first-child { animation-delay: 3.6s; }
+  @keyframes trustShimmer { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0% 0; } }
+
+  /* 2. Icons float gently and glow */
+  .trust.is-live .trust-ic { animation: trustFloat 5s ease-in-out 2s infinite; }
+  .trust.is-live li:nth-child(2) .trust-ic { animation-delay: 2.8s; }
+  .trust.is-live li:nth-child(3) .trust-ic { animation-delay: 3.6s; }
+  @keyframes trustFloat {
+    0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(184, 151, 88, 0); }
+    50% { transform: translateY(-4px); box-shadow: 0 10px 22px -10px rgba(184, 151, 88, .55); }
+  }
+
+  /* 3. A light runs down each divider line */
+  .trust li { position: relative; }
+  .trust.is-live li + li::after {
+    content: ""; position: absolute; inset-inline-start: -1px; top: 0; width: 1px; height: 46px;
+    background: linear-gradient(180deg, transparent, #C9A961, transparent);
+    animation: trustRun 4.5s ease-in-out 2.6s infinite; opacity: 0;
+  }
+  .trust.is-live li:nth-child(3)::after { animation-delay: 3.4s; }
+  @keyframes trustRun { 0% { transform: translateY(-10%); opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(260%); opacity: 0; } }
+
+  /* 4. Stars twinkle one after another */
+  .trust.is-live .trust-stars i { animation: trustTwinkle 5s ease-in-out infinite; }
+  .trust.is-live .trust-stars i:nth-child(1) { animation-delay: 2.6s; }
+  .trust.is-live .trust-stars i:nth-child(2) { animation-delay: 2.75s; }
+  .trust.is-live .trust-stars i:nth-child(3) { animation-delay: 2.9s; }
+  .trust.is-live .trust-stars i:nth-child(4) { animation-delay: 3.05s; }
+  .trust.is-live .trust-stars i:nth-child(5) { animation-delay: 3.2s; }
+  @keyframes trustTwinkle { 0%, 12%, 100% { transform: scale(1); color: var(--gold); text-shadow: none; } 6% { transform: scale(1.35); color: #E3B95A; text-shadow: 0 0 8px rgba(227, 185, 90, .8); } }
+
+  /* 5. Hover: icon fills with green */
+  .trust li:hover .trust-ic { background: var(--forest); color: var(--gold-soft); transition: background .4s, color .4s; }
+}
+@media (max-width: 640px) { .trust.is-live li + li::after { display: none; } }
