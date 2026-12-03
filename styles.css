@@ -2621,3 +2621,24 @@ html[dir="rtl"] body .ab-hero.ab-hero::after { background: linear-gradient(270de
 html body .st-hero.st-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 40%, rgba(5, 38, 39, .15) 75%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 28% / cover no-repeat !important; }
 html[dir="rtl"] body .st-hero.st-hero::after { transform: scaleX(-1); background: linear-gradient(90deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 40%, rgba(5, 38, 39, .15) 75%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 28% / cover no-repeat !important; }
 @media (max-width: 760px) { html body .st-hero.st-hero::after, html[dir="rtl"] body .st-hero.st-hero::after { transform: none; background: linear-gradient(180deg, rgba(5, 38, 39, .35), rgba(5, 38, 39, .88) 72%), var(--hero-img) 70% 25% / cover no-repeat !important; } }
+/* Patient stories hero: show the whole photo at its natural shape (no zoom crop) on the far side */
+html body .st-hero.st-hero { background: #0B2B2C !important; }
+html body .st-hero.st-hero::after { transform: none !important; background: linear-gradient(90deg, #0B2B2C 0%, #0B2B2C 34%, rgba(11, 43, 44, .55) 48%, rgba(11, 43, 44, 0) 64%), var(--hero-img) right center / auto 100% no-repeat, #0B2B2C !important; }
+html[dir="rtl"] body .st-hero.st-hero::after { transform: none !important; background: linear-gradient(270deg, #0B2B2C 0%, #0B2B2C 34%, rgba(11, 43, 44, .55) 48%, rgba(11, 43, 44, 0) 64%), var(--hero-img) left center / auto 100% no-repeat, #0B2B2C !important; }
+@media (max-width: 760px) {
+  html body .st-hero.st-hero { padding-top: calc(var(--header-h) + 64vw) !important; }
+  html body .st-hero.st-hero::after, html[dir="rtl"] body .st-hero.st-hero::after { background: linear-gradient(180deg, rgba(11, 43, 44, 0) 0%, rgba(11, 43, 44, 0) calc(var(--header-h) + 40vw), #0B2B2C calc(var(--header-h) + 75vw)), var(--hero-img) center var(--header-h) / 100% auto no-repeat, #0B2B2C !important; }
+}
+html body .st-hero.st-hero::after { background: #0B2B2C !important; }
+html body .st-hero.st-hero::before { content: "" !important; display: block !important; position: absolute; z-index: 0; top: 0; bottom: 0; inset-inline-end: 0; height: 100%; aspect-ratio: 4 / 3; max-width: 72%; pointer-events: none; background: var(--hero-img) center / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); }
+html[dir="rtl"] body .st-hero.st-hero::before { -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 28%); mask-image: linear-gradient(270deg, transparent 0%, #000 28%); }
+html body .st-hero.st-hero::after { z-index: -1; }
+@media (max-width: 760px) {
+  html body .st-hero.st-hero::before { top: var(--header-h); bottom: auto; height: auto; width: 100%; max-width: none; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+}
+html body .st-hero.st-hero::before { left: auto !important; right: 0 !important; inset-block: 0 !important; width: auto !important; transform: none !important; opacity: 1 !important; }
+html[dir="rtl"] body .st-hero.st-hero::before { right: auto !important; left: 0 !important; }
+@media (max-width: 760px) { html body .st-hero.st-hero::before, html[dir="rtl"] body .st-hero.st-hero::before { left: 0 !important; right: 0 !important; top: var(--header-h) !important; bottom: auto !important; width: 100% !important; height: auto !important; } }
+html[dir="rtl"] body .st-hero.st-hero::before { -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 28%) !important; mask-image: linear-gradient(270deg, transparent 0%, #000 28%) !important; }
+html body:not(#_) .st-hero.st-hero::before { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+html[dir="rtl"] body .st-hero.st-hero::after { background: #0B2B2C !important; transform: none !important; }
