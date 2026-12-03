@@ -2505,12 +2505,3 @@ html[lang="ar"] :is(.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1) { letter-sp
 @media (max-width: 640px) { h1, h2, .ip-h, .hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.018em; line-height: 1.08; } }
 html[lang="ar"] :is(h1, h2, .ip-h) { letter-spacing: 0 !important; }
 
-/* ==========================================================================
-   21 PATHWAYS: refined lotus-pond line illustration
-   Sits in the empty space above the intro sentence; never behind text.
-   ========================================================================== */
-section#treatments#treatments { position: relative; overflow: clip; background: #fff !important; }
-.tp-head { position: relative; }
-.tp-lotus { position: absolute; right: -10px; bottom: calc(100% - 52px); width: clamp(300px, 30vw, 420px); height: auto; pointer-events: none; }
-[dir="rtl"] .tp-lotus { right: auto; left: -10px; transform: scaleX(-1); }
-@media (max-width: 1000px) { .tp-lotus { display: none; } }
