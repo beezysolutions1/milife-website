@@ -2,7 +2,7 @@
    IDEA    the printed prospectus of a Kerala heritage retreat: laterite, lamplight, botanical green, bronze rules
    PICTURE the real dusk photograph of the Kottakkal campus, full-bleed, headline in its quiet lower-left corner
    COLOUR  white #FFFFFF ground, pale teal-grey #F5F8F7 bands, deep brand teal #0B2B2C / #052627 lead (matches the logo and poster guidelines), bronze #B89758 hairlines, charcoal #222524 text
-   TYPE    Manrope display (bold, tight, outlined accent line in the hero) + DM Sans text
+   TYPE    Outfit (English, matches the logo wordmark) + Readex Pro (Arabic, Outfit's partner)
    LAYOUT  laptop: photo fills the first screen with the trust figures on its foot; phone: photo, headline, two buttons */
 
 :root {
@@ -22,8 +22,8 @@
   --on-dark: #F4EFE6;
   --on-dark-soft: rgba(244, 239, 230, .76);
   --line-dark: rgba(244, 239, 230, .16);
-  --serif: "Manrope", "DM Sans", system-ui, sans-serif;
-  --sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: "Outfit", system-ui, sans-serif;
+  --sans: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
   --gutter: max(5vw, 16px);
   --maxw: 1240px;
   --ease: cubic-bezier(.22, .61, .36, 1);
@@ -1285,7 +1285,7 @@ html.lenis, html.lenis body { height: auto; }
 /* =====================================================================
    ARABIC (RTL) PAGE
    ===================================================================== */
-html[lang="ar"] { --serif: "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif; --sans: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif; }
+html[lang="ar"] { --serif: "Readex Pro", "Outfit", system-ui, sans-serif; --sans: "Readex Pro", "Outfit", system-ui, sans-serif; }
 html[lang="ar"] body { font-family: var(--sans); }
 /* Arabic letters join; tracking breaks the joins, so remove it everywhere */
 html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; text-transform: none !important; }
@@ -1331,7 +1331,7 @@ html[lang="ar"] .trust b { justify-content: flex-end; flex-direction: row-revers
 /* Language switch: two tags, current one filled */
 .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; flex: none; direction: ltr; }
 .ls-opt { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: .84rem; font-weight: 600; color: var(--forest); letter-spacing: .04em; transition: background .3s, color .3s; }
-.ls-opt[lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; font-size: .9rem; }
+.ls-opt[lang="ar"] { font-family: "Readex Pro", var(--sans); letter-spacing: 0; font-size: .9rem; }
 a.ls-opt:hover { background: var(--linen); color: var(--gold-ink); }
 .ls-opt.is-current { background: var(--forest); color: #fff; cursor: default; }
 @media (max-width: 1100px) { .lang-switch { margin-inline-start: auto; } .menu-toggle { margin-inline-start: 10px; } }
@@ -1359,8 +1359,8 @@ a.ls-opt:hover { color: var(--gold-ink); }
 .ls-opt[lang="ar"] { padding-bottom: 2px; }
 
 /* EN tag: refined Latin caps, optically matched to the Arabic label */
-.lang-switch .ls-opt[lang="en"], html[lang="ar"] .lang-switch .ls-opt[lang="en"] { font-family: "Manrope", "DM Sans", system-ui, sans-serif !important; font-size: .74rem; font-weight: 600; letter-spacing: .16em !important; padding-left: calc(14px + .16em); text-transform: uppercase; line-height: 1; }
-.lang-switch .ls-opt[lang="ar"], html[lang="ar"] .lang-switch .ls-opt[lang="ar"] { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif !important; font-size: .9rem; font-weight: 600; line-height: 1; padding-bottom: 3px; }
+.lang-switch .ls-opt[lang="en"], html[lang="ar"] .lang-switch .ls-opt[lang="en"] { font-family: "Outfit", system-ui, sans-serif !important; font-size: .74rem; font-weight: 600; letter-spacing: .16em !important; padding-left: calc(14px + .16em); text-transform: uppercase; line-height: 1; }
+.lang-switch .ls-opt[lang="ar"], html[lang="ar"] .lang-switch .ls-opt[lang="ar"] { font-family: "Readex Pro", system-ui, sans-serif !important; font-size: .9rem; font-weight: 600; line-height: 1; padding-bottom: 3px; }
 .lang-switch .ls-opt { min-width: 52px; height: 34px; }
 .lang-switch a.ls-opt { color: rgba(11, 43, 44, .62); }
 .lang-switch a.ls-opt:hover { color: var(--gold-ink); }
@@ -2469,3 +2469,20 @@ main > .ip-sec:nth-of-type(odd) :is(.ip-card, .ip-step, .why-item, .ip-panel, .r
 
 /* Homepage: content sections plain white; the linen doctors band and dark bands give the rhythm */
 #why { background-color: var(--linen) !important; border-block: 1px solid rgba(11, 43, 44, .06); }
+
+/* ==========================================================================
+   TYPE: Outfit (English) + Readex Pro (Arabic)
+   Outfit is geometric and runs light, so headings sit at 500/600 and body
+   text gets a touch more size and spacing for comfortable reading.
+   ========================================================================== */
+body { font-size: 17px; letter-spacing: .005em; }
+h1, h2, h3, h4, .ip-h, .display, .campus-name, .doc-name, .bf-title { font-weight: 500; letter-spacing: -.025em; }
+.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { font-weight: 500; letter-spacing: -.03em; }
+h3, .doc-name, .tcard h3 { font-weight: 500; }
+.btn, .chip, .nav a, .header .btn { font-weight: 500; letter-spacing: .005em; }
+.trust b, .hero-stat b, .ip-stats b, .tp-stats b { font-weight: 400; letter-spacing: -.03em; }
+html[lang="ar"] body { font-size: 16.5px; letter-spacing: 0; }
+html[lang="ar"] :is(h1, h2, h3, h4, .ip-h) { font-weight: 500; letter-spacing: 0; line-height: 1.4; }
+html[lang="ar"] .hero h1 { line-height: 1.32; }
+html[lang="ar"] p, html[lang="ar"] li { line-height: 1.9; }
+html[lang="ar"] .btn, html[lang="ar"] .nav a { font-weight: 500; }
