@@ -2611,3 +2611,8 @@ html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(270de
 @media (max-width: 760px) { html body .dh-hero.dh-hero::after, html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .45), rgba(5, 38, 39, .9) 70%), var(--hero-img) 70% 22% / cover no-repeat !important; } }
 html[dir="rtl"] body .dh-hero.dh-hero::after { transform: scaleX(-1); } html[dir="rtl"] body .dh-hero.dh-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .9) 0%, rgba(5, 38, 39, .7) 42%, rgba(5, 38, 39, .2) 75%, rgba(5, 38, 39, .1) 100%), var(--hero-img) center 10% / cover no-repeat !important; }
 @media (min-width: 761px) { html body .dh-hero.dh-hero { min-height: clamp(460px, 66vh, 620px); } }
+/* About hero: the Kottakkal campus at sunrise, taller, building in frame */
+@media (min-width: 761px) { html body .ab-hero.ab-hero { min-height: clamp(460px, 66vh, 620px); } }
+html body .ab-hero.ab-hero::after { background: linear-gradient(90deg, rgba(5, 38, 39, .88) 0%, rgba(5, 38, 39, .62) 42%, rgba(5, 38, 39, .15) 78%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 58% / cover no-repeat !important; }
+html[dir="rtl"] body .ab-hero.ab-hero::after { background: linear-gradient(270deg, rgba(5, 38, 39, .88) 0%, rgba(5, 38, 39, .62) 42%, rgba(5, 38, 39, .15) 78%, rgba(5, 38, 39, .05) 100%), var(--hero-img) center 58% / cover no-repeat !important; }
+@media (max-width: 760px) { html body .ab-hero.ab-hero::after, html[dir="rtl"] body .ab-hero.ab-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .35), rgba(5, 38, 39, .88) 72%), var(--hero-img) 60% center / cover no-repeat !important; } }
