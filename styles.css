@@ -2505,3 +2505,6 @@ html[lang="ar"] :is(.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1) { letter-sp
 @media (max-width: 640px) { h1, h2, .ip-h, .hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.018em; line-height: 1.08; } }
 html[lang="ar"] :is(h1, h2, .ip-h) { letter-spacing: 0 !important; }
 
+
+/* 21 pathways: champagne background (white cards sit on it) */
+section#treatments#treatments#treatments { background: linear-gradient(180deg, #F8F2E6 0%, #F3EADB 100%) !important; }
