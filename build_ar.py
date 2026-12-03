@@ -197,6 +197,8 @@ TEXT = [
      "اضغط إرسال في واتساب وسيرد عليك فريقنا قريبًا. يمكنك أيضًا إرفاق التقارير أو صور الأشعة هناك."),
     ("Edit my details", "تعديل بياناتي"),
     ("More from Milife", "المزيد من ماي لايف"),
+    ("Our treatments", "علاجاتنا"), ("Our doctors", "أطباؤنا"), ("Our campuses", "فروعنا"), ("Why Milife", "لماذا ماي لايف"),
+    ("Gulf countries our families come from", "دول خليجية تأتي منها عائلاتنا"),
     ("An Ayurveda and rehabilitation hospital in Kottakkal, Kerala, the home of Ayurveda for more than a century.",
      "مستشفى للأيورفيدا والتأهيل في كوتاكال، كيرالا، موطن الأيورفيدا منذ أكثر من قرن."),
     ("Top treatments", "أبرز العلاجات"), ("All treatments", "جميع العلاجات"), ("Milife", "ماي لايف"),
