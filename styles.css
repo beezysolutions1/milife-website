@@ -22,7 +22,7 @@
   --on-dark: #F4EFE6;
   --on-dark-soft: rgba(244, 239, 230, .76);
   --line-dark: rgba(244, 239, 230, .16);
-  --serif: "Outfit", system-ui, sans-serif;
+  --serif: "Marcellus", "Outfit", Georgia, serif;
   --sans: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
   --gutter: max(5vw, 16px);
   --maxw: 1240px;
@@ -1285,7 +1285,7 @@ html.lenis, html.lenis body { height: auto; }
 /* =====================================================================
    ARABIC (RTL) PAGE
    ===================================================================== */
-html[lang="ar"] { --serif: "Readex Pro", "Outfit", system-ui, sans-serif; --sans: "Readex Pro", "Outfit", system-ui, sans-serif; }
+html[lang="ar"] { --serif: "El Messiri", "Readex Pro", system-ui, sans-serif; --sans: "Readex Pro", "Outfit", system-ui, sans-serif; }
 html[lang="ar"] body { font-family: var(--sans); }
 /* Arabic letters join; tracking breaks the joins, so remove it everywhere */
 html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; text-transform: none !important; }
@@ -2488,3 +2488,17 @@ html[lang="ar"] p, html[lang="ar"] li { line-height: 1.9; }
 html[lang="ar"] .btn, html[lang="ar"] .nav a { font-weight: 500; }
 /* No emblem watermark behind the campus cards */
 .band--forest.campuses::before { content: none !important; display: none !important; }
+
+/* ==========================================================================
+   PREMIUM HEADINGS: Marcellus (English) + El Messiri (Arabic)
+   Marcellus has a single weight; size and spacing do the work.
+   ========================================================================== */
+h1, h2, h3, h4, .ip-h, .display, .campus-name, .doc-name, .bf-title, .footer-h,
+.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1, .tcard h3, .why-item h3 { font-family: var(--serif); font-weight: 400 !important; letter-spacing: -.005em; }
+.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.012em; line-height: 1.08; }
+h1 *, h2 *, h3 * { font-weight: inherit; }
+.trust b, .hero-stat b, .ip-stats b, .tp-stats b { font-family: var(--serif); font-weight: 400; letter-spacing: 0; }
+/* Small headings stay crisp: cards and labels a touch larger */
+.tcard h3, .why-item h3, .doc-name { font-size: 1.12em; }
+html[lang="ar"] :is(h1, h2, h3, h4, .ip-h, .campus-name, .doc-name, .footer-h) { font-weight: 600 !important; letter-spacing: 0; }
+html[lang="ar"] .hero h1 { line-height: 1.35; }
