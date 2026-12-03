@@ -2508,3 +2508,14 @@ html[lang="ar"] :is(h1, h2, .ip-h) { letter-spacing: 0 !important; }
 
 /* 21 pathways: champagne background (white cards sit on it) */
 section#treatments#treatments#treatments { background: linear-gradient(180deg, #F8F2E6 0%, #F3EADB 100%) !important; }
+
+/* ==========================================================================
+   SITE-WIDE CHAMPAGNE: every white page area becomes warm champagne.
+   Cards, forms and the header stay white so they lift off the background.
+   ========================================================================== */
+:root { --champ: #F8F2E6; --champ-deep: #F1E7D6; --linen: #F3EADB; }
+html body { background: var(--champ); }
+html body :is(.trust, #why, #stories, #contact:not(.close), main > .ip-sec:not(.band), .dt-body, .tp-cond, .bl-sec, .lg-sec, .ar-sec, .ar-more, .band:not(.band--forest):not(.close):not(.hero)) { background-color: var(--champ) !important; background-image: none !important; }
+html body main > .ip-sec:not(.band):nth-of-type(odd):not(#_), html body #why:not(#_) { background-color: var(--champ-deep) !important; border-color: rgba(133, 105, 47, .08) !important; }
+html body .band--linen, html body :is(.ip-hero, .dt-hero, .tp-hero, .footer) { background-color: var(--champ-deep) !important; }
+.trust { box-shadow: inset 0 -1px 0 rgba(133, 105, 47, .1) !important; }
