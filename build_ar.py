@@ -33,8 +33,8 @@ HEAD = [
     ('content="The Milife Medicity campus in Kottakkal, Kerala at dusk"',
      'content="حرم ماي لايف مدسيتي في كوتاكال، كيرالا عند الغروب"'),
     # Arabic typeface: Readex Pro, designed as the Arabic partner of Outfit
-    ('family=Marcellus&amp;family=Outfit:wght@300;400;500;600;700',
-     'family=El+Messiri:wght@500;600&amp;family=Readex+Pro:wght@300;400;500;600;700&amp;family=Marcellus&amp;family=Outfit:wght@400;500;600'),
+    ('family=Inter+Tight:wght@600;700&amp;family=Outfit:wght@300;400;500;600;700',
+     'family=Readex+Pro:wght@300;400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;family=Outfit:wght@400;500;600'),
 ]
 
 # ---- attributes (alt / aria-label) ------------------------------------------
