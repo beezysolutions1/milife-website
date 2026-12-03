@@ -699,6 +699,48 @@ def seo_files():
     print(f"Wrote sitemap.xml ({len(rows)} URLs) and robots.txt")
 
 
+
+# ---- Photo heroes on inner pages (same treatment as the Treatments page) -----
+HERO_IMG = {
+    "about": "about-hero-1300", "gcc": "gcc-guest-1300", "stay": "stay-room-1300", "specialities": "sp-hero-1300",
+    "doctors": "real-physio-hall-1600", "therapies": "ay-1-1000", "gallery": "stay-pool-1300", "stories": "stay-veranda-1300",
+    "faq": "stay-walkway-1300", "contact": "hero-kottakkal-1600", "blog": "ay-5-1000",
+    "privacy": "campus-kottakkal-1200", "refund": "campus-kottakkal-1200", "cancellation": "campus-kottakkal-1200",
+    "pricing": "campus-kottakkal-1200", "terms": "campus-kottakkal-1200",
+    "treatment-motor-neurone-disease-rehabilitation": "tx-paralysis-rehabilitation-1300",
+    "treatment-metabolic-lifestyle-disorders": "tx-obesity-management-weight-loss-1300",
+    "treatment-dialysis-medical-support": "sp-hero-1300",
+    "treatment-infertility-support": "tx-rejuvenation-lifestyle-programs-1300",
+}
+
+
+def photo_heroes():
+    """Give every inner page hero a full photo background with a dark green wash.
+    Homepage, Treatments (already done) and the booking page are left alone."""
+    import glob
+    n = 0
+    for f in sorted(glob.glob("*.html")):
+        stem = f[:-5]
+        base = stem[:-3] if stem.endswith("-ar") else stem
+        if base in ("index", "ar", "treatments", "book"):
+            continue
+        s = open(f, encoding="utf-8").read()
+        m = re.search(r'<section class="((?:ip-hero|dt-hero)[^"]*)"', s)
+        if not m or "ph-hero" in m.group(1):
+            continue
+        img = HERO_IMG.get(base)
+        if not img:
+            hm = re.search(r'images/((?:tx|sp|stay|about|gcc|ay)-[a-z0-9-]+?)-(?:700|1300)\.webp', s[m.start():m.start() + 4000])
+            if base.startswith("blog-"):
+                hm = re.search(r'<figure class="dt-photo ar-photo[^>]*><img src="images/([a-z0-9-]+?)-700\.webp', s)
+            img = (hm.group(1) + "-1300") if hm else "campus-kottakkal-1200"
+        tag = f'<section class="{m.group(1)} ph-hero" style="--hero-img:url(images/{img}.webp)"'
+        s = s[:m.start()] + tag + s[m.end():]
+        open(f, "w", encoding="utf-8").write(s)
+        n += 1
+    print(f"Photo heroes on {n} pages")
+
+
 if __name__ == "__main__":
     build_ar.main()
     book_page("index.html", "en")
@@ -713,4 +755,5 @@ if __name__ == "__main__":
     legal_pages("ar.html", "ar")
     blog_pages("index.html", "en")
     blog_pages("ar.html", "ar")
+    photo_heroes()
     seo_files()

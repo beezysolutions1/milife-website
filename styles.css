@@ -2546,3 +2546,40 @@ html body .tp-hero .tp-stats { background: rgba(5, 38, 39, .78) !important; -web
 html body .tp-hero .tp-stats > * { border-color: rgba(227, 206, 159, .2) !important; background: transparent !important; }
 html body .tp-hero .tp-stats b, html body .tp-hero .tp-stats b * { color: #fff !important; }
 html body .tp-hero .tp-stats span:not([data-count]) { color: rgba(255, 255, 255, .78) !important; }
+
+/* ==========================================================================
+   PHOTO HEROES on inner pages (matches the Treatments page header)
+   Full photo + dark green wash; white text; side photo hidden (it's the background now)
+   ========================================================================== */
+html body .ph-hero.ph-hero { position: relative; isolation: isolate; overflow: clip; background: #0B2B2C !important; border-bottom: 0; min-height: clamp(380px, 54vh, 560px); display: flex; align-items: flex-end; }
+html body .ph-hero > * { position: relative; z-index: 1; width: 100%; }
+html body .ph-hero.ph-hero::before { content: none !important; display: none !important; }
+html body .ph-hero.ph-hero::after {
+  content: "" !important; display: block !important; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  width: auto; height: auto; aspect-ratio: auto; translate: none; transform: none; opacity: 1; -webkit-mask: none; mask: none;
+  background: linear-gradient(90deg, rgba(5, 38, 39, .86) 0%, rgba(5, 38, 39, .6) 45%, rgba(5, 38, 39, .15) 100%), var(--hero-img) center / cover no-repeat !important;
+}
+html[dir="rtl"] body .ph-hero.ph-hero::after { background: linear-gradient(270deg, rgba(5, 38, 39, .86) 0%, rgba(5, 38, 39, .6) 45%, rgba(5, 38, 39, .15) 100%), var(--hero-img) center / cover no-repeat !important; }
+@media (max-width: 760px) {
+  html body .ph-hero.ph-hero { min-height: 0; }
+  html body .ph-hero.ph-hero::after, html[dir="rtl"] body .ph-hero.ph-hero::after { background: linear-gradient(180deg, rgba(5, 38, 39, .5) 0%, rgba(5, 38, 39, .78) 55%, rgba(5, 38, 39, .9) 100%), var(--hero-img) center / cover no-repeat !important; }
+}
+/* Single column: the photo is now the background */
+.ph-hero .dt-hero-grid { display: block !important; }
+.ph-hero .dt-photo { display: none !important; }
+.ph-hero .dt-hero-grid > div { max-width: 640px; }
+/* Text colours on the photo */
+html body .ph-hero :is(h1, h1 *) { color: #fff !important; }
+html body .ph-hero :is(.ip-lede, .dt-feel, p) { color: rgba(255, 255, 255, .88) !important; }
+html body .ph-hero :is(.dt-cat, .bl-meta, .bl-meta b, .lg-upd) { color: var(--gold-soft) !important; }
+html body .ph-hero .crumbs, html body .ph-hero .crumbs span { color: rgba(255, 255, 255, .72) !important; }
+html body .ph-hero .crumbs a { color: var(--gold-soft) !important; border-color: rgba(227, 206, 159, .4) !important; text-decoration-color: rgba(227, 206, 159, .5); }
+html body .ph-hero .btn--forest { background: linear-gradient(135deg, #E3CE9F, #C2A263) !important; color: #052627 !important; border-color: transparent !important; }
+html body .ph-hero .btn--forest svg { color: #052627 !important; }
+html body .ph-hero .btn--line { background: transparent !important; color: #fff !important; border-color: rgba(255, 255, 255, .5) !important; }
+html body .ph-hero .btn--line svg { color: #fff !important; }
+/* Policy tabs on the photo: dark glass pills */
+html body .ph-hero .lg-tabs a { background: rgba(5, 38, 39, .55) !important; color: #fff !important; border: 1px solid rgba(227, 206, 159, .3) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html body .ph-hero .lg-tabs a[aria-current="page"] { background: var(--gold-soft) !important; color: #052627 !important; border-color: var(--gold-soft) !important; }
+/* Blog article: hero shows the photo, so the duplicate photo below is hidden */
+.page-article .ar-photo { display: none; }
