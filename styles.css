@@ -2905,3 +2905,29 @@ html[lang="ar"] .ab-feat b { font-family: "Cairo", sans-serif; letter-spacing: 0
 html body:not(#_) .tps-stars .star-half { display: inline; color: transparent !important; -webkit-text-fill-color: transparent;
   background-image: linear-gradient(90deg, #F4EFE6 50%, rgba(244, 239, 230, .3) 50%); }
 html body:not(#_) .star-half { -webkit-text-fill-color: transparent; }
+
+/* ===== Treatments hero: show the whole photo, sharp (source is 4:3, 1000px) ===== */
+@media (min-width: 1000px) {
+  html body:not(#_) .tp-hero.tp-hero.tp-hero.tp-hero:not(#_) {
+    --tp-photo-w: min(40vw, 520px);
+    padding-top: calc(var(--header-h) + clamp(40px, 5vw, 64px)) !important;
+  }
+  html body:not(#_) .tp-hero.tp-hero.tp-hero.tp-hero:not(#_)::after {
+    inset: calc(var(--header-h) + clamp(40px, 5vw, 64px)) auto auto auto !important;
+    inset-inline-end: calc((100% - min(100%, var(--maxw))) / 2 + var(--gutter)) !important;
+    width: var(--tp-photo-w) !important; height: calc(var(--tp-photo-w) * .75) !important;
+    border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .65); outline: 1px solid rgba(227, 206, 159, .28); outline-offset: 6px;
+    background: var(--hero-img) center / cover no-repeat !important;
+  }
+  html body:not(#_) .tp-hero .crumbs, html body:not(#_) .tp-hero .tp-head > .reveal:first-child {
+    max-width: calc(100% - var(--tp-photo-w) - 56px);
+  }
+  html body:not(#_) .tp-hero .tp-head > .reveal:first-child { min-height: calc(var(--tp-photo-w) * .75 - 60px); display: flex; flex-direction: column; justify-content: center; }
+  html body:not(#_) .tp-hero .tp-stats { margin-top: clamp(32px, 4vw, 48px) !important; }
+}
+@media (max-width: 760px) {
+  html body:not(#_) .tp-hero.tp-hero.tp-hero.tp-hero:not(#_) { --ph-photo: 75vw; }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  html body:not(#_) .tp-hero.tp-hero.tp-hero.tp-hero:not(#_) { --ph-photo: 66vw; }
+}
