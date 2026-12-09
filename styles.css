@@ -2818,3 +2818,25 @@ html[lang="ar"] .ab-kick { font-family: "Cairo", sans-serif; letter-spacing: 0; 
 .bk-notes li::before { content: ""; position: absolute; inset-inline-start: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .ga-day .ip-big { max-width: 62ch; }
 .ab-story-in details.rm, .ct-intl details.rm { margin-top: 20px; }
+
+/* ===== Hero photos first: the photo is shown clear, the title sits on a band below it (inner pages) ===== */
+.tp-hero { --hero-img: url("images/ay-2-1000.webp"); }
+.dh-hero { --hero-pos: center 8%; }
+html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_) {
+  --ph-photo: clamp(230px, 48vh, 500px);
+  display: block; min-height: 0 !important;
+  padding-top: calc(var(--header-h) + var(--ph-photo) + clamp(28px, 4vw, 44px)) !important;
+  padding-bottom: clamp(36px, 5vw, 60px) !important;
+  background: #0B2B2C !important;
+}
+html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_)::after {
+  content: "" !important; display: block !important; position: absolute; z-index: 0; pointer-events: none;
+  inset: var(--header-h) 0 auto 0 !important; height: var(--ph-photo) !important; width: auto !important;
+  transform: none !important; opacity: 1 !important; -webkit-mask: none !important; mask: none !important;
+  background: linear-gradient(180deg, rgba(11, 43, 44, 0) 78%, rgba(11, 43, 44, .55) 100%), var(--hero-img) var(--hero-pos, center) / cover no-repeat !important;
+}
+html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_)::before { content: none !important; display: none !important; }
+@media (max-width: 760px) {
+  html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_) { --ph-photo: clamp(210px, 58vw, 300px); }
+  html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_)::after { background: var(--hero-img) var(--hero-pos, center) / cover no-repeat !important; }
+}
