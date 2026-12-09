@@ -2874,3 +2874,13 @@ html[lang="ar"] .bk-tag { font-family: "Cairo", sans-serif; font-style: normal; 
 .ga-sub { margin: -4px 0 18px; max-width: 62ch; }
 html body:not(#_) .tc-ms:not(#_) { color: var(--gold-ink) !important; opacity: 1; }
 html body:not(#_) .tcard--feature .tc-ms:not(#_) { color: rgba(5, 38, 39, .78) !important; }
+
+/* ===== Exact reference text, kept light: clamped card previews, FAQ numbers ===== */
+.th-grid .th-card p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.q-n { font: 500 .85rem "Outfit", sans-serif; color: var(--gold-ink); margin-inline-end: 10px; letter-spacing: .04em; }
+.q-t { flex: 1; }
+.ab-feat { margin: 0 0 6px; color: var(--ink-soft); line-height: 1.7; max-width: 70ch; }
+.ab-feat b { display: block; font: 600 .78rem "Outfit", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px; }
+html[lang="ar"] .ab-feat b { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .9rem; }
+.sec-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+.sec-cta .btn { min-height: 46px; }

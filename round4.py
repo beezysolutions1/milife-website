@@ -11,9 +11,18 @@ UI = dict(
     allq=("All questions", "كل الأسئلة"), go=("Learn more", "اعرف المزيد"),
 )
 
+CTA = dict(book=("Book a Consultation", "احجز استشارة"), wa=("WhatsApp us", "راسلنا على واتساب"))
+
+
+def _cta(k, sfx):
+    """A quiet two-button call to action placed under content sections."""
+    return (f'<p class="sec-cta"><a class="btn btn--forest" href="book{sfx}.html">{CTA["book"][k]}</a>'
+            f'<a class="btn btn--line" href="https://wa.me/919526360000" rel="noopener">{CTA["wa"][k]}</a></p>')
+
+
 HOME_FAQ = dict(
     h=("Questions families ask", "أسئلة تطرحها العائلات"),
-    p=("Short answers to what most families want to know first.", "إجابات قصيرة عمّا تسأل عنه معظم العائلات أولًا."),
+    p=("Milife Medicity is an Ayurveda and rehabilitation hospital in Kottakkal. Ayurveda, physiotherapy and natural therapies help restore function and keep you healthy.", "إجابات قصيرة عمّا تسأل عنه معظم العائلات أولًا."),
     items=[
         (("What is Milife Medicity?", "ما هو ماي لايف مدسيتي؟"),
          ("Milife Medicity is an Ayurveda and rehabilitation hospital in Kottakkal, Kerala, India. It combines Ayurveda, physiotherapy, yoga and other natural therapies with rehabilitation care.",
@@ -37,68 +46,70 @@ HOME_FAQ = dict(
 )
 
 FAQ_EXTRA = [
-    (("What do I need to do if I plan to come to Milife for treatment?", "ماذا أفعل إذا كنت أخطط للقدوم إلى ماي لايف للعلاج؟"),
-     ("Send your medical report or tell us the details of the illness. If the doctor then advises you to come to the hospital, plan your visit on that advice.",
+    (("What I have to do if I plan to come to milife for treatment?", "ماذا أفعل إذا كنت أخطط للقدوم إلى ماي لايف للعلاج؟"),
+     ("You need to send your medical report or to inform the details of illness. After that, if the doctor advises you to come to the hospital you should do so, on his advice.",
       "أرسل تقريرك الطبي أو أخبرنا بتفاصيل الحالة. وإذا نصحك الطبيب بعد ذلك بالحضور إلى المستشفى، فخطط لزيارتك وفق نصيحته.")),
 ] + HOME_FAQ["items"][2:4] + HOME_FAQ["items"][5:6]
 
 ABOUT = dict(
     story=("Our story", "قصتنا"),
-    p1=("Milife Medicity is located in Kottakkal, Kerala, a city famous for Ayurveda, the traditional Indian therapy, for over a century. People from all over India and from around the world come to Kottakkal for this treatment.",
+    p1=("Milife Medicity is located in the city of Kottakkal, Kerala, India. This city is famous for Ayurveda, the traditional Indian therapy for over a century. People from all over India and from all over the world come to Kottakkal for this treatment.",
         "يقع ماي لايف مدسيتي في كوتاكال، كيرالا، المدينة المشهورة بالأيورفيدا، العلاج الهندي التقليدي، منذ أكثر من قرن. ويأتي إليها الناس من كل أنحاء الهند ومن حول العالم لتلقي هذا العلاج."),
     rest=[
-        ("Milife Medicity is a hospital specialised in alternative therapy. We offer all types of treatment in Ayurveda, including all its branches, and physiotherapy with modern facilities and advanced methods. We also offer yoga, ozone therapy, halotherapy, chelation therapy, acupuncture, Unani medicine and cupping therapy.",
+        ("Milife Medicity is a specialized hospital in Alternative Therapy offering you all types of treatments in Ayurveda, including all its branches and also offering Physiotherapy with modern facilities and advanced methods, as it offers Yoga, Ozone therapy, Halotherapy, Chelation therapy, Acupuncture, Unani medicine and Cupping therapy.",
          "ماي لايف مدسيتي مستشفى متخصص في العلاجات البديلة. نقدّم جميع أنواع العلاج بالأيورفيدا بكل فروعها، والعلاج الطبيعي بمرافق حديثة وأساليب متقدمة. كما نقدّم اليوغا، والعلاج بالأوزون، والعلاج بالملح، والعلاج بالاستخلاب، والوخز بالإبر، والطب اليوناني، والحجامة."),
-        ("If a patient’s condition calls for modern medicine alongside alternative medicine, we provide that too at Milife Medicity.",
+        ("If the patient requests modern medicine along with alternative medicine due to his disease condition, we provide that also in Milife Medicity.",
          "وإذا كانت حالة المريض تستدعي الطب الحديث إلى جانب الطب البديل، فإننا نوفّره أيضًا في ماي لايف مدسيتي."),
         ("Our doctors and physicians provide medical care for visitors, with treatment facilities and amenities for patients and families.",
          "يقدّم أطباؤنا الرعاية الطبية للزوار، مع مرافق علاجية وخدمات تناسب المرضى وعائلاتهم."),
-        ("Our ultimate goal is to provide complete health care and ample comfort for every patient and family who comes to us.",
+        ("Our ultimate goal is to provide complete health care and ample comfort for all our honorable brothers.",
          "هدفنا الأسمى أن نقدّم رعاية صحية متكاملة وراحة تامة لكل مريض وكل عائلة تأتي إلينا."),
     ],
-    tag=("A perfect holistic wellness clinic. Traditional Indian therapy, herbal treatment and rehabilitation in advanced ways.",
+    tag=("A Perfect Holistic Wellness clinic! Milife Medicity for Traditional Indian Therapy, Herbal treatment and Rehabilitation in advanced ways.",
          "عيادة متكاملة للعافية الشاملة: علاج هندي تقليدي، وعلاج بالأعشاب، وتأهيل بأساليب متقدمة."),
     offer=("Which treatments does Milife offer?", "ما العلاجات التي يقدمها ماي لايف؟"),
-    offer_p=("We provide treatment facilities of the highest quality, with high-quality amenities for patients and families.",
+    feat=("Distinguishing Features Of Milife", "ما يميّز ماي لايف"),
+    feat_p=("We provide all treatment facilities of the highest quality for our respected customers, and we also have high-quality amenities to honour them.", "نوفّر جميع المرافق العلاجية بأعلى جودة لعملائنا الكرام، كما نوفّر خدمات راقية تليق بهم."),
+    offer_p=("In Milife, we provide all treatment facilities of the highest quality for our respected customers, and we also have high-quality amenities.",
              "نوفّر مرافق علاجية بأعلى جودة، مع خدمات راقية للمرضى وعائلاتهم."),
     cards=[
         ("physiotherapy", ("Physiotherapy", "العلاج الطبيعي"), ("Rehabilitation", "التأهيل"),
-         ("Treats injuries, pain, muscle problems and illness of the body without medicines, using movement, exercise and manual techniques.",
+         ("Physiotherapy treats injuries, pain, muscle problems and illness of the body without medicines, using movement, exercise and manual techniques.",
           "يعالج الإصابات والألم ومشكلات العضلات وأمراض الجسم دون أدوية، بالحركة والتمارين والتقنيات اليدوية.")),
         ("yoga", ("Yoga", "اليوغا"), ("Mind & body", "العقل والجسد"),
-         ("A meditation and movement practice from India. Breathing, postures and awareness support recovery.",
+         ("Yoga is a meditation and movement practice that originated in India centuries ago. It uses breathing exercises, postures and awareness to support recovery.",
           "ممارسة للتأمل والحركة نشأت في الهند. يدعم التنفس والوضعيات والوعي رحلة التعافي.")),
         ("ozone-therapy", ("Ozone therapy", "العلاج بالأوزون"), ("Integrative care", "رعاية تكاملية"),
-         ("An alternative therapy that aims to increase oxygen in the body, given under clinical supervision.",
+         ("Ozone therapy is a form of alternative medicine that aims to increase oxygen in the body under clinical supervision.",
           "علاج بديل يهدف إلى زيادة الأكسجين في الجسم، ويُعطى تحت إشراف طبي.")),
         ("halotherapy", ("Halotherapy", "العلاج بالملح"), ("Salt therapy", "علاج بالملح"),
-         ("A drug-free natural treatment using micro particles of salt to support respiratory and skin conditions.",
+         ("Halotherapy is a drug-free natural treatment using micro particles of salt to support respiratory and skin conditions.",
           "علاج طبيعي دون أدوية يستخدم جزيئات دقيقة من الملح لدعم حالات الجهاز التنفسي والجلد.")),
         ("chelation-therapy", ("Chelation therapy", "العلاج بالاستخلاب"), ("Detox pathway", "مسار التخلص من السموم"),
-         ("A medical process that uses a chelating agent to remove heavy metals and minerals from the body.",
+         ("Chelation therapy is a medical process that involves administering a medicine called a chelator or chelating agent to remove heavy metals and minerals from the body.",
           "إجراء طبي يستخدم مادة مُستخلِبة لإزالة المعادن الثقيلة والأملاح المعدنية من الجسم.")),
         ("acupuncture", ("Acupuncture", "الوخز بالإبر"), ("Pain & balance", "الألم والتوازن"),
-         ("A key part of traditional Chinese medicine, commonly used to treat pain.",
+         ("Acupuncture is one of the key components of traditional Chinese medicine, and is commonly used to treat pain.",
           "من أهم مكونات الطب الصيني التقليدي، ويُستخدم عادةً لعلاج الألم.")),
         ("unani-hijama", ("Unani & cupping", "الطب اليوناني والحجامة"), ("Traditional care", "رعاية تقليدية"),
-         ("A traditional system that began in ancient Greece, offered at Milife together with cupping therapy (Hijama).",
+         ("Unani medicine is a traditional system that originated in ancient Greece. At Milife it is offered together with cupping therapy (Hijama).",
           "نظام علاجي تقليدي نشأ في اليونان القديمة، ويُقدَّم في ماي لايف مع الحجامة.")),
         ("ayurveda", ("Ayurveda", "الأيورفيدا"), ("Holistic medicine", "طب شامل"),
-         ("An ancient system of medicine from the Indian subcontinent, using herbs, diet and therapies such as Panchakarma.",
+         ("Ayurveda is an ancient system of medicine that originated in the Indian subcontinent thousands of years ago, using herbs, diet and therapies such as Panchakarma.",
           "نظام طبي عريق من شبه القارة الهندية، يعتمد على الأعشاب والغذاء وعلاجات مثل البانشاكارما.")),
     ],
 )
 
 CONTACT = dict(
     h=("International patients", "المرضى من خارج الهند"),
-    p=("Our international desk helps with medical visa guidance, airport transfers and family accommodation. Calls are answered in English and Arabic.",
+    p=("Our international desk helps with medical visa guidance, airport transfers, and family accommodation. GCC & international: call · English & Arabic.",
        "يساعدك مكتبنا الدولي في إرشادات التأشيرة الطبية، والتنقل من المطار وإليه، وسكن العائلة. ونجيب على المكالمات بالعربية والإنجليزية."),
     cards=[
         (("A clinical team, not sales", "فريق طبي، لا مندوبو مبيعات"),
-         ("Your message goes to physiatrists and senior care coordinators, never to automated sales channels.",
+         ("Routed to physiatrists and senior care coordinators — never automated sales channels.",
           "تصل رسالتك إلى أطباء التأهيل وكبار منسّقي الرعاية، لا إلى قنوات مبيعات آلية.")),
         (("GCC & international desk", "مكتب الخليج والمرضى الدوليين"),
-         ("Dedicated coordination for GCC and international patients, including remote review of your reports.",
+         ("Dedicated coordination for GCC & international patients, including remote report review.",
           "تنسيق مخصّص لمرضى الخليج والمرضى من الخارج، بما في ذلك مراجعة تقاريرك عن بُعد.")),
         (("Confidential", "سرية تامة"),
          ("Your health records and personal details are handled under strict confidentiality standards.",
@@ -108,11 +119,11 @@ CONTACT = dict(
         (("Airport & railway", "المطار ومحطة القطار"),
          ("Transfer coordination for domestic and international arrivals.", "تنسيق التنقل للقادمين من داخل الهند وخارجها.")),
         (("Accessibility", "سهولة الوصول"),
-         ("Wheelchair-accessible campus, with pickup available on request.", "حرم مهيّأ للكراسي المتحركة، مع خدمة التوصيل عند الطلب.")),
+         ("Wheelchair-accessible campus with pickup available on request.", "حرم مهيّأ للكراسي المتحركة، مع خدمة التوصيل عند الطلب.")),
         (("A calm place to heal", "مكان هادئ للتعافي"),
          ("A peaceful environment designed for healing.", "بيئة هادئة صُممت من أجل التعافي.")),
     ],
-    note=("Contacting us does not commit you to admission. It lets our team review your case and offer initial guidance.",
+    note=("Submitting does not commit you to admission. It lets our team review your case and offer initial guidance.",
           "تواصلك معنا لا يُلزمك بالدخول إلى المستشفى، بل يتيح لفريقنا مراجعة حالتك وتقديم إرشادات أولية."),
 )
 
@@ -128,13 +139,13 @@ GALLERY = dict(
     p=("Architecture designed for recovery, spaces built for hope.",
        "عمارة صُممت للتعافي، ومساحات بُنيت للأمل."),
     steps=[
-        (("Morning", "الصباح"), ("Panchakarma and Ayurvedic therapies open the day, easing body and mind before physical rehabilitation begins.",
+        (("Morning", "الصباح"), ("Panchakarma and Ayurvedic therapies open the day — easing the body and mind before physical rehabilitation begins.",
                                  "تبدأ اليوم علاجات البانشاكارما والأيورفيدا، فتريح الجسد والعقل قبل بدء التأهيل البدني.")),
-        (("Midday", "منتصف النهار"), ("Supported treadmill sessions with real-time feedback, guided by a physiotherapist, beside floor-to-ceiling garden views.",
+        (("Midday", "منتصف النهار"), ("Supported treadmill sessions with real-time feedback, guided by a dedicated physiotherapist beside floor-to-ceiling garden views.",
                                       "جلسات مشي مدعومة على جهاز المشي مع متابعة فورية، بإشراف أخصائي علاج طبيعي، أمام إطلالات واسعة على الحديقة.")),
-        (("Afternoon", "بعد الظهر"), ("Progress is reviewed by the full care team, so every next step in the plan stays coordinated and clear.",
+        (("Afternoon", "بعد الظهر"), ("Progress is reviewed by the full care team, so every next step in the recovery plan stays coordinated and clear.",
                                       "يراجع فريق الرعاية كاملًا التقدّم، لتبقى كل خطوة تالية في الخطة منسقة وواضحة.")),
-        (("Evening", "المساء"), ("As sessions wind down, the courtyards and walkways settle into a calm, lantern-lit stillness.",
+        (("Evening", "المساء"), ("As sessions wind down, the courtyards and walkways settle into a calm, lantern-lit stillness — a quiet close to every day of recovery.",
                                  "ومع انتهاء الجلسات، تهدأ الساحات والممرات في سكينة تضيئها الفوانيس.")),
     ],
 )
@@ -145,8 +156,9 @@ def _rm(k, inner):
             f'<span class="rm-less">{UI["less"][k]}</span></summary><div class="rm-body">{inner}</div></details>')
 
 
-def _q(k, q, a):
-    return (f'<details class="ip-q"><summary>{e(q[k])}<span class="ip-q-ic" aria-hidden="true"></span></summary>'
+def _q(k, q, a, n=None):
+    num = f'<span class="q-n" dir="ltr">{n:02d}</span> ' if n else ""
+    return (f'<details class="ip-q"><summary><span class="q-t">{num}{e(q[k])}</span><span class="ip-q-ic" aria-hidden="true"></span></summary>'
             f'<p>{e(a[k])}</p></details>')
 
 
@@ -168,7 +180,7 @@ def run(lang):
 
     # Homepage: short FAQ before the final call to action
     f = HOME_FAQ
-    qs = "".join(_q(k, q, a) for q, a in f["items"])
+    qs = "".join(_q(k, q, a, i + 1) for i, (q, a) in enumerate(f["items"]))
     html = (f'<section class="band home-faq" id="faq" aria-labelledby="hfaq-title"><div class="wrap hf-grid">'
             f'<div class="hf-intro reveal"><h2 class="display" id="hfaq-title">{e(f["h"][k])}</h2><p>{e(f["p"][k])}</p>'
             f'<a class="link" href="faq{sfx}.html">{UI["allq"][k]}{ARROW}</a></div>'
@@ -176,7 +188,7 @@ def run(lang):
     _put(home, "r4-faq", html + "\n\n  ", "<!-- Final call to action")
 
     # FAQ page: extra questions from the reference
-    extra = "".join(_q(k, q, a) for q, a in FAQ_EXTRA)
+    extra = "".join(_q(k, q, a, 1 if i == 0 else None) for i, (q, a) in enumerate(FAQ_EXTRA))
     s = open(f"faq{sfx}.html", encoding="utf-8").read()
     i = s.find('<div class="ip-faq reveal">')
     if i > 0:
@@ -190,9 +202,9 @@ def run(lang):
         f'<h3>{e(name[k])}</h3><p>{e(txt[k])}</p><span class="th-go">{UI["go"][k]}{ARROW}</span></a></li>'
         for slug, name, kick, txt in a["cards"])
     html = (f'<section class="ip-sec ab-story"><div class="wrap ab-story-in reveal"><h2 class="ip-h">{e(a["story"][k])}</h2>'
-            f'<p class="ip-big">{e(a["p1"][k])}</p>{_rm(k, rest)}</div></section>\n'
-            f'<section class="ip-sec ab-offer"><div class="wrap"><h2 class="ip-h">{e(a["offer"][k])}</h2>'
-            f'<p class="ip-muted ab-offer-p">{e(a["offer_p"][k])}</p><ul class="ip-cards th-grid reveal">{cards}</ul></div></section>\n')
+            f'<p class="ip-big">{e(a["p1"][k])}</p>{_rm(k, rest)}{_cta(k, sfx)}</div></section>\n'
+            f'<section class="ip-sec ab-offer"><div class="wrap"><p class="ab-feat"><b>{e(a["feat"][k])}</b> {e(a["feat_p"][k])}</p><h2 class="ip-h">{e(a["offer"][k])}</h2>'
+            f'<p class="ip-muted ab-offer-p">{e(a["offer_p"][k])}</p><ul class="ip-cards th-grid reveal">{cards}</ul>{_cta(k, sfx)}</div></section>\n')
     _put(f"about{sfx}.html", "r4-about", html, '<section class="band band--forest campuses ip-campuses">')
 
     # Contact: international desk
@@ -220,7 +232,7 @@ def run(lang):
     steps = "".join(f'<li><span class="dt-ph-n" dir="ltr">{i + 1:02d}</span><h3>{e(h[k])}</h3><p>{e(p[k])}</p></li>'
                     for i, (h, p) in enumerate(g["steps"]))
     html = (f'<section class="ip-sec ga-day"><div class="wrap reveal"><h2 class="ip-h">{e(g["h"][k])}</h2>'
-            f'<p class="ip-big">{e(g["p"][k])}</p><ol class="dt-phases">{steps}</ol></div></section>\n')
+            f'<p class="ip-big">{e(g["p"][k])}</p><ol class="dt-phases">{steps}</ol>{_cta(k, sfx)}</div></section>\n')
     s = open(f"gallery{sfx}.html", encoding="utf-8").read()
     s = re.sub(r"<!--r4-gallery-->.*?<!--/r4-gallery-->", "", s, flags=re.S)
     i = s.find('<section class="ip-sec">')

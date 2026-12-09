@@ -140,7 +140,7 @@ PAGES = [
     dict(slug="faq",
          nav=("FAQ", "الأسئلة الشائعة"),
          title=("FAQ | Questions Gulf Families Ask | Milife Medicity", "الأسئلة الشائعة | ماي لايف مدسيتي"),
-         h1=("Questions families ask", "أسئلة تطرحها العائلات"),
+         h1=("Frequently Asked Questions", "الأسئلة الشائعة"),
          lede=("Short, honest answers. Still unsure? Message us.", "إجابات قصيرة وصادقة. ما زلت مترددًا؟ راسلنا."),
          blocks=[dict(type="faq", items=[
              (("Where is Milife Medicity?", "أين تقع ماي لايف مدسيتي؟"),
@@ -188,9 +188,9 @@ PAGES = [
 ]
 
 CONTACT = dict(
-    hours=("We reply 8 am to 8 pm, India time (6:30 am to 6:30 pm in Riyadh, 7:30 am to 7:30 pm in Dubai).",
-           "نرد من 8 صباحًا حتى 8 مساءً بتوقيت الهند (6:30 صباحًا حتى 6:30 مساءً بتوقيت الرياض، و7:30 صباحًا حتى 7:30 مساءً بتوقيت دبي)."),
-    wa=("WhatsApp (fastest)", "واتساب (الأسرع)"), call=("Call us", "اتصل بنا"), email=("Email", "البريد الإلكتروني"),
+    hours=("Inquiry hours 08:00 – 20:00 IST · Desk open (6:30 am to 6:30 pm in Riyadh, 7:30 am to 7:30 pm in Dubai).",
+           "ساعات الاستفسار 08:00 – 20:00 بتوقيت الهند · المكتب مفتوح (6:30 صباحًا حتى 6:30 مساءً بتوقيت الرياض، و7:30 صباحًا حتى 7:30 مساءً بتوقيت دبي)."),
+    wa=("WhatsApp (fastest)", "واتساب (الأسرع)"), call=("Call us", "اتصل بنا"), email=("Admissions email", "بريد القبول"),
     visit=("Visit us", "زورونا"), airport=("About 28 km from Calicut International Airport (CCJ)", "على بُعد نحو 28 كم من مطار كاليكوت الدولي (CCJ)"),
     addr=("Chenakkal, Nayadipara Road, Kottakkal, Kerala 676510, India", "تشيناكال، طريق نايادي بارا، كوتاكال، كيرالا 676510، الهند"),
     map=("Open in Google Maps", "افتح في خرائط Google"),
@@ -215,7 +215,7 @@ PAGES.insert(2, dict(slug="therapies",
              (("Ayurveda", "الأيورفيدا"), ("Kerala's natural medicine: herbs, warm oils, food and gentle treatments.", "طب كيرالا الطبيعي: أعشاب وزيوت دافئة وغذاء وعلاجات لطيفة.")),
              (("Physiotherapy", "العلاج الطبيعي"), ("Exercise and hands-on care to move better, without medicines.", "تمارين وعلاج يدوي لحركة أفضل، دون أدوية.")),
              (("Yoga", "اليوغا"), ("Breathing and gentle postures to calm the mind and strengthen the body.", "تنفّس ووضعيات لطيفة لتهدئة العقل وتقوية الجسم.")),
-             (("Unani & Hijama", "الطب اليوناني والحجامة"), ("Traditional Unani medicine and cupping, familiar to many Gulf families.", "الطب اليوناني التقليدي والحجامة، المألوفان لدى كثير من العائلات الخليجية.")),
+             (("Unani Medicine & Cupping Therapy", "الطب اليوناني والحجامة"), ("Traditional Unani medicine and cupping, familiar to many Gulf families.", "الطب اليوناني التقليدي والحجامة، المألوفان لدى كثير من العائلات الخليجية.")),
              (("Acupuncture", "الوخز بالإبر"), ("Very thin needles on chosen points, often used for pain.", "إبر رفيعة جدًا على نقاط محددة، تُستخدم غالبًا للألم.")),
              (("Ozone Therapy", "العلاج بالأوزون"), ("A supervised therapy that aims to raise oxygen in the body.", "علاج تحت إشراف طبي يهدف إلى زيادة الأكسجين في الجسم.")),
              (("Halotherapy", "العلاج بالملح"), ("Relaxing in a salt room to support breathing and skin.", "الاسترخاء في غرفة ملح لدعم التنفس والبشرة.")),

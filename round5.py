@@ -1,6 +1,7 @@
 # Round 5: the last pieces from the reference site.
 # Treatment "at a glance" facts, who-it-helps / what-to-expect lists, treatment card milestones,
 # specialities intro and groups, story taglines, and short page lines. Safe to run more than once.
+import round4
 import html as H
 import json
 import os
@@ -65,7 +66,8 @@ def run(lang):
         for key, lab in (("care", t["care"]), ("milestones", t["ms"]), ("specialities", t["spec"]), ("therapies", t["ther"])):
             items = c.get(key) or (v.get("milestones") if key == "milestones" else None)
             if items:
-                rows.append(f"<div><dt>{lab}</dt><dd>{' · '.join(e(x) for x in items)}</dd></div>")
+                sep = ", " if key in ("specialities", "therapies") else " · "
+                rows.append(f"<div><dt>{lab}</dt><dd>{sep.join(e(x) for x in items)}</dd></div>")
         tag = f'<p class="dt-tag">{e(c["tag"])}</p>' if c.get("tag") else ""
         glance = f'<div class="dt-glance">{tag}<dl>{"".join(rows)}</dl></div>' if rows or tag else ""
         lists = ""
@@ -112,7 +114,7 @@ def run(lang):
     S = D["spec"]
     groups = "".join(f'<li><h3>{e(a)}</h3><small class="ab-kick">{e(b)}</small><p>{e(c)}</p></li>' for a, b, c in S["groups"])
     block = (f'<section class="ip-sec sp-intro"><div class="wrap reveal"><h2 class="ip-h">{e(S["h1"])}</h2>'
-             f'<p class="ip-big">{e(S["lede"])}</p><ul class="ip-cards sp-groups">{groups}</ul></div></section>\n')
+             f'<p class="ip-big">{e(S["lede"])}</p><ul class="ip-cards sp-groups">{groups}</ul>{round4._cta(0 if lang == "en" else 1, "" if lang == "en" else "-ar")}</div></section>\n')
 
     def f(s):
         s = _strip(s, "r5-spec")
@@ -179,4 +181,14 @@ def run(lang):
         j = s.find("</p>", s.find('<p class="ip-big">', i)) + 4 if i > 0 else -1
         return s[:j] + _wrap("r5-ga", f'<p class="ip-muted ga-sub">{e(L["gallery_p"])}</p>') + s[j:] if j > 4 else s
     _edit(f"gallery{sfx}.html", f)
+    # 6. Ayurveda page: each therapy card carries the reference summary in full (clamped visually)
+    if lang == "en" and D.get("ayur"):
+        A = {kk.lower(): v for kk, v in D["ayur"].items()}
+
+        def f(s):
+            def rep(m):
+                txt = A.get(H.unescape(m.group(2)).lower())
+                return m.group(1) + (f"<p>{e(txt)}</p>" if txt else m.group(3))
+            return re.sub(r'(<a class="th-card" href="therapy-[^"]+\.html"><h3>([^<]+)</h3>)(<p>.*?</p>)', rep, s)
+        _edit("therapy-ayurveda.html", f)
     print(f"Round 5 ({lang}): {n} treatment pages, treatment cards, specialities, stories, short lines")

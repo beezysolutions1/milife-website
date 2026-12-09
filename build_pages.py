@@ -124,7 +124,7 @@ TREAT_META = {
         "crumb_home": "Home", "crumb_here": "Treatments",
         "h1": "Treatments", "lede": "21 treatment pathways that combine modern rehabilitation with Kerala Ayurveda, for adults and children. One team plans your care from day one.",
         "s1": "21", "s1l": "treatment pathways", "s2": "400+", "s2l": "medical experts", "s3": "4.8", "s3l": "Google rating",
-        "cond_h": "Conditions we treat", "cond_note": "Don't see your condition? Send us the report and ask.",
+        "cond_h": "Diseases & Disorders we treat", "cond_note": "Don't see your condition? Send us the report and ask.",
         "conds": ["Stroke", "Paralysis", "Spinal cord injury", "Brain injury", "Parkinson's disease", "Multiple sclerosis", "Guillain-Barré syndrome", "Neuropathy", "Muscle diseases", "Back pain", "Slip disc", "Neck pain", "Sciatica", "Frozen shoulder", "Arthritis", "Sports injuries", "Cerebral palsy", "Autism", "Developmental delay", "Speech problems", "Infertility", "Women's health", "Urinary problems", "Psoriasis", "Skin diseases", "Eye and ear problems", "Dental problems", "Piles", "Fistula", "Older-age health problems", "Diabetes (supportive care)", "Kidney failure (supportive care)"],
         "cta_h": "Not sure which pathway fits?", "cta_p": "Send us your reports. A Milife doctor reviews your case and suggests the right programme.",
     },
@@ -136,7 +136,7 @@ TREAT_META = {
         "crumb_home": "الرئيسية", "crumb_here": "العلاجات",
         "h1": "العلاجات", "lede": "21 مسارًا علاجيًا تجمع بين التأهيل الحديث والأيورفيدا الكيرالية، للكبار والأطفال. فريق واحد يخطط لرعايتك من اليوم الأول.",
         "s1": "21", "s1l": "مسارًا علاجيًا", "s2": "400+", "s2l": "خبير طبي", "s3": "4.8", "s3l": "تقييم Google",
-        "cond_h": "الحالات التي نعالجها", "cond_note": "لا ترى حالتك؟ أرسل لنا التقرير واسأل.",
+        "cond_h": "الأمراض والاضطرابات التي نعالجها", "cond_note": "لا ترى حالتك؟ أرسل لنا التقرير واسأل.",
         "conds": ["الجلطة الدماغية", "الشلل", "إصابة الحبل الشوكي", "إصابة الدماغ", "مرض باركنسون", "التصلب المتعدد", "متلازمة غيلان باريه", "اعتلال الأعصاب", "أمراض العضلات", "آلام الظهر", "الانزلاق الغضروفي", "آلام الرقبة", "عرق النسا", "تيبّس الكتف", "التهاب المفاصل", "الإصابات الرياضية", "الشلل الدماغي", "التوحد", "تأخر النمو", "مشكلات النطق", "العقم", "صحة المرأة", "مشكلات المسالك البولية", "الصدفية", "الأمراض الجلدية", "مشكلات العين والأذن", "مشكلات الأسنان", "البواسير", "الناسور", "مشكلات صحة كبار السن", "السكري (رعاية داعمة)", "الفشل الكلوي (رعاية داعمة)"],
         "cta_h": "لست متأكدًا من المسار المناسب؟", "cta_p": "أرسل لنا تقاريرك. يراجع طبيب من ماي لايف حالتك ويقترح البرنامج المناسب لك.",
     },
@@ -942,7 +942,7 @@ def round3_pages(src, lang):
         tslug = slug.split("-", 1)[1]
         title = f'{sl["who"]} · {sl["condition"]}'
         glance = "".join(f'<li><span>{lab}</span><p>{e(txt)}</p></li>' for lab, txt in ((t["ch"], sl["challenge"]), (t["care"], sl["care"]), (t["out"], sl["outcome"])))
-        acts = "".join(f'<h3 class="th-h">{e(a)}</h3>' + "".join(f"<p>{e(x)}</p>" for x in ps) for a, ps in sl["acts"])
+        acts = "".join(f'<h3 class="th-h">{"Act " + ("I", "II", "III")[i] + " · " if lang == "en" and i < 3 else ""}{e(a)}</h3>' + "".join(f"<p>{e(x)}</p>" for x in ps) for i, (a, ps) in enumerate(sl["acts"]))
         chips = "".join(f'<li><a href="{link_for(le)}">{e(ll)}</a></li>' for le, ll in zip(se["related"], sl["related"]))
         others = [x for x in slugs if x != slug][:3]
         oth = "".join(f'<li><a href="story-{x}{sfx}.html">{e(loc["stories"][x]["condition"])}</a></li>' for x in others)
