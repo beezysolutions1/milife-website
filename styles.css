@@ -2768,7 +2768,7 @@ html[lang="ar"] body:not(#_) :is(.dt-phases h3, .th-h):not(#_) { font-family: "C
 /* Round 3: stories + specialities */
 .st-glance { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .st-glance li { background: #fff; border: 1px solid rgba(11, 43, 44, .1); border-radius: 14px; padding: 16px; }
-.st-glance span { display: block; font: 600 .72rem "Outfit", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px; }
+.st-glance span { display: block; font: 600 .78rem "Outfit", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px; }
 .st-glance p { margin: 0 !important; font-size: .95rem !important; line-height: 1.55 !important; }
 .st-note { margin-top: 22px !important; font-size: .85rem !important; color: var(--ink-soft) !important; font-style: italic; }
 .st-sub { max-width: 62ch; color: var(--ink-soft); margin: -10px 0 24px; }
@@ -2795,3 +2795,26 @@ html[lang="ar"] .sp-t b { font-family: "Cairo", sans-serif; }
 html body:not(#_) details.rm > summary:not(#_), html body:not(#_) .sp-acc > summary:not(#_) { font-family: "Outfit", system-ui, sans-serif !important; font-size: .92rem !important; font-weight: 500 !important; letter-spacing: 0 !important; }
 html body:not(#_) .sp-acc > summary:not(#_) { font-size: 1rem !important; }
 html[lang="ar"] body:not(#_) :is(details.rm > summary, .sp-acc > summary):not(#_) { font-family: "Cairo", sans-serif !important; }
+
+/* ===== Round 4: homepage FAQ, About story/offer, Contact desk, Book notes, Gallery day ===== */
+.home-faq { background: var(--champ) !important; }
+.hf-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 80px); align-items: start; }
+.hf-intro p { color: var(--ink-soft); line-height: 1.7; margin: 14px 0 22px; max-width: 36ch; }
+.hf-list { max-width: none; }
+@media (max-width: 900px) { .hf-grid { grid-template-columns: minmax(0, 1fr); } }
+.ab-story-in { max-width: 860px; }
+.ab-story-in .rm-body p { line-height: 1.8; color: var(--ink); margin: 0 0 14px; }
+.ab-tag { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.3rem; line-height: 1.5; color: var(--forest); border-inline-start: 3px solid var(--gold); padding-inline-start: 16px; margin-top: 18px !important; }
+html[lang="ar"] .ab-tag { font-family: "Cairo", sans-serif; font-style: normal; font-size: 1.05rem; }
+.ab-offer-p { margin: -6px 0 24px; max-width: 60ch; }
+.ab-kick { display: block; font: 600 .78rem "Outfit", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 8px; }
+html[lang="ar"] .ab-kick { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .8rem; }
+.ct-intl { margin-top: clamp(40px, 6vw, 72px); }
+.ct-intl .ip-big { max-width: 60ch; }
+.ct-cards, .ct-more { margin: 22px 0 18px !important; }
+.ct-note { font-size: .95rem; color: var(--ink-soft); max-width: 62ch; margin: 0; }
+.bk-notes { list-style: none; margin: 18px 0 0; padding: 16px 18px; border-radius: 14px; background: rgba(184, 151, 88, .1); display: grid; gap: 8px; }
+.bk-notes li { position: relative; padding-inline-start: 18px; font-size: .92rem; line-height: 1.6; color: var(--ink-soft); }
+.bk-notes li::before { content: ""; position: absolute; inset-inline-start: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.ga-day .ip-big { max-width: 62ch; }
+.ab-story-in details.rm, .ct-intl details.rm { margin-top: 20px; }

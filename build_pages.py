@@ -1069,5 +1069,8 @@ if __name__ == "__main__":
     therapy_pages("ar.html", "ar")
     round3_pages("index.html", "en")
     round3_pages("ar.html", "ar")
+    import round4
+    round4.run("en")
+    round4.run("ar")
     photo_heroes()
     seo_files()
