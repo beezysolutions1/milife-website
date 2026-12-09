@@ -32,9 +32,9 @@ HEAD = [
      '<meta property="og:url" content="https://www.milifemedicity.com/ar" />'),
     ('content="The Milife Medicity campus in Kottakkal, Kerala at dusk"',
      'content="حرم ماي لايف مدسيتي في كوتاكال، كيرالا عند الغروب"'),
-    # Arabic typeface: Readex Pro, designed as the Arabic partner of Outfit
-    ('family=Inter+Tight:wght@600;700&amp;family=Outfit:wght@300;400;500;600;700',
-     'family=Readex+Pro:wght@300;400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;family=Outfit:wght@400;500;600'),
+    # Arabic typeface: Cairo (as on milife.adnora.in), IBM Plex Sans Arabic fallback
+    ('family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400..700&amp;family=Outfit:wght@300;400;500;600;700',
+     'family=Cairo:wght@300..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400..700&amp;family=Outfit:wght@300;400;500;600;700'),
 ]
 
 # ---- attributes (alt / aria-label) ------------------------------------------

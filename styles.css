@@ -2,7 +2,7 @@
    IDEA    the printed prospectus of a Kerala heritage retreat: laterite, lamplight, botanical green, bronze rules
    PICTURE the real dusk photograph of the Kottakkal campus, full-bleed, headline in its quiet lower-left corner
    COLOUR  white #FFFFFF ground, pale teal-grey #F5F8F7 bands, deep brand teal #0B2B2C / #052627 lead (matches the logo and poster guidelines), bronze #B89758 hairlines, charcoal #222524 text
-   TYPE    Outfit (English, matches the logo wordmark) + Readex Pro (Arabic, Outfit's partner)
+   TYPE    SF Pro/Inter headlines, Cormorant Garamond titles, Outfit text, Cairo Arabic (as milife.adnora.in)
    LAYOUT  laptop: photo fills the first screen with the trust figures on its foot; phone: photo, headline, two buttons */
 
 :root {
@@ -22,7 +22,7 @@
   --on-dark: #F4EFE6;
   --on-dark-soft: rgba(244, 239, 230, .76);
   --line-dark: rgba(244, 239, 230, .16);
-  --serif: "Inter Tight", "Outfit", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
   --gutter: max(5vw, 16px);
   --maxw: 1240px;
@@ -1285,7 +1285,7 @@ html.lenis, html.lenis body { height: auto; }
 /* =====================================================================
    ARABIC (RTL) PAGE
    ===================================================================== */
-html[lang="ar"] { --serif: "Readex Pro", "Outfit", system-ui, sans-serif; --sans: "Readex Pro", "Outfit", system-ui, sans-serif; }
+html[lang="ar"] { --serif: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif; --sans: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif; }
 html[lang="ar"] body { font-family: var(--sans); }
 /* Arabic letters join; tracking breaks the joins, so remove it everywhere */
 html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; text-transform: none !important; }
@@ -1331,7 +1331,7 @@ html[lang="ar"] .trust b { justify-content: flex-end; flex-direction: row-revers
 /* Language switch: two tags, current one filled */
 .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; flex: none; direction: ltr; }
 .ls-opt { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: .84rem; font-weight: 600; color: var(--forest); letter-spacing: .04em; transition: background .3s, color .3s; }
-.ls-opt[lang="ar"] { font-family: "Readex Pro", var(--sans); letter-spacing: 0; font-size: .9rem; }
+.ls-opt[lang="ar"] { font-family: "Cairo", var(--sans); letter-spacing: 0; font-size: .9rem; }
 a.ls-opt:hover { background: var(--linen); color: var(--gold-ink); }
 .ls-opt.is-current { background: var(--forest); color: #fff; cursor: default; }
 @media (max-width: 1100px) { .lang-switch { margin-inline-start: auto; } .menu-toggle { margin-inline-start: 10px; } }
@@ -1360,7 +1360,7 @@ a.ls-opt:hover { color: var(--gold-ink); }
 
 /* EN tag: refined Latin caps, optically matched to the Arabic label */
 .lang-switch .ls-opt[lang="en"], html[lang="ar"] .lang-switch .ls-opt[lang="en"] { font-family: "Outfit", system-ui, sans-serif !important; font-size: .74rem; font-weight: 600; letter-spacing: .16em !important; padding-left: calc(14px + .16em); text-transform: uppercase; line-height: 1; }
-.lang-switch .ls-opt[lang="ar"], html[lang="ar"] .lang-switch .ls-opt[lang="ar"] { font-family: "Readex Pro", system-ui, sans-serif !important; font-size: .9rem; font-weight: 600; line-height: 1; padding-bottom: 3px; }
+.lang-switch .ls-opt[lang="ar"], html[lang="ar"] .lang-switch .ls-opt[lang="ar"] { font-family: "Cairo", system-ui, sans-serif !important; font-size: .9rem; font-weight: 600; line-height: 1; padding-bottom: 3px; }
 .lang-switch .ls-opt { min-width: 52px; height: 34px; }
 .lang-switch a.ls-opt { color: rgba(11, 43, 44, .62); }
 .lang-switch a.ls-opt:hover { color: var(--gold-ink); }
@@ -2471,7 +2471,7 @@ main > .ip-sec:nth-of-type(odd) :is(.ip-card, .ip-step, .why-item, .ip-panel, .r
 #why { background-color: var(--linen) !important; border-block: 1px solid rgba(11, 43, 44, .06); }
 
 /* ==========================================================================
-   TYPE: Outfit (English) + Readex Pro (Arabic)
+   TYPE: Outfit (English body)
    Outfit is geometric and runs light, so headings sit at 500/600 and body
    text gets a touch more size and spacing for comfortable reading.
    ========================================================================== */
@@ -2488,26 +2488,6 @@ html[lang="ar"] p, html[lang="ar"] li { line-height: 1.9; }
 html[lang="ar"] .btn, html[lang="ar"] .nav a { font-weight: 500; }
 /* No emblem watermark behind the campus cards */
 .band--forest.campuses::before { content: none !important; display: none !important; }
-
-/* ==========================================================================
-   PREMIUM HEADINGS: Inter Tight Bold (English) + Readex Pro SemiBold (Arabic)
-   Strong, tight, modern headings; body text stays Outfit / Readex Pro.
-   ========================================================================== */
-h1, h2, h3, h4, .ip-h, .display, .campus-name, .doc-name, .bf-title, .footer-h,
-.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1, .tcard h3, .why-item h3 { font-family: var(--serif); font-weight: 700 !important; letter-spacing: -.03em; }
-.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.04em; line-height: 1.02; }
-h3, .tcard h3, .why-item h3, .doc-name, .campus-name, .footer-h { font-weight: 600 !important; letter-spacing: -.02em; }
-h1 *, h2 *, h3 * { font-weight: inherit; }
-.trust b, .hero-stat b, .ip-stats b, .tp-stats b { font-family: var(--serif); font-weight: 600; letter-spacing: -.035em; }
-html[lang="ar"] :is(h1, h2, h3, h4, .ip-h, .campus-name, .doc-name, .footer-h, .tcard h3, .why-item h3) { font-weight: 600 !important; letter-spacing: 0; }
-html[lang="ar"] :is(.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1) { letter-spacing: 0; line-height: 1.35; }
-.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.03em; line-height: 1.04; }
-@media (max-width: 640px) { h1, h2, .ip-h, .hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1 { letter-spacing: -.018em; line-height: 1.08; } }
-html[lang="ar"] :is(h1, h2, .ip-h) { letter-spacing: 0 !important; }
-
-
-/* 21 pathways: champagne background (white cards sit on it) */
-section#treatments#treatments#treatments { background: linear-gradient(180deg, #F8F2E6 0%, #F3EADB 100%) !important; }
 
 /* ==========================================================================
    SITE-WIDE CHAMPAGNE: every white page area becomes warm champagne.
@@ -2654,3 +2634,27 @@ html body section.tp-list.tp-list.tp-list { background: radial-gradient(70% 60% 
 .tp-list .more-toggle { background: transparent !important; }
 html body section#treatments.tp-list.tp-list { background-color: #0B2B2C !important; background-image: radial-gradient(70% 60% at 90% 0%, rgba(227, 206, 159, .16), transparent 70%), linear-gradient(180deg, #0E3334, #0B2B2C) !important; }
 html body section#treatments#treatments#treatments.tp-list { background-color: #0B2B2C !important; background-image: radial-gradient(70% 60% at 90% 0%, rgba(227, 206, 159, .16), transparent 70%), linear-gradient(180deg, #0E3334, #0B2B2C) !important; }
+
+/* ==========================================================================
+   TYPOGRAPHY matched to milife.adnora.in
+   Headlines: SF Pro Display (Apple) / Inter elsewhere, 560, tight
+   Section + card titles: Cormorant Garamond; quotes: Cormorant italic
+   Body/UI: Outfit; Arabic: Cairo
+   ========================================================================== */
+:root { --display: "SF Pro Display", "SF Pro Text", -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif; }
+html body :is(.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1, .bk h1, .close h2, .cta-band h2, .trust b, .hero-stat b, .ip-stats b, .tp-stats b) { font-family: var(--display) !important; font-weight: 560 !important; letter-spacing: -.028em !important; }
+html body :is(.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1) { line-height: 1.06 !important; }
+html body :is(h2, .display, .ip-h, .footer-h, h3, .tcard h3, .why-item h3, .doc-name, .campus-name, .bf-title):not(.close h2):not(.cta-band h2) { font-family: "Cormorant Garamond", Georgia, serif !important; font-weight: 500 !important; letter-spacing: -.01em !important; }
+html body :is(h3, .tcard h3, .why-item h3, .doc-name, .campus-name, .footer-h) { font-weight: 600 !important; letter-spacing: 0 !important; }
+html body :is(h2, .display, .ip-h):not(.close h2):not(.cta-band h2) { font-size: clamp(2.2rem, 4.2vw, 3.6rem); line-height: 1.05; }
+html body :is(.tcard h3, .why-item h3, .doc-name) { font-size: 1.35em; line-height: 1.15; }
+html body .rv blockquote, html body .rv blockquote p { font-family: "Cormorant Garamond", Georgia, serif !important; font-style: italic; font-weight: 400; font-size: 1.22rem; line-height: 1.45; }
+html body { font-family: "Outfit", system-ui, sans-serif; }
+html body :is(.btn, .nav a, .chip, p, li, small, label, input, select, textarea) { font-family: "Outfit", system-ui, sans-serif; }
+/* Arabic: Cairo everywhere */
+html[lang="ar"] body, html[lang="ar"] body :is(h1, h2, h3, h4, .display, .ip-h, p, li, a, .btn, .chip, small, label, input, select, textarea, blockquote, .trust b, .hero-stat b, .tp-stats b, .ip-stats b, .doc-name, .campus-name, .tcard h3, .why-item h3, .footer-h) { font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif !important; font-style: normal !important; letter-spacing: 0 !important; }
+html[lang="ar"] body :is(h1, h2, .display, .ip-h) { font-weight: 600 !important; line-height: 1.35 !important; }
+html[lang="ar"] body :is(h3, .tcard h3, .why-item h3, .doc-name, .campus-name) { font-weight: 600 !important; }
+html body .lang-switch .ls-opt[lang="ar"] { font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif !important; }
+html body .lang-switch .ls-opt[lang="en"] { font-family: "Outfit", sans-serif !important; }
+@media (max-width: 640px) { html body :is(.hero h1, .dt-hero h1, .ip-hero h1, .tp-hero h1) { letter-spacing: -.02em !important; } html body :is(h2, .display, .ip-h):not(.close h2):not(.cta-band h2) { font-size: clamp(2rem, 8.5vw, 2.6rem); } }
