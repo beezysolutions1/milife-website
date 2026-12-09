@@ -87,7 +87,7 @@ def book_page(src, lang):
         <img src="images/campus-kottakkal-1200.webp" srcset="images/campus-kottakkal-800.webp 800w, images/campus-kottakkal-1200.webp 1200w, images/campus-kottakkal-1800.webp 1800w" sizes="(max-width: 1000px) 100vw, 44vw" alt="{m['photo_alt']}" width="1200" height="719" fetchpriority="high" />
         <div class="bk-cap">
           <div class="bk-chip">
-            <span class="bk-chip-item">{gsym}<b dir="ltr">4.8</b><span class="bk-chip-stars" aria-hidden="true">★★★★★</span><small>{m['rating']}</small></span>
+            <span class="bk-chip-item">{gsym}<b dir="ltr">4.5</b><span class="bk-chip-stars" aria-hidden="true">★★★★<span class="star-half">★</span></span><small>{m['rating']}</small></span>
             <span class="bk-chip-sep" aria-hidden="true"></span>
             <span class="bk-chip-item"><b dir="ltr">30,000+</b><small>{m['patients']}</small></span>
           </div>
@@ -123,7 +123,7 @@ TREAT_META = {
         "home": "index.html", "self": "treatments.html", "other": "treatments-ar.html", "book": "book.html",
         "crumb_home": "Home", "crumb_here": "Treatments",
         "h1": "Treatments", "lede": "21 treatment pathways that combine modern rehabilitation with Kerala Ayurveda, for adults and children. One team plans your care from day one.",
-        "s1": "21", "s1l": "treatment pathways", "s2": "400+", "s2l": "medical experts", "s3": "4.8", "s3l": "Google rating",
+        "s1": "21", "s1l": "treatment pathways", "s2": "400+", "s2l": "medical experts", "s3": "4.5", "s3l": "Google rating",
         "cond_h": "Diseases & Disorders we treat", "cond_note": "Don't see your condition? Send us the report and ask.",
         "conds": ["Stroke", "Paralysis", "Spinal cord injury", "Brain injury", "Parkinson's disease", "Multiple sclerosis", "Guillain-Barré syndrome", "Neuropathy", "Muscle diseases", "Back pain", "Slip disc", "Neck pain", "Sciatica", "Frozen shoulder", "Arthritis", "Sports injuries", "Cerebral palsy", "Autism", "Developmental delay", "Speech problems", "Infertility", "Women's health", "Urinary problems", "Psoriasis", "Skin diseases", "Eye and ear problems", "Dental problems", "Piles", "Fistula", "Older-age health problems", "Diabetes (supportive care)", "Kidney failure (supportive care)"],
         "cta_h": "Not sure which pathway fits?", "cta_p": "Send us your reports. A Milife doctor reviews your case and suggests the right programme.",
@@ -135,7 +135,7 @@ TREAT_META = {
         "home": "ar.html", "self": "treatments-ar.html", "other": "treatments.html", "book": "book-ar.html",
         "crumb_home": "الرئيسية", "crumb_here": "العلاجات",
         "h1": "العلاجات", "lede": "21 مسارًا علاجيًا تجمع بين التأهيل الحديث والأيورفيدا الكيرالية، للكبار والأطفال. فريق واحد يخطط لرعايتك من اليوم الأول.",
-        "s1": "21", "s1l": "مسارًا علاجيًا", "s2": "400+", "s2l": "خبير طبي", "s3": "4.8", "s3l": "تقييم Google",
+        "s1": "21", "s1l": "مسارًا علاجيًا", "s2": "400+", "s2l": "خبير طبي", "s3": "4.5", "s3l": "تقييم Google",
         "cond_h": "الأمراض والاضطرابات التي نعالجها", "cond_note": "لا ترى حالتك؟ أرسل لنا التقرير واسأل.",
         "conds": ["الجلطة الدماغية", "الشلل", "إصابة الحبل الشوكي", "إصابة الدماغ", "مرض باركنسون", "التصلب المتعدد", "متلازمة غيلان باريه", "اعتلال الأعصاب", "أمراض العضلات", "آلام الظهر", "الانزلاق الغضروفي", "آلام الرقبة", "عرق النسا", "تيبّس الكتف", "التهاب المفاصل", "الإصابات الرياضية", "الشلل الدماغي", "التوحد", "تأخر النمو", "مشكلات النطق", "العقم", "صحة المرأة", "مشكلات المسالك البولية", "الصدفية", "الأمراض الجلدية", "مشكلات العين والأذن", "مشكلات الأسنان", "البواسير", "الناسور", "مشكلات صحة كبار السن", "السكري (رعاية داعمة)", "الفشل الكلوي (رعاية داعمة)"],
         "cta_h": "لست متأكدًا من المسار المناسب؟", "cta_p": "أرسل لنا تقاريرك. يراجع طبيب من ماي لايف حالتك ويقترح البرنامج المناسب لك.",
@@ -194,7 +194,7 @@ def treatments_page(src, lang):
         <ul class="tp-stats reveal">
           <li><span class="tps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><span class="tps-body"><b dir="ltr"><span data-count="{m['s1']}">{m['s1']}</span></b><span class="tps-l">{m["s1l"]}</span></span></li>
           <li><span class="tps-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 19.5a4.5 4.5 0 0 1 8 0"/></svg></span><span class="tps-body"><b dir="ltr"><span data-count="400" data-suffix="+">400+</span></b><span class="tps-l">{m["s2l"]}</span></span></li>
-          <li><span class="tps-ic tps-ic--g" aria-hidden="true"><svg><use href="#i-g"/></svg></span><span class="tps-body"><b dir="ltr"><span data-count="48" data-decimals="1">4.8</span><i class="tps-stars" aria-hidden="true">★★★★★</i></b><span class="tps-l">{m["s3l"]}</span></span></li>
+          <li><span class="tps-ic tps-ic--g" aria-hidden="true"><svg><use href="#i-g"/></svg></span><span class="tps-body"><b dir="ltr"><span data-count="45" data-decimals="1">4.5</span><i class="tps-stars" aria-hidden="true">★★★★<span class="star-half">★</span></i></b><span class="tps-l">{m["s3l"]}</span></span></li>
         </ul>
       </div>
     </div>
@@ -446,7 +446,7 @@ def inner_pages(src, lang):
         if typ == "reviews":
             figs = re.findall(r'<figure class="rv">.*?</figure>', cut(s, '<div class="rv-group">', "</div>\n        <div class=\"rv-group\""), flags=re.S)
             rating = (f'<a class="ip-rating reveal" href="https://maps.app.goo.gl/PLM1qGicKzAZytnm6" rel="noopener"><span class="rating-g">{gsym}</span>'
-                      f'<b dir="ltr">4.8</b><span class="ip-stars" aria-hidden="true">★★★★★</span><small>{t["rating"]}</small></a>')
+                      f'<b dir="ltr">4.5</b><span class="ip-stars" aria-hidden="true">★★★★<span class="star-half">★</span></span><small>{t["rating"]}</small></a>')
             def strip(items, rev):
                 hidden = [re.sub(r'alt="[^"]*"', 'alt=""', f) for f in items]
                 cls = "rv-marquee ip-marquee" + (" is-rev" if rev else "")
