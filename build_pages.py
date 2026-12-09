@@ -729,6 +729,7 @@ def seo_files():
         if stem == "book": return f"{base}/{lang}/book-now"
         if stem.startswith("blog-"): return f"{base}/{lang}/blog/{stem[5:]}"
         if stem.startswith("therapy-"): return f"{base}/{lang}/therapies/{stem[8:]}"
+        if stem.startswith("story-"): return f"{base}/{lang}/stories/{stem[6:]}"
         return f"{base}/{lang}/{stem}"
     en_pages = sorted(f for f in glob.glob("*.html") if not f.endswith("-ar.html") and f != "ar.html")
     rows = []
@@ -898,6 +899,116 @@ def therapy_pages(src, lang):
     print(f"Wrote {len(data)} {lang} therapy pages")
 
 
+# ---- Round 3: patient-story pages, stories grid, expandable specialities ----
+LINK_MAP = {"Physiotherapy": "therapy-physiotherapy", "Ozone Therapy": "therapy-ozone-therapy", "Hijama & Cupping": "therapy-unani-hijama",
+            "Ayurveda": "therapy-ayurveda", "Medical Ayurveda": "therapy-ayurveda", "Ayurveda & Panchakarma": "therapy-ayurveda",
+            "Yoga & Naturopathy": "therapy-yoga", "Chelation Therapy": "therapy-chelation-therapy", "Pain Management": "treatment-pain-management"}
+
+
+def round3_pages(src, lang):
+    import html as H, json, os
+    e = H.escape
+    k = 0 if lang == "en" else 1
+    en = json.load(open("ref_round3.json", encoding="utf-8"))
+    if lang == "ar":
+        if not os.path.exists("i18n/round3_ar.json"):
+            print("round3: Arabic not ready, skipped"); return
+        loc = json.load(open("i18n/round3_ar.json", encoding="utf-8"))
+    else:
+        loc = en
+    s = open(src, encoding="utf-8").read()
+    sfx = "" if lang == "en" else "-ar"
+    home, other_home = ("index.html", "ar.html") if lang == "en" else ("ar.html", "index.html")
+    header0 = cut(s, "<header", "</header>")
+    footer = cut(s, '<footer class="footer">', "</footer>")
+    tail = s[s.index('<a class="wa-float"'):]
+    body_open = s[s.index("<body"): s.index("<header")].replace("<body", '<body class="page-sub page-story"', 1)
+    T = dict(home=("Home", "الرئيسية"), stories=("Patient stories", "قصص المرضى"), eyebrow=("Recovery story", "قصة تعافٍ"),
+             ch=("The challenge", "التحدي"), care=("The care", "الرعاية"), out=("The outcome", "النتيجة"),
+             more=("Read the full story", "اقرأ القصة كاملة"), less=("Show less", "عرض أقل"), rel=("Therapies in this journey", "علاجات في هذه الرحلة"),
+             path=("View the pathway", "عرض المسار العلاجي"), ask=("Inspired by this journey?", "ألهمتك هذه الرحلة؟"),
+             askp=("Send us the medical report and a Milife doctor will review the case.", "أرسل لنا التقرير الطبي وسيراجع طبيب من ماي لايف الحالة."),
+             start=("Start your case review", "ابدأ مراجعة حالتك"), wa=("WhatsApp Us", "راسلنا على واتساب"),
+             others=("More recovery stories", "قصص تعافٍ أخرى"), journeys=("Recovery journeys", "رحلات التعافي"), read=("Read story", "اقرأ القصة"),
+             gcch=("Care for GCC families", "رعاية لعائلات الخليج"), with_=("Works with", "بالتعاون مع"), all=("All specialities", "جميع التخصصات"))
+    t = {kk: v[k] for kk, v in T.items()}
+    slugs = list(en["stories"])
+
+    def link_for(label_en):
+        return LINK_MAP.get(label_en, "therapies") + sfx + ".html"
+
+    for slug in slugs:
+        se, sl = en["stories"][slug], loc["stories"][slug]
+        tslug = slug.split("-", 1)[1]
+        title = f'{sl["who"]} · {sl["condition"]}'
+        glance = "".join(f'<li><span>{lab}</span><p>{e(txt)}</p></li>' for lab, txt in ((t["ch"], sl["challenge"]), (t["care"], sl["care"]), (t["out"], sl["outcome"])))
+        acts = "".join(f'<h3 class="th-h">{e(a)}</h3>' + "".join(f"<p>{e(x)}</p>" for x in ps) for a, ps in sl["acts"])
+        chips = "".join(f'<li><a href="{link_for(le)}">{e(ll)}</a></li>' for le, ll in zip(se["related"], sl["related"]))
+        others = [x for x in slugs if x != slug][:3]
+        oth = "".join(f'<li><a href="story-{x}{sfx}.html">{e(loc["stories"][x]["condition"])}</a></li>' for x in others)
+        self_f, other_f = f"story-{slug}{sfx}.html", f'story-{slug}{"-ar" if lang == "en" else ""}.html'
+        header = header0.replace(f'class="ls-opt" href="{other_home}"', f'class="ls-opt" href="{other_f}"')
+        main = f"""  <section class="ip-hero ph-hero" style="--hero-img:url(images/tx-{tslug}-1300.webp)" aria-labelledby="ip-title">
+    <div class="wrap"><div>
+      <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="{home}">{t["home"]}</a><span aria-hidden="true">/</span><a href="stories{sfx}.html">{t["stories"]}</a><span aria-hidden="true">/</span><span aria-current="page">{e(sl["condition"])}</span></nav>
+      <p class="dt-cat reveal">{t["eyebrow"]}</p>
+      <h1 class="reveal" id="ip-title">{e(title)}</h1>
+    </div></div>
+  </section>
+  <section class="ip-sec th-body"><div class="wrap th-narrow">
+    <ul class="st-glance">{glance}</ul>
+    <p>{e(sl["intro"])}</p>
+    <details class="rm"><summary><span class="rm-more">{t["more"]}</span><span class="rm-less">{t["less"]}</span></summary><div class="rm-body">{acts}</div></details>
+    <div class="dt-rel"><p class="dt-rel-h">{t["rel"]}</p><ul class="th-chips">{chips}<li><a href="treatment-{tslug}{sfx}.html">{t["path"]} →</a></li></ul></div>
+    <p class="st-note">{e(loc["extra"]["disclaimer"])}</p>
+  </div></section>
+  <section class="ip-sec th-rel"><div class="wrap"><h2 class="ip-h">{t["others"]}</h2><ul class="th-chips">{oth}</ul></div></section>
+  <section class="ip-sec th-ask"><div class="wrap th-askbox"><div><h2 class="ip-h">{t["ask"]}</h2><p>{t["askp"]}</p></div>
+    <div class="dt-actions"><a class="btn btn--forest" href="book{sfx}.html"><svg><use href="#i-cal"/></svg>{t["start"]}</a><a class="btn btn--line" href="https://wa.me/919526360000" rel="noopener"><svg><use href="#i-wa"/></svg>{t["wa"]}</a></div></div></section>
+"""
+        seo = {"title": f'{e(sl["condition"])} | {t["eyebrow"]} | {"Milife Medicity" if k == 0 else "ماي لايف مدسيتي"}', "desc": e(sl["challenge"] + " " + sl["outcome"])[:155],
+               "canonical": f"https://www.milifemedicity.com/{lang}/stories/{slug}", "alt_en": f"https://www.milifemedicity.com/en/stories/{slug}",
+               "alt_ar": f"https://www.milifemedicity.com/ar/stories/{slug}"}
+        page = page_head(s, seo) + body_open + header + '\n\n<main id="main">\n' + main + "</main>\n\n" + footer + "\n\n" + tail
+        open(self_f, "w", encoding="utf-8").write(page)
+
+    # Stories page: recovery-journey cards + GCC care row, inserted after the hero
+    f = f"stories{sfx}.html"
+    ov = open(f, encoding="utf-8").read()
+    if "st-grid" not in ov:
+        cards = "".join(f'<li><a class="th-card st-card" href="story-{x}{sfx}.html"><span class="st-who" dir="ltr">{e(loc["stories"][x]["who"])}</span>'
+                        f'<h3>{e(loc["stories"][x]["condition"])}</h3><p>{e(loc["stories"][x]["outcome"])}</p>'
+                        f'<span class="th-go">{t["read"]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>' for x in slugs)
+        intro = loc["extra"]["stories_intro"]
+        gcc = "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in loc["extra"]["gcc"])
+        block = (f'<section class="ip-sec st-journeys"><div class="wrap"><h2 class="ip-h">{t["journeys"]}</h2><p class="st-sub">{e(intro[1])}</p>'
+                 f'<ul class="ip-cards th-grid st-grid">{cards}</ul><p class="st-note">{e(loc["extra"]["disclaimer"])}</p></div></section>'
+                 f'<section class="ip-sec st-gcc"><div class="wrap"><h2 class="ip-h">{t["gcch"]}</h2><ul class="ip-cards">{gcc}</ul></div></section>')
+        i = ov.index("</section>", ov.index('class="ip-hero')) + len("</section>")
+        ov = ov[:i] + "\n" + block + ov[i:]
+        open(f, "w", encoding="utf-8").write(ov)
+
+    # Specialities page: 14 expandable cards replace the tag list
+    f = f"specialities{sfx}.html"
+    ov = open(f, encoding="utf-8").read()
+    if "sp-acc" not in ov:
+        def card(i, se_, sl_):
+            wl_en = [w.strip() for w in se_["with"].split(",")]
+            wl = [w.strip() for w in re.split(r"[،,]", sl_["with"])]
+            chips = "".join(f'<li><a href="{link_for(a)}">{e(b)}</a></li>' for a, b in zip(wl_en, wl))
+            return (f'<details class="sp-acc"><summary><span class="sp-n" dir="ltr">{i + 1:02d}</span><span class="sp-t"><b>{e(sl_["name"])}</b>'
+                    f'<small>{e(sl_["focus"])}</small></span></summary><div class="sp-body"><p class="dt-rel-h">{t["with_"]}</p><ul class="th-chips">{chips}</ul></div></details>')
+        acc = "".join(card(i, a, b) for i, (a, b) in enumerate(zip(en["spec"], loc["spec"])))
+        tk = loc["extra"]["spec_toolkit"]
+        block = (f'<section class="ip-sec sp-all"><div class="wrap"><h2 class="ip-h">{t["all"]}</h2><div class="sp-list">{acc}</div>'
+                 f'<div class="sp-tool"><h3 class="th-h">{e(tk[0])}</h3><p>{e(tk[1])}</p></div></div></section>')
+        m = re.search(r'<section class="ip-sec"><div class="wrap">(?:(?!</section>).)*?class="ip-tags[^"]*">.*?</section>', ov, re.S)
+        if m:
+            ov = ov[:m.start()] + block + ov[m.end():]
+            open(f, "w", encoding="utf-8").write(ov)
+    print(f"Round 3 ({lang}): {len(slugs)} story pages, stories grid, specialities")
+
+
 # ---- Photo heroes on inner pages (same treatment as the Treatments page) -----
 HERO_IMG = {
     "about": "campus-kottakkal-1800", "gcc": "gcc-guest-1300", "stay": "stay-room-1300", "specialities": "sp-hero-1300",
@@ -956,5 +1067,7 @@ if __name__ == "__main__":
     blog_pages("ar.html", "ar")
     therapy_pages("index.html", "en")
     therapy_pages("ar.html", "ar")
+    round3_pages("index.html", "en")
+    round3_pages("ar.html", "ar")
     photo_heroes()
     seo_files()

@@ -811,6 +811,70 @@
    "destination": "/therapy-yoga.html"
   },
   {
+   "source": "/ar/stories/an-brain-injury-rehabilitation",
+   "destination": "/story-an-brain-injury-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/stories/an-brain-injury-rehabilitation",
+   "destination": "/story-an-brain-injury-rehabilitation.html"
+  },
+  {
+   "source": "/ar/stories/ar-post-surgery-recovery",
+   "destination": "/story-ar-post-surgery-recovery-ar.html"
+  },
+  {
+   "source": "/en/stories/ar-post-surgery-recovery",
+   "destination": "/story-ar-post-surgery-recovery.html"
+  },
+  {
+   "source": "/ar/stories/fa-cerebral-palsy-rehabilitation",
+   "destination": "/story-fa-cerebral-palsy-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/stories/fa-cerebral-palsy-rehabilitation",
+   "destination": "/story-fa-cerebral-palsy-rehabilitation.html"
+  },
+  {
+   "source": "/ar/stories/lj-multiple-sclerosis-rehabilitation",
+   "destination": "/story-lj-multiple-sclerosis-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/stories/lj-multiple-sclerosis-rehabilitation",
+   "destination": "/story-lj-multiple-sclerosis-rehabilitation.html"
+  },
+  {
+   "source": "/ar/stories/nh-autism-rehabilitation-support",
+   "destination": "/story-nh-autism-rehabilitation-support-ar.html"
+  },
+  {
+   "source": "/en/stories/nh-autism-rehabilitation-support",
+   "destination": "/story-nh-autism-rehabilitation-support.html"
+  },
+  {
+   "source": "/ar/stories/sp-parkinsons-rehabilitation",
+   "destination": "/story-sp-parkinsons-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/stories/sp-parkinsons-rehabilitation",
+   "destination": "/story-sp-parkinsons-rehabilitation.html"
+  },
+  {
+   "source": "/ar/stories/tm-ortho-neuro-rehabilitation",
+   "destination": "/story-tm-ortho-neuro-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/stories/tm-ortho-neuro-rehabilitation",
+   "destination": "/story-tm-ortho-neuro-rehabilitation.html"
+  },
+  {
+   "source": "/ar/stories/vt-sports-injury-rehabilitation",
+   "destination": "/story-vt-sports-injury-rehabilitation-ar.html"
+  },
+  {
+   "source": "/en/stories/vt-sports-injury-rehabilitation",
+   "destination": "/story-vt-sports-injury-rehabilitation.html"
+  },
+  {
    "source": "/(en|ar)/images/(.*)",
    "destination": "/images/$2"
   },

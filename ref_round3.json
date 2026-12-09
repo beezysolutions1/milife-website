@@ -1,0 +1,373 @@
+{
+ "stories": {
+  "sp-parkinsons-rehabilitation": {
+   "condition": "Parkinson's Rehabilitation",
+   "who": "S. P.",
+   "challenge": "Severe tremors and gait freezing affecting daily self-care.",
+   "care": "Hydrotherapy, neuro-stimulation, and restorative yoga.",
+   "outcome": "Restored postural balance; independent stair-climbing achieved.",
+   "intro": "S. P. arrived at Milife Medicity after months of progressive tremor, gait freezing, and growing dependence for dressing, bathing, and moving between rooms. Daily self-care had become unpredictable — especially mornings, when rigidity and start hesitation made even short household distances feel unsafe.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "Assessment confirmed Parkinson’s-related motor decline with marked postural instability and freezing episodes at doorways and turns. The priority was not only tremor control, but restoring safe mobility and confidence so S. P. could reclaim independence at home."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "A coordinated plan combined hydrotherapy for low-impact gait practice, neuro-stimulation to support motor recruitment, and restorative yoga for posture, breath, and rigidity. Physiotherapy sessions focused on amplitude training, turning strategies, and stair practice under close supervision.",
+      "Progress was reviewed weekly by the multidisciplinary team, adjusting intensity as balance and freezing patterns improved. Family education covered cueing techniques and home safety so gains could continue beyond the campus."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "By week six, S. P. demonstrated restored postural balance and independent stair-climbing. Self-care routines became more reliable, freezing episodes reduced in daily transitions, and a home maintenance plan was set for continued physiotherapy and activity pacing."
+     ]
+    ]
+   ],
+   "related": [
+    "Hydrotherapy",
+    "Physiotherapy",
+    "Yoga & Naturopathy"
+   ]
+  },
+  "an-brain-injury-rehabilitation": {
+   "condition": "Brain Injury Rehabilitation",
+   "who": "A. N.",
+   "challenge": "Reduced cognitive function and mobility after a traumatic brain injury.",
+   "care": "Occupational therapy, speech therapy, and neuro-stimulation.",
+   "outcome": "Returned to independent daily routines and part-time work.",
+   "intro": "After a traumatic brain injury, A. N. faced reduced cognitive stamina, slowed processing, and limited mobility that interrupted work and household roles. The family sought a structured pathway that addressed both physical recovery and everyday thinking skills.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "Initial evaluation highlighted fatigue, attention lapses, mobility caution, and difficulty sequencing multi-step tasks. Goals centered on safe independent living first, then a graded return to part-time professional activity."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "Care combined occupational therapy for cognitive-motor routines, speech and language therapy for communication clarity and cognitive-linguistic stamina, and neuro-stimulation alongside physiotherapy for mobility and endurance.",
+      "Sessions progressed from supervised campus tasks to simulated work demands — pacing, memory supports, and energy conservation — so recovery transferred into real life rather than remaining clinic-bound."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "Over twelve weeks, A. N. returned to independent daily routines and part-time work with a clear maintenance schedule. Follow-up focused on sustaining cognitive endurance and preventing overexertion during the transition home."
+     ]
+    ]
+   ],
+   "related": [
+    "Occupational Therapy",
+    "Speech & Language",
+    "Physiotherapy"
+   ]
+  },
+  "fa-cerebral-palsy-rehabilitation": {
+   "condition": "Cerebral Palsy Rehabilitation",
+   "who": "F. A.",
+   "challenge": "Limited independent mobility and muscle tone challenges.",
+   "care": "Physiotherapy, occupational therapy, and hydrotherapy.",
+   "outcome": "Achieved independent seated balance and assisted walking.",
+   "intro": "F. A.’s family travelled from Qatar seeking intensive, child-friendly rehabilitation for cerebral palsy. Limited independent mobility and fluctuating muscle tone made seated play and transfer skills difficult at home.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "Assessment mapped tone patterns, postural control, and assisted mobility potential. Parents wanted measurable gains — especially independent sitting and safer assisted walking — within a defined intensive window."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "A pediatric plan blended physiotherapy for posture and gait foundations, occupational therapy for play-based functional skills, and hydrotherapy for supported movement with reduced gravitational load.",
+      "Caregivers were coached in handling, positioning, and home practice so progress continued between sessions and after returning to Doha."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "By week ten, F. A. achieved independent seated balance and assisted walking milestones. The discharge plan included remote check-ins and clear home exercise guidance for the family."
+     ]
+    ]
+   ],
+   "related": [
+    "Physiotherapy",
+    "Occupational Therapy",
+    "Hydrotherapy"
+   ]
+  },
+  "nh-autism-rehabilitation-support": {
+   "condition": "Autism Rehabilitation Support",
+   "who": "N. H.",
+   "challenge": "Limited verbal communication and social engagement.",
+   "care": "Speech & language therapy with behavioural developmental care.",
+   "outcome": "Communicating in full sentences and engaging socially with peers.",
+   "intro": "N. H. came from Bahrain with limited verbal communication and reduced social engagement in school and family settings. Parents sought a structured developmental programme that respected sensory needs while building language and peer interaction.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "Evaluation highlighted communication barriers, social initiation difficulty, and sensory sensitivities that interrupted learning routines. Goals focused on functional language, turn-taking, and confidence in peer settings."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "Speech and language therapy progressed from supported utterances to sentence-level communication, while behavioural developmental care reinforced social routines and flexible responses. Occupational therapy supported sensory regulation for longer, calmer learning windows.",
+      "Family coaching sessions aligned home and campus strategies so progress did not reset between therapy days."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "Across fourteen weeks, N. H. began communicating in full sentences and engaging socially with peers. A transition plan prepared the family for school re-entry and ongoing developmental support."
+     ]
+    ]
+   ],
+   "related": [
+    "Speech & Language",
+    "Behavioural Therapy",
+    "Occupational Therapy"
+   ]
+  },
+  "ar-post-surgery-recovery": {
+   "condition": "Post-Surgery Recovery",
+   "who": "A. R.",
+   "challenge": "Restricted mobility after knee replacement surgery.",
+   "care": "Physiotherapy, hydrotherapy, and structured pain management.",
+   "outcome": "Returned to walking unaided within eight weeks.",
+   "intro": "Following knee replacement, A. R. struggled with restricted mobility, protective gait patterns, and apprehension around weight-bearing. The aim was a confident return to unaided walking without prolonging dependence on supports.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "Assessment identified limited range, pain flare with activity progression, and reduced quadriceps control. Early priorities were swelling management, safe loading, and restoring functional gait mechanics."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "Physiotherapy rebuilt strength and joint mobility, hydrotherapy enabled earlier movement with less joint stress, and structured pain management kept sessions productive without setbacks.",
+      "Progression followed clear milestones — from assisted indoor walking to outdoor endurance and stair practice — reviewed jointly by the orthopedic rehabilitation team."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "Within eight weeks, A. R. returned to walking unaided. A home strengthening and activity plan protected the surgical outcome and supported continued confidence outdoors."
+     ]
+    ]
+   ],
+   "related": [
+    "Physiotherapy",
+    "Hydrotherapy",
+    "Pain Management"
+   ]
+  },
+  "vt-sports-injury-rehabilitation": {
+   "condition": "Sports Injury Rehabilitation",
+   "who": "V. T.",
+   "challenge": "ACL tear limiting return to competitive sport.",
+   "care": "Physiotherapy, hijama & cupping, and strength retraining.",
+   "outcome": "Returned to competitive play with full confidence.",
+   "intro": "V. T.’s ACL tear interrupted competitive sport and created fear around cutting, landing, and match-speed movement. Rehabilitation needed to restore not only strength, but trust in the knee under pressure.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "Clinical review showed residual instability fears, asymmetric loading, and incomplete sport-specific conditioning. Goals targeted criteria-based return-to-play rather than calendar-only clearance."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "Physiotherapy and progressive strength retraining rebuilt capacity through controlled loading phases. Targeted integrative therapies, including hijama and cupping where clinically appropriate, supported recovery comfort and session readiness.",
+      "Later weeks introduced agility, change-of-direction drills, and confidence-building game scenarios with objective checkpoints before competition return."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "After ten weeks of structured progression, V. T. returned to competitive play with full confidence and a maintenance conditioning plan to reduce re-injury risk."
+     ]
+    ]
+   ],
+   "related": [
+    "Physiotherapy",
+    "Hijama & Cupping",
+    "Strength Retraining"
+   ]
+  },
+  "tm-ortho-neuro-rehabilitation": {
+   "condition": "Ortho-Neuro Rehabilitation",
+   "who": "T. M.",
+   "challenge": "Arrived requiring coordinated neuro and orthopedic care after a fall.",
+   "care": "Robotic gait training, physiotherapy, and Ayurveda.",
+   "outcome": "Returned home walking independently with a maintenance plan in place.",
+   "intro": "T. M. arrived as an overseas patient after a fall that required coordinated neurological and orthopedic rehabilitation. The family needed one team, one plan, and clear support from arrival through discharge travel.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "On admission, mobility was limited and confidence was low. Care coordination had to address gait recovery, joint protection, and the practical realities of international stay and return travel."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "Robotic gait training and physiotherapy rebuilt walking capacity step by step, while Ayurveda therapies supported restorative recovery within the clinical plan. International desk coordination covered logistics so the family could focus on therapy.",
+      "Weekly reviews aligned neuro and ortho priorities, preventing fragmented progress and keeping discharge targets realistic."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "After twelve weeks, T. M. returned home walking independently with a written maintenance plan and remote follow-up guidance for the overseas care team."
+     ]
+    ]
+   ],
+   "related": [
+    "Robotic Gait Training",
+    "Physiotherapy",
+    "Medical Ayurveda"
+   ]
+  },
+  "lj-multiple-sclerosis-rehabilitation": {
+   "condition": "Multiple Sclerosis Rehabilitation",
+   "who": "L. J.",
+   "challenge": "Fatigue and mobility decline affecting daily independence.",
+   "care": "Physiotherapy, hydrotherapy, and lifestyle coaching.",
+   "outcome": "Sustained energy and mobility for daily family life, with remote follow-up in place.",
+   "intro": "Living with multiple sclerosis in Muscat, L. J. experienced fatigue and mobility decline that disrupted family routines. The goal was sustainable energy and independence — not a short burst of gains that faded at home.",
+   "acts": [
+    [
+     "The Challenge",
+     [
+      "Assessment revealed activity intolerance, mobility caution, and difficulty pacing daily responsibilities. Care planning emphasised energy conservation alongside strength and balance work."
+     ]
+    ],
+    [
+     "The Integrated Plan",
+     [
+      "Physiotherapy and hydrotherapy rebuilt capacity with graded loading, while lifestyle coaching addressed sleep, pacing, and heat/fatigue triggers relevant to MS management.",
+      "Before discharge, a remote follow-up rhythm was set so progress could continue after returning to Oman."
+     ]
+    ],
+    [
+     "The Outcome",
+     [
+      "In eight weeks, L. J. regained more sustainable energy and mobility for daily family life, supported by an ongoing remote check-in plan with the Milife care team."
+     ]
+    ]
+   ],
+   "related": [
+    "Physiotherapy",
+    "Hydrotherapy",
+    "Lifestyle Coaching"
+   ]
+  }
+ },
+ "spec": [
+  {
+   "name": "Neurology & Stroke Rehabilitation",
+   "focus": "Post-Stroke Recovery · Brain Injury · Parkinson's",
+   "with": "Physiotherapy, Speech Therapy, Hydrotherapy, Ozone Therapy"
+  },
+  {
+   "name": "Orthopedics & Sports Rehabilitation",
+   "focus": "Joint & Spine Injuries · Sports Recovery · Post-Surgical Mobility",
+   "with": "Physiotherapy, Hydrotherapy, Hijama & Cupping, Reflexology"
+  },
+  {
+   "name": "Rheumatology & Autoimmune Care",
+   "focus": "Arthritis · Autoimmune Disorders · Chronic Joint Pain",
+   "with": "Physiotherapy, Ayurveda, Hijama & Cupping, Naturopathy"
+  },
+  {
+   "name": "Cardio & Respiratory Care",
+   "focus": "Heart Health · Lung Function · Post-Cardiac Recovery",
+   "with": "Physiotherapy, Ayurveda, Chelation Therapy, Naturopathy"
+  },
+  {
+   "name": "Gastroenterology & Hepatology",
+   "focus": "Digestive Disorders · Liver Health · IBS",
+   "with": "Ayurveda, Naturopathy, Chelation Therapy"
+  },
+  {
+   "name": "Nephrology & Urology",
+   "focus": "Kidney Care · Urinary Health · Diagnostics",
+   "with": "Ayurveda, Naturopathy, Chelation Therapy"
+  },
+  {
+   "name": "Pediatrics & Child Development",
+   "focus": "Cerebral Palsy · Autism · Developmental Delay",
+   "with": "Physiotherapy, Speech Therapy, Hydrotherapy, Reflexology"
+  },
+  {
+   "name": "Gynaecology & Women's Health",
+   "focus": "Reproductive Health · Hormonal Care · Prenatal & Postnatal",
+   "with": "Ayurveda, Naturopathy, Reflexology"
+  },
+  {
+   "name": "Sexual Medicine & Fertility Care",
+   "focus": "Fertility Support · Reproductive Wellness",
+   "with": "Ayurveda, Naturopathy, Chelation Therapy"
+  },
+  {
+   "name": "Dental Care",
+   "focus": "Preventive Care · Restorative & Cosmetic Dentistry",
+   "with": "Ozone Therapy, Ayurveda"
+  },
+  {
+   "name": "Ophthalmology & ENT Care",
+   "focus": "Vision Care · Hearing & Sinus Disorders",
+   "with": "Ayurveda, Speech Therapy, Naturopathy"
+  },
+  {
+   "name": "Psychiatry & Behavioral Health",
+   "focus": "Mental Wellness · Behavioural Support · Counselling",
+   "with": "Ayurveda, Naturopathy, Reflexology"
+  },
+  {
+   "name": "Dermatology & Cosmetic Care",
+   "focus": "Skin Health · Cosmetic Treatments · Anti-Ageing",
+   "with": "Ayurveda, Ozone Therapy, Naturopathy"
+  },
+  {
+   "name": "Geriatric Care",
+   "focus": "Elderly Mobility · Chronic Disease Management · Palliative Support",
+   "with": "Physiotherapy, Ayurveda, Hydrotherapy, Reflexology, Naturopathy"
+  }
+ ],
+ "extra": {
+  "disclaimer": "Patient personas and recovery milestones are illustrative composites reflecting real clinical outcomes and care models documented at Milife Medicity. Individual results vary.",
+  "gcc": [
+   [
+    "Dedicated GCC Desk",
+    "Arabic-fluent coordinators, halal dining options, and dedicated prayer amenities on campus."
+   ],
+   [
+    "Visa Guidance & Airport Care",
+    "Medical visa guidance and coordinated doorstep-to-hospital transport for arriving families."
+   ],
+   [
+    "Continuity of Care",
+    "Comprehensive discharge plans shared directly with home physicians across Oman, UAE, Qatar, and Kuwait."
+   ]
+  ],
+  "spec_toolkit": [
+   "No speciality stands alone",
+   "Every clinical program draws from a shared therapy toolkit — so your care team works as one unit, not isolated departments."
+  ],
+  "stories_intro": [
+   "Real journeys of restored independence and renewed hope.",
+   "Authentic recovery milestones from patients across India, the GCC, and around the world — coordinated by one multidisciplinary team."
+  ]
+ }
+}

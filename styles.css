@@ -2764,3 +2764,34 @@ html body:not(#_) :is(.dt-phases h3, .th-h):not(#_) { font-family: "Outfit", sys
 html body:not(#_) .dt-phases h3:not(#_) { font-size: 1rem !important; line-height: 1.3 !important; }
 html body:not(#_) .th-h:not(#_) { font-size: 1.12rem !important; }
 html[lang="ar"] body:not(#_) :is(.dt-phases h3, .th-h):not(#_) { font-family: "Cairo", sans-serif !important; letter-spacing: 0 !important; }
+
+/* Round 3: stories + specialities */
+.st-glance { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.st-glance li { background: #fff; border: 1px solid rgba(11, 43, 44, .1); border-radius: 14px; padding: 16px; }
+.st-glance span { display: block; font: 600 .72rem "Outfit", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px; }
+.st-glance p { margin: 0 !important; font-size: .95rem !important; line-height: 1.55 !important; }
+.st-note { margin-top: 22px !important; font-size: .85rem !important; color: var(--ink-soft) !important; font-style: italic; }
+.st-sub { max-width: 62ch; color: var(--ink-soft); margin: -10px 0 24px; }
+.st-who { display: inline-block; font: 600 .78rem "Outfit", sans-serif; letter-spacing: .1em; color: var(--gold-ink); margin-bottom: 8px; }
+html[lang="ar"] .st-glance span { letter-spacing: 0; font-family: "Cairo", sans-serif; }
+@media (max-width: 700px) { .st-glance { grid-template-columns: minmax(0, 1fr); } }
+/* Specialities accordion */
+.sp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.sp-acc { background: #fff; border: 1px solid rgba(11, 43, 44, .1); border-radius: 14px; overflow: hidden; transition: border-color .3s; }
+.sp-acc[open] { border-color: var(--gold); }
+.sp-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+.sp-acc > summary::-webkit-details-marker { display: none; }
+.sp-acc > summary::after { content: "+"; margin-inline-start: auto; font: 300 1.4rem/1 "Outfit", sans-serif; color: var(--gold-ink); transition: transform .3s; }
+.sp-acc[open] > summary::after { transform: rotate(45deg); }
+.sp-n { font: 600 .78rem "Outfit", sans-serif; color: var(--gold-ink); letter-spacing: .1em; flex: none; }
+.sp-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sp-t b { font: 600 1rem/1.3 "Outfit", sans-serif; color: var(--forest); }
+.sp-t small { font-size: .84rem; color: var(--ink-soft); line-height: 1.45; }
+.sp-body { padding: 0 18px 18px; animation: rmIn .35s var(--ease); }
+.sp-tool { margin-top: 28px; max-width: 70ch; }
+.sp-tool p { color: var(--ink-soft); }
+html[lang="ar"] .sp-t b { font-family: "Cairo", sans-serif; }
+@media (max-width: 760px) { .sp-list { grid-template-columns: minmax(0, 1fr); } }
+html body:not(#_) details.rm > summary:not(#_), html body:not(#_) .sp-acc > summary:not(#_) { font-family: "Outfit", system-ui, sans-serif !important; font-size: .92rem !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+html body:not(#_) .sp-acc > summary:not(#_) { font-size: 1rem !important; }
+html[lang="ar"] body:not(#_) :is(details.rm > summary, .sp-acc > summary):not(#_) { font-family: "Cairo", sans-serif !important; }
