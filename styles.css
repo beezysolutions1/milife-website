@@ -2884,3 +2884,15 @@ html body:not(#_) .tcard--feature .tc-ms:not(#_) { color: rgba(5, 38, 39, .78) !
 html[lang="ar"] .ab-feat b { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .9rem; }
 .sec-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
 .sec-cta .btn { min-height: 46px; }
+
+/* ===== Home hero (desktop/tablet): let the photo show; shade only behind the words ===== */
+@media (min-width: 641px) {
+  .hero::after { background:
+    linear-gradient(180deg, rgba(4, 30, 31, .38) 0%, rgba(4, 30, 31, 0) 16%, rgba(4, 30, 31, 0) 58%, rgba(4, 30, 31, .8) 100%),
+    linear-gradient(90deg, rgba(4, 30, 31, .62) 0%, rgba(4, 30, 31, .34) 34%, rgba(4, 30, 31, 0) 58%) !important; }
+  [dir="rtl"] .hero::after { background:
+    linear-gradient(180deg, rgba(4, 30, 31, .38) 0%, rgba(4, 30, 31, 0) 16%, rgba(4, 30, 31, 0) 58%, rgba(4, 30, 31, .8) 100%),
+    linear-gradient(270deg, rgba(4, 30, 31, .62) 0%, rgba(4, 30, 31, .34) 34%, rgba(4, 30, 31, 0) 58%) !important; }
+  .hero-slide:nth-child(n+2)::after { opacity: 0 !important; }
+  .hero-copy h1, .hero-copy .hero-sub, .hero-place, .hero-stat, .hero-tag { text-shadow: 0 2px 18px rgba(4, 30, 31, .55); }
+}
