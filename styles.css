@@ -2744,3 +2744,23 @@ html body main > .th-ask { background-color: var(--champ) !important; }
 html body:not(#_) :is(.ip-cards h3, .ip-mini b):not(#_) { font-family: "Outfit", system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: -.02em !important; font-size: 1.08rem !important; }
 html[lang="ar"] body:not(#_) :is(.ip-cards h3, .ip-mini b):not(#_) { font-family: "Cairo", sans-serif !important; letter-spacing: 0 !important; }
 .page-therapy .ip-lede { max-width: 56ch; }
+
+/* Treatment pages: About this pathway + 4-phase journey + related */
+.dt-path-in { max-width: 900px; }
+.dt-about-p { font-size: 1.08rem; line-height: 1.8; color: var(--ink); margin: 0 0 18px; max-width: 70ch; }
+.dt-phases { list-style: none; margin: 16px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dt-phases li { background: #fff; border: 1px solid rgba(11, 43, 44, .1); border-radius: 14px; padding: 18px 16px; }
+.dt-ph-n { display: inline-block; font: 600 .78rem "Outfit", sans-serif; letter-spacing: .12em; color: var(--gold-ink); margin-bottom: 8px; }
+.dt-phases h3 { font-family: "Outfit", system-ui, sans-serif !important; font-weight: 600 !important; font-size: 1rem !important; color: var(--forest); margin: 0 0 6px; letter-spacing: -.01em !important; line-height: 1.3 !important; }
+.dt-phases p { font-size: .9rem; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+.dt-close { margin-top: 14px; color: var(--ink-soft); font-size: .98rem; }
+.dt-rel { margin-top: 26px; }
+.dt-rel-h { font: 600 .75rem "Outfit", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); margin: 0 0 12px; }
+html[lang="ar"] .dt-rel-h, html[lang="ar"] .dt-ph-n { letter-spacing: 0; font-family: "Cairo", sans-serif; }
+html[lang="ar"] .dt-phases h3 { font-family: "Cairo", sans-serif !important; }
+@media (max-width: 900px) { .dt-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .dt-phases { grid-template-columns: minmax(0, 1fr); } }
+html body:not(#_) :is(.dt-phases h3, .th-h):not(#_) { font-family: "Outfit", system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
+html body:not(#_) .dt-phases h3:not(#_) { font-size: 1rem !important; line-height: 1.3 !important; }
+html body:not(#_) .th-h:not(#_) { font-size: 1.12rem !important; }
+html[lang="ar"] body:not(#_) :is(.dt-phases h3, .th-h):not(#_) { font-family: "Cairo", sans-serif !important; letter-spacing: 0 !important; }

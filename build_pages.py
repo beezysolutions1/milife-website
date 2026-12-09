@@ -212,6 +212,48 @@ def treatments_page(src, lang):
 NO_PHOTO = {"motor-neurone-disease-rehabilitation", "metabolic-lifestyle-disorders", "dialysis-medical-support", "infertility-support"}
 
 
+REF_SLUG = {"infertility-support": "infertility-support-programs", "dialysis-medical-support": "dialysis-modern-medical-support"}
+REL_LINK = {"Physiotherapy": "therapy-physiotherapy", "Ozone Therapy": "therapy-ozone-therapy", "Hijama & Cupping": "therapy-unani-hijama",
+            "Ayurveda & Panchakarma": "therapy-ayurveda", "Yoga & Naturopathy": "therapy-yoga", "Hydrotherapy": "therapies",
+            "Reflexology": "therapies", "Speech & Language Therapy": "therapies", "Occupational Therapy": "therapies"}
+
+
+def pathway_extra(slug, name, lang, sfx):
+    """About this pathway + 4-phase care journey (behind Read more) + related therapies, from milife.adnora.in."""
+    import json, os, html as H
+    e = H.escape
+    ref = json.load(open("treat_ref.json", encoding="utf-8"))
+    r = ref.get(REF_SLUG.get(slug, slug))
+    ar = json.load(open("i18n/treat_ar.json", encoding="utf-8")) if lang == "ar" and os.path.exists("i18n/treat_ar.json") else None
+    if lang == "ar" and not ar:
+        return ""
+    k = 0 if lang == "en" else 1
+    L = dict(about=("About this pathway", "عن هذا المسار"), journey=("How your pathway unfolds", "كيف يسير مسارك العلاجي"),
+             more=("Read more", "اقرأ المزيد"), less=("Show less", "عرض أقل"), rel=("Related therapies & specialities", "علاجات وتخصصات ذات صلة"))
+    t = {kk: v[k] for kk, v in L.items()}
+    any_r = next(iter(ref.values()))
+    phases = any_r["phases"] if k == 0 else ar["phases"]
+    intro = ("Every Milife pathway follows a structured four-phase care journey managed by a dedicated lead consultant." if k == 0 else ar["phases_intro"])
+    steps = "".join(f'<li><span class="dt-ph-n" dir="ltr">0{i + 1}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(phases))
+    about = (r["about"] if k == 0 else ar["about"].get(REF_SLUG.get(slug, slug), "")) if r else ""
+    close = ((r["close"] if k == 0 else ar["close_template"].replace("{name}", name)) if r else "")
+    rel = ""
+    if r and r["related"]:
+        chips = "".join(f'<li><a href="{REL_LINK.get(x, "specialities")}{sfx}.html">{e(x if k == 0 else ar["related"].get(x, x))}</a></li>' for x in r["related"])
+        rel = f'<div class="dt-rel"><p class="dt-rel-h">{t["rel"]}</p><ul class="th-chips">{chips}</ul></div>'
+    about_html = f'<h2 class="ip-h">{t["about"]}</h2><p class="dt-about-p">{e(about)}</p>' if about else f'<h2 class="ip-h">{t["journey"]}</h2>'
+    return f'''  <section class="ip-sec dt-path">
+    <div class="wrap dt-path-in">
+      {about_html}
+      <details class="rm"><summary><span class="rm-more">{t["more"]}</span><span class="rm-less">{t["less"]}</span></summary>
+        <div class="rm-body">{f'<h3 class="th-h">{t["journey"]}</h3>' if about else ""}<p>{e(intro)}</p><ol class="dt-phases">{steps}</ol>{f'<p class="dt-close">{e(close)}</p>' if close else ""}</div>
+      </details>
+      {rel}
+    </div>
+  </section>
+'''
+
+
 def detail_pages(src, lang):
     import html as H
     from urllib.parse import quote
@@ -255,6 +297,7 @@ def detail_pages(src, lang):
         more = "".join(f'<a href="treatment-{q["slug"]}{suffix}.html"><span>{e(q["name"][k])}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>' for q in others)
         has_photo = p["slug"] not in NO_PHOTO
         photo_html = (f'<figure class="dt-photo reveal"><img src="images/tx-{p["slug"]}-1300.webp" srcset="images/tx-{p["slug"]}-700.webp 700w, images/tx-{p["slug"]}-1300.webp 1300w" sizes="(max-width: 900px) 100vw, 46vw" alt="{e(name)} at Milife Medicity" width="1300" height="975" fetchpriority="high" /></figure>') if has_photo else ""
+        path_html = pathway_extra(p["slug"], name, lang, suffix)
         main = f'''  <section class="dt-hero" aria-labelledby="dt-title">
     <div class="wrap {"dt-hero-grid" if has_photo else "dt-hero-solo"}">
       <div>
@@ -291,6 +334,7 @@ def detail_pages(src, lang):
     </div>
   </section>
 
+{path_html}
   <section class="dt-cta" aria-label="{t["book"]}">
     <div class="wrap dt-cta-in reveal">
       <p class="dt-cta-line">{e(p["cta"][k])}</p>

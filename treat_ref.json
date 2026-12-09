@@ -1,0 +1,550 @@
+{
+ "ortho-neuro-rehabilitation": {
+  "about": "Ortho-Neuro Rehabilitation is Milife Medicity’s highest-priority pathway — designed for patients whose recovery needs both neurological and orthopedic expertise. Instead of fragmented appointments, one multidisciplinary team coordinates robotic gait training, neuro-stimulation, physiotherapy, and orthopedic recovery protocols from day one.",
+  "related": [
+   "Neurology & Stroke",
+   "Orthopedics & Sports",
+   "Physiotherapy",
+   "Hydrotherapy",
+   "Ozone Therapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Ortho-Neuro Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "stroke-recovery": {
+  "about": "Our Stroke Recovery pathway focuses on early, intensive rehabilitation to rebuild motor control, speech and swallowing, and everyday independence. Care is tailored to the type and severity of stroke, with clear goals for mobility, communication, and safe return to daily life.",
+  "related": [
+   "Neurology & Stroke",
+   "Physiotherapy",
+   "Speech & Language Therapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Stroke Recovery.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "paralysis-rehabilitation": {
+  "about": "Paralysis Rehabilitation at Milife Medicity focuses on rebuilding strength, balance, and everyday independence after stroke-related, spinal, or other forms of paralysis. One coordinated team combines intensive physiotherapy, occupational therapy, and neuro-recovery protocols so families have a clear path from dependent mobility toward functional goals.",
+  "related": [
+   "Neurology & Stroke",
+   "Physiotherapy",
+   "Occupational Therapy",
+   "Hydrotherapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Paralysis Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "multiple-sclerosis-rehabilitation": {
+  "about": "Multiple Sclerosis rehabilitation at Milife combines neuro-physiotherapy, fatigue management, and long-term care planning so patients can maintain mobility and quality of life through changing phases of the condition.",
+  "related": [
+   "Neurology & Stroke",
+   "Physiotherapy",
+   "Hydrotherapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Multiple Sclerosis Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "parkinsons-rehabilitation": {
+  "about": "Parkinson’s Rehabilitation focuses on gait, balance, tremor-aware movement strategies, and daily function — supported by physiotherapy and complementary holistic therapies where appropriate.",
+  "related": [
+   "Neurology & Stroke",
+   "Physiotherapy",
+   "Yoga & Naturopathy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Parkinson's Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "motor-neurone-disease-rehabilitation": {
+  "about": "This pathway prioritises function preservation, comfort, and family support for patients living with motor neurone disease — with therapy intensity adapted to each stage of care.",
+  "related": [
+   "Neurology & Stroke",
+   "Physiotherapy",
+   "Occupational Therapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Motor Neurone Disease Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "spinal-cord-injury-rehabilitation": {
+  "about": "Spinal Cord Injury Rehabilitation rebuilds strength, mobility, and independence skills through intensive physiotherapy, hydrotherapy, and functional retraining tailored to injury level.",
+  "related": [
+   "Orthopedics & Sports",
+   "Physiotherapy",
+   "Hydrotherapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Spinal Cord Injury Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "brain-injury-rehabilitation": {
+  "about": "Brain Injury Rehabilitation addresses cognitive retraining, motor recovery, and behavioural support after traumatic or acquired brain injury — coordinated across neurology, therapy, and behavioural care.",
+  "related": [
+   "Neurology & Stroke",
+   "Psychiatry & Behavioral",
+   "Occupational Therapy",
+   "Speech & Language Therapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Brain Injury Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "cerebral-palsy-rehabilitation": {
+  "about": "Cerebral Palsy Rehabilitation is a family-centered pediatric pathway focused on motor development, muscle tone management, and everyday function — with goals that grow with the child.",
+  "related": [
+   "Pediatrics & Child Development",
+   "Physiotherapy",
+   "Occupational Therapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Cerebral Palsy Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "autism-rehabilitation-support": {
+  "about": "Autism Rehabilitation Support builds communication, behavioural regulation, and social participation through coordinated speech therapy, behavioural developmental care, and family coaching.",
+  "related": [
+   "Pediatrics & Child Development",
+   "Psychiatry & Behavioral",
+   "Speech & Language Therapy",
+   "Behavioural & Developmental Care"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Autism Rehabilitation Support.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "sports-injury-rehabilitation": {
+  "about": "Sports Injury Rehabilitation rebuilds strength and movement patterns so athletes and active adults can return to sport safely — with clear criteria for progression.",
+  "related": [
+   "Orthopedics & Sports",
+   "Physiotherapy",
+   "Hijama & Cupping"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Sports Injury Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "post-surgery-recovery": {
+  "about": "Post-Surgery Recovery guides patients through mobility restoration, pain management, and strength rebuilding after orthopedic or related surgery — timed to surgical protocols.",
+  "related": [
+   "Orthopedics & Sports",
+   "Physiotherapy",
+   "Hydrotherapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Post-Surgery Recovery.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "physiotherapy": {
+  "about": "Physiotherapy at Milife Medicity is a core recovery pathway — covering orthopedic physiotherapy, sports physiotherapy, neuro physiotherapy, and pain-management protocols. Care is delivered by the same multidisciplinary team that coordinates hydrotherapy, occupational therapy, and medical Ayurveda when needed.",
+  "related": [
+   "Orthopedics & Sports",
+   "Neurology & Stroke",
+   "Physiotherapy",
+   "Hydrotherapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Physiotherapy.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "pain-management": {
+  "about": "Pain Management at Milife combines physiotherapy, hydrotherapy, medical Ayurveda, and supervised integrative therapies to reduce pain, restore movement, and support long-term function — without fragmented appointments.",
+  "related": [
+   "Orthopedics & Sports",
+   "Physiotherapy",
+   "Ayurveda & Panchakarma",
+   "Hijama & Cupping"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Pain Management.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "muscular-dystrophy-rehabilitation": {
+  "about": "Muscular Dystrophy Rehabilitation emphasises function preservation, mobility support, and family training — adapting therapy as needs change over time.",
+  "related": [
+   "Neurology & Stroke",
+   "Physiotherapy",
+   "Occupational Therapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Muscular Dystrophy Rehabilitation.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "metabolic-lifestyle-disorders": {
+  "about": "This pathway blends metabolic monitoring with dietary guidance and lifestyle coaching — supported by yoga, naturopathy, and Ayurveda where clinically appropriate.",
+  "related": [
+   "Cardio & Respiratory Care",
+   "Gastroenterology & Hepatology",
+   "Yoga & Naturopathy",
+   "Ayurveda & Panchakarma"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Metabolic & Lifestyle Disorders.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "obesity-management-weight-loss": {
+  "about": "Obesity Management & Weight Loss programs combine metabolic assessment, structured plans, physiotherapy support, and long-term coaching for sustainable change.",
+  "related": [
+   "Cardio & Respiratory Care",
+   "Yoga & Naturopathy",
+   "Physiotherapy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Obesity Management & Weight Loss.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "rejuvenation-lifestyle-programs": {
+  "about": "Rejuvenation & Lifestyle Programs offer authentic Kerala Ayurvedic science — including seasonal detox and Panchakarma — for restoration, recovery, and long-term wellbeing.",
+  "related": [
+   "Geriatric Care",
+   "Ayurveda & Panchakarma",
+   "Reflexology"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Rejuvenation & Lifestyle Programs.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "infertility-support-programs": {
+  "about": "Infertility Support Programs at Milife Medicity combine medical Ayurveda, lifestyle care, and coordinated women’s health support. Families receive a personalised plan — and can also download our infertility treatment guide for a clear overview of the pathway.",
+  "related": [
+   "Sexual Medicine & Fertility Care",
+   "Ayurveda & Panchakarma",
+   "Yoga & Naturopathy"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Infertility Support Programs.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ },
+ "dialysis-modern-medical-support": {
+  "about": "Dialysis & Modern Medical Support sits alongside Milife’s rehabilitation model — so patients who need contemporary medical care, including nephrology-related support, are not separated from physiotherapy, Ayurveda, and recovery planning.",
+  "related": [
+   "Nephrology & Urology",
+   "Physiotherapy",
+   "Ayurveda & Panchakarma"
+  ],
+  "close": "Speak with our care team about suitability, duration, and a personalised plan for Dialysis & Modern Medical Support.",
+  "phases": [
+   [
+    "Multi-Speciality Assessment",
+    "Your first week includes assessments across relevant specialities, functional testing, and a family consultation to set clear recovery goals."
+   ],
+   [
+    "Tailored Multi-Therapy Protocol",
+    "Your care team combines primary and restorative therapies — physiotherapy, hydrotherapy, Ayurveda, and more — into one coordinated weekly plan."
+   ],
+   [
+    "Intensive Milestone Tracking",
+    "Your lead consultant reviews progress against clear milestones every week, adjusting intensity and technique as you improve."
+   ],
+   [
+    "Transitional & At-Home Care",
+    "As you near discharge, we train family caregivers and set up a maintenance plan with remote follow-up support."
+   ]
+  ]
+ }
+}
