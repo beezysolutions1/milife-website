@@ -1,0 +1,720 @@
+{
+ "treat": {
+  "ortho-neuro-rehabilitation": {
+   "who": [
+    "Patients with overlapping neuro and ortho conditions",
+    "Complex paralysis and mobility impairment",
+    "Post-injury cases needing coordinated specialty input",
+    "International and GCC families seeking intensive inpatient care"
+   ],
+   "expect": [
+    "Clear weekly milestones shared with the family",
+    "One lead consultant accountable for the full plan",
+    "Therapies scheduled as one protocol, not separate visits"
+   ],
+   "milestones": [
+    "Spasticity Management",
+    "Motor Re-learning",
+    "Functional Mobility"
+   ],
+   "title": "Ortho-Neuro Rehabilitation",
+   "card": {
+    "title": "Ortho-Neuro Rehabilitation",
+    "tag": "Where neurology and orthopedics unite for complex movement recovery.",
+    "care": [
+     "Inpatient Intensive",
+     "International & GCC support"
+    ],
+    "milestones": [
+     "Spasticity Management",
+     "Motor Re-learning",
+     "Functional Mobility"
+    ],
+    "specialities": [
+     "Neurology & Stroke",
+     "Orthopedics & Sports"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Hydrotherapy",
+     "Ozone Therapy"
+    ]
+   }
+  },
+  "stroke-recovery": {
+   "who": [
+    "Recent stroke survivors beginning rehabilitation",
+    "Patients needing speech and swallowing support",
+    "Families seeking structured inpatient or day-care recovery"
+   ],
+   "expect": [
+    "Motor recovery and balance training",
+    "Speech & language therapy when needed",
+    "Family training for home continuity"
+   ],
+   "milestones": [
+    "Motor Recovery",
+    "Speech & Swallowing",
+    "Daily Independence"
+   ],
+   "title": "Stroke Recovery",
+   "card": {
+    "title": "Stroke Recovery",
+    "tag": "Restoring motor control, speech, and independence after stroke.",
+    "milestones": [
+     "Motor Recovery",
+     "Speech & Swallowing",
+     "Daily Independence"
+    ],
+    "specialities": [
+     "Neurology & Stroke"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Speech & Language Therapy"
+    ]
+   }
+  },
+  "paralysis-rehabilitation": {
+   "who": [
+    "Patients with hemiplegia, paraplegia, or related paralysis",
+    "Families seeking structured inpatient or day-care recovery",
+    "International patients needing intensive, coordinated protocols"
+   ],
+   "expect": [
+    "Strength and balance training with weekly milestones",
+    "Daily-living skills and caregiver coaching",
+    "One lead consultant accountable for the full plan"
+   ],
+   "milestones": [
+    "Strength Rebuilding",
+    "Balance & Mobility",
+    "Daily Function"
+   ],
+   "title": "Paralysis Rehabilitation",
+   "card": {
+    "title": "Paralysis Rehabilitation",
+    "tag": "Strength, balance, and daily function after paralysis.",
+    "milestones": [
+     "Strength Rebuilding",
+     "Balance & Mobility",
+     "Daily Function"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Occupational Therapy",
+     "Hydrotherapy"
+    ]
+   }
+  },
+  "multiple-sclerosis-rehabilitation": {
+   "who": [
+    "People living with MS seeking structured physio support",
+    "Patients managing fatigue and mobility changes",
+    "Families needing a long-term care roadmap"
+   ],
+   "expect": [
+    "Fatigue pacing strategies",
+    "Mobility and balance support",
+    "Sustainable home exercise plans"
+   ],
+   "milestones": [
+    "Fatigue Management",
+    "Mobility Support",
+    "Long-Term Care Planning"
+   ],
+   "title": "Multiple Sclerosis Rehabilitation",
+   "card": {
+    "title": "Multiple Sclerosis Rehabilitation",
+    "tag": "Coordinated neuro-physiotherapy to help patients live better with MS.",
+    "care": [
+     "Outpatient"
+    ],
+    "milestones": [
+     "Fatigue Management",
+     "Mobility Support",
+     "Long-Term Care Planning"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Hydrotherapy"
+    ]
+   }
+  },
+  "parkinsons-rehabilitation": {
+   "who": [
+    "Patients with Parkinson’s or related movement disorders",
+    "Individuals experiencing gait freezing or balance risk",
+    "Caregivers seeking practical home strategies"
+   ],
+   "expect": [
+    "Improved gait confidence",
+    "Safer transfers and balance",
+    "Routine that fits daily life"
+   ],
+   "milestones": [
+    "Gait & Balance Training",
+    "Tremor Management",
+    "Daily Function"
+   ],
+   "title": "Parkinson's Rehabilitation",
+   "card": {
+    "title": "Parkinson's Rehabilitation",
+    "tag": "Movement-disorder recovery combining physiotherapy and long-term support.",
+    "milestones": [
+     "Gait & Balance Training",
+     "Tremor Management",
+     "Daily Function"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Yoga & Naturopathy"
+    ]
+   }
+  },
+  "motor-neurone-disease-rehabilitation": {
+   "who": [
+    "Patients with MND / ALS needing supportive rehab",
+    "Families seeking coordinated comfort-focused care"
+   ],
+   "expect": [
+    "Function preservation strategies",
+    "Comfort-oriented therapy plans",
+    "Caregiver guidance"
+   ],
+   "milestones": [
+    "Function Preservation",
+    "Comfort Care",
+    "Family Support"
+   ],
+   "title": "Motor Neurone Disease Rehabilitation",
+   "card": {
+    "title": "Motor Neurone Disease Rehabilitation",
+    "tag": "Supportive neurological care focused on function and comfort.",
+    "care": [
+     "Day-Care Protocol"
+    ],
+    "milestones": [
+     "Function Preservation",
+     "Comfort Care",
+     "Family Support"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Occupational Therapy"
+    ]
+   }
+  },
+  "spinal-cord-injury-rehabilitation": {
+   "who": [
+    "Patients after traumatic or non-traumatic spinal injury",
+    "Individuals working toward wheelchair mobility or ambulation goals",
+    "International patients needing inpatient intensive protocols"
+   ],
+   "expect": [
+    "Mobility retraining",
+    "Strength rebuilding",
+    "Independence in daily tasks"
+   ],
+   "milestones": [
+    "Mobility Retraining",
+    "Strength Rebuilding",
+    "Independence Skills"
+   ],
+   "title": "Spinal Cord Injury Rehabilitation",
+   "card": {
+    "title": "Spinal Cord Injury Rehabilitation",
+    "tag": "Structured recovery for mobility and independence after spinal injury.",
+    "milestones": [
+     "Mobility Retraining",
+     "Strength Rebuilding",
+     "Independence Skills"
+    ],
+    "specialities": [
+     "Orthopedics & Sports"
+    ]
+   }
+  },
+  "brain-injury-rehabilitation": {
+   "who": [
+    "Patients recovering from traumatic brain injury",
+    "Individuals needing cognitive and behavioural support alongside motor rehab"
+   ],
+   "expect": [
+    "Cognitive and attention gains",
+    "Motor recovery progress",
+    "Family-ready home strategies"
+   ],
+   "milestones": [
+    "Cognitive Retraining",
+    "Motor Recovery",
+    "Behavioural Support"
+   ],
+   "title": "Brain Injury Rehabilitation",
+   "card": {
+    "title": "Brain Injury Rehabilitation",
+    "tag": "Cognitive and motor recovery following traumatic brain injury.",
+    "milestones": [
+     "Cognitive Retraining",
+     "Motor Recovery",
+     "Behavioural Support"
+    ],
+    "specialities": [
+     "Neurology & Stroke",
+     "Psychiatry & Behavioral"
+    ],
+    "therapies": [
+     "Occupational Therapy",
+     "Speech & Language Therapy"
+    ]
+   }
+  },
+  "cerebral-palsy-rehabilitation": {
+   "who": [
+    "Children with cerebral palsy seeking structured physio and OT",
+    "Families wanting clear developmental milestones"
+   ],
+   "expect": [
+    "Motor milestone progress",
+    "Tone management strategies",
+    "Daily function skills"
+   ],
+   "milestones": [
+    "Motor Development",
+    "Muscle Tone Management",
+    "Daily Function"
+   ],
+   "title": "Cerebral Palsy Rehabilitation",
+   "card": {
+    "title": "Cerebral Palsy Rehabilitation",
+    "tag": "Pediatric neuro-rehabilitation for movement and developmental milestones.",
+    "care": [
+     "Outpatient"
+    ],
+    "milestones": [
+     "Motor Development",
+     "Muscle Tone Management",
+     "Daily Function"
+    ],
+    "specialities": [
+     "Pediatrics & Child Development"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Occupational Therapy"
+    ]
+   }
+  },
+  "autism-rehabilitation-support": {
+   "who": [
+    "Children and adolescents needing structured autism support",
+    "Families seeking collaborative developmental goals"
+   ],
+   "expect": [
+    "Communication progress",
+    "Behavioural support routines",
+    "Social participation gains"
+   ],
+   "milestones": [
+    "Communication Skills",
+    "Behavioural Support",
+    "Social Development"
+   ],
+   "title": "Autism Rehabilitation Support",
+   "card": {
+    "title": "Autism Rehabilitation Support",
+    "tag": "Structured therapy building communication and daily-living skills.",
+    "milestones": [
+     "Communication Skills",
+     "Behavioural Support",
+     "Social Development"
+    ],
+    "specialities": [
+     "Pediatrics & Child Development",
+     "Psychiatry & Behavioral"
+    ],
+    "therapies": [
+     "Speech & Language Therapy",
+     "Behavioural & Developmental Care"
+    ]
+   }
+  },
+  "sports-injury-rehabilitation": {
+   "who": [
+    "Athletes recovering from soft-tissue or joint injury",
+    "Active adults needing structured return-to-sport plans"
+   ],
+   "expect": [
+    "Strength rebuilding",
+    "Movement quality restored",
+    "Safer return to activity"
+   ],
+   "milestones": [
+    "Strength Rebuilding",
+    "Movement Retraining",
+    "Safe Return to Sport"
+   ],
+   "title": "Sports Injury Rehabilitation",
+   "card": {
+    "title": "Sports Injury Rehabilitation",
+    "tag": "Orthopedic physiotherapy to return safely to activity.",
+    "milestones": [
+     "Strength Rebuilding",
+     "Movement Retraining",
+     "Safe Return to Sport"
+    ],
+    "specialities": [
+     "Orthopedics & Sports"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Hijama & Cupping"
+    ]
+   }
+  },
+  "post-surgery-recovery": {
+   "who": [
+    "Patients recovering after orthopedic or related surgery",
+    "Anyone needing a clear inpatient or outpatient rehab timeline"
+   ],
+   "expect": [
+    "Safer early mobility",
+    "Pain-aware progression",
+    "Strength return"
+   ],
+   "milestones": [
+    "Mobility Restoration",
+    "Pain Management",
+    "Strength Rebuilding"
+   ],
+   "title": "Post-Surgery Recovery",
+   "card": {
+    "title": "Post-Surgery Recovery",
+    "tag": "Guided rehabilitation to rebuild strength and mobility after surgery.",
+    "care": [
+     "Inpatient Intensive"
+    ],
+    "milestones": [
+     "Mobility Restoration",
+     "Pain Management",
+     "Strength Rebuilding"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Hydrotherapy"
+    ]
+   }
+  },
+  "physiotherapy": {
+   "who": [
+    "Patients needing orthopedic or sports physiotherapy",
+    "Neurological recovery requiring neuro-physiotherapy",
+    "Anyone seeking structured pain-management physiotherapy"
+   ],
+   "expect": [
+    "Clear movement goals",
+    "Pain-aware progression",
+    "Home exercise continuity"
+   ],
+   "milestones": [
+    "Assessment",
+    "Targeted Therapy",
+    "Independent Practice"
+   ],
+   "title": "Physiotherapy",
+   "card": {
+    "title": "Physiotherapy",
+    "tag": "Orthopedic, neuro, sports, and pain-management physiotherapy in Kerala.",
+    "care": [
+     "Outpatient",
+     "International & GCC support"
+    ],
+    "milestones": [
+     "Assessment",
+     "Targeted Therapy",
+     "Independent Practice"
+    ],
+    "specialities": [
+     "Orthopedics & Sports",
+     "Neurology & Stroke"
+    ]
+   }
+  },
+  "pain-management": {
+   "who": [
+    "People living with chronic musculoskeletal or neuropathic pain",
+    "Post-injury or post-surgical patients needing pain-aware rehab"
+   ],
+   "expect": [
+    "Pain-aware movement plans",
+    "Function-first goals",
+    "Integrative therapy options"
+   ],
+   "milestones": [
+    "Pain Assessment",
+    "Active Rehabilitation",
+    "Self-Management"
+   ],
+   "title": "Pain Management",
+   "card": {
+    "title": "Pain Management",
+    "tag": "Coordinated physiotherapy and integrative care for chronic and post-injury pain.",
+    "milestones": [
+     "Pain Assessment",
+     "Active Rehabilitation",
+     "Self-Management"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Ayurveda & Panchakarma",
+     "Hijama & Cupping"
+    ]
+   }
+  },
+  "muscular-dystrophy-rehabilitation": {
+   "who": [
+    "Patients with muscular dystrophy or progressive muscle conditions",
+    "Families needing practical home-care training"
+   ],
+   "expect": [
+    "Function preservation focus",
+    "Mobility aids and strategies",
+    "Caregiver confidence"
+   ],
+   "milestones": [
+    "Function Preservation",
+    "Mobility Support",
+    "Family Training"
+   ],
+   "title": "Muscular Dystrophy Rehabilitation",
+   "card": {
+    "title": "Muscular Dystrophy Rehabilitation",
+    "tag": "Function-focused therapy plans for progressive muscle conditions.",
+    "milestones": [
+     "Function Preservation",
+     "Mobility Support",
+     "Family Training"
+    ],
+    "specialities": [
+     "Neurology & Stroke"
+    ]
+   }
+  },
+  "metabolic-lifestyle-disorders": {
+   "who": [
+    "Adults with metabolic or lifestyle-related conditions",
+    "Patients seeking integrative, medically guided lifestyle change"
+   ],
+   "expect": [
+    "Clear monitoring plan",
+    "Practical nutrition guidance",
+    "Sustainable routines"
+   ],
+   "milestones": [
+    "Metabolic Monitoring",
+    "Dietary Guidance",
+    "Lifestyle Coaching"
+   ],
+   "title": "Metabolic & Lifestyle Disorders",
+   "card": {
+    "title": "Metabolic & Lifestyle Disorders",
+    "tag": "Integrated medical care for metabolic and lifestyle-related conditions.",
+    "milestones": [
+     "Metabolic Monitoring",
+     "Dietary Guidance",
+     "Lifestyle Coaching"
+    ],
+    "specialities": [
+     "Cardio & Respiratory Care",
+     "Gastroenterology & Hepatology"
+    ],
+    "therapies": [
+     "Yoga & Naturopathy",
+     "Ayurveda & Panchakarma"
+    ]
+   }
+  },
+  "obesity-management-weight-loss": {
+   "who": [
+    "Adults seeking medically guided weight management",
+    "Patients needing movement support alongside lifestyle change"
+   ],
+   "expect": [
+    "Personalised weight plan",
+    "Activity progression",
+    "Long-term coaching"
+   ],
+   "milestones": [
+    "Metabolic Assessment",
+    "Structured Weight Plan",
+    "Long-Term Coaching"
+   ],
+   "title": "Obesity Management & Weight Loss",
+   "card": {
+    "title": "Obesity Management & Weight Loss",
+    "tag": "Sustainable, medically guided weight-management programs.",
+    "milestones": [
+     "Metabolic Assessment",
+     "Structured Weight Plan",
+     "Long-Term Coaching"
+    ],
+    "specialities": [
+     "Cardio & Respiratory Care"
+    ],
+    "therapies": [
+     "Yoga & Naturopathy",
+     "Physiotherapy"
+    ]
+   }
+  },
+  "rejuvenation-lifestyle-programs": {
+   "who": [
+    "Adults seeking seasonal rejuvenation or detox",
+    "Patients combining modern rehab with Ayurvedic recovery"
+   ],
+   "expect": [
+    "Seasonal detox protocols",
+    "Rejuvenation therapy",
+    "Wellbeing maintenance plan"
+   ],
+   "milestones": [
+    "Seasonal Detox",
+    "Rejuvenation Therapy",
+    "Long-Term Wellbeing"
+   ],
+   "title": "Rejuvenation & Lifestyle Programs",
+   "card": {
+    "title": "Rejuvenation & Lifestyle Programs",
+    "tag": "Traditional Ayurveda recovery and seasonal rejuvenation, incl. Karkitaka Chikitsa & Panchakarma.",
+    "care": [
+     "Day-Care Protocol"
+    ],
+    "milestones": [
+     "Seasonal Detox",
+     "Rejuvenation Therapy",
+     "Long-Term Wellbeing"
+    ],
+    "specialities": [
+     "Geriatric Care"
+    ],
+    "therapies": [
+     "Ayurveda & Panchakarma",
+     "Reflexology"
+    ]
+   }
+  },
+  "infertility-support-programs": {
+   "who": [
+    "Couples seeking integrative fertility-support care",
+    "Patients combining Ayurveda with clinical women’s health"
+   ],
+   "expect": [
+    "Personalised assessment",
+    "Lifestyle and Ayurveda protocols",
+    "Coordinated specialist input"
+   ],
+   "milestones": [
+    "Assessment",
+    "Supportive Protocols",
+    "Ongoing Review"
+   ],
+   "title": "Infertility Support Programs",
+   "card": {
+    "title": "Infertility Support Programs",
+    "tag": "Integrative fertility-support pathways alongside women’s health and Ayurveda.",
+    "milestones": [
+     "Assessment",
+     "Supportive Protocols",
+     "Ongoing Review"
+    ],
+    "specialities": [
+     "Sexual Medicine & Fertility Care"
+    ],
+    "therapies": [
+     "Ayurveda & Panchakarma",
+     "Yoga & Naturopathy"
+    ]
+   }
+  },
+  "dialysis-modern-medical-support": {
+   "who": [
+    "Patients needing modern medical support during rehabilitation",
+    "Families coordinating nephrology-related care with recovery programs"
+   ],
+   "expect": [
+    "Medical and rehab plans in one team",
+    "Clear specialist coordination",
+    "Continuity during the stay"
+   ],
+   "milestones": [
+    "Medical Review",
+    "Coordinated Care",
+    "Recovery Support"
+   ],
+   "title": "Dialysis & Modern Medical Support",
+   "card": {
+    "title": "Dialysis & Modern Medical Support",
+    "tag": "Modern medical support coordinated with rehabilitation and nephrology care.",
+    "care": [
+     "Inpatient Intensive",
+     "International & GCC support"
+    ],
+    "milestones": [
+     "Medical Review",
+     "Coordinated Care",
+     "Recovery Support"
+    ],
+    "specialities": [
+     "Nephrology & Urology"
+    ],
+    "therapies": [
+     "Physiotherapy",
+     "Ayurveda & Panchakarma"
+    ]
+   }
+  }
+ },
+ "spec": {
+  "h1": "Fourteen specialities. One coordinated care pathway.",
+  "lede": "Advanced medical sciences and holistic therapies, delivered by 400+ clinicians under unified care management.",
+  "groups": [
+   [
+    "Neurology & Stroke Rehabilitation",
+    "Post-Stroke Recovery · Brain Injury · Parkinson's",
+    "Robotic gait training, hydrotherapy, and a dedicated neuro-recovery team."
+   ],
+   [
+    "Orthopedics & Sports Rehabilitation",
+    "Joint & Spine · Sports Recovery · Post-Surgical Mobility",
+    "Structured return-to-function pathways after injury or surgery."
+   ],
+   [
+    "Pediatrics & Child Development",
+    "Cerebral Palsy · Autism · Developmental Delay",
+    "Family-centered therapy plans with clear developmental milestones."
+   ]
+  ],
+  "find_h": "Find the right speciality for you",
+  "find_p": "Tell us what you are experiencing — our coordinators will connect you with the right specialists, including support for international and GCC patients.",
+  "find_a": "Speak to a Care Coordinator"
+ },
+ "story_tag": {
+  "an-brain-injury-rehabilitation": "Rebuilding cognition, mobility, and work-ready routines after TBI.",
+  "fa-cerebral-palsy-rehabilitation": "Building seated balance and assisted walking with family-centred care.",
+  "nh-autism-rehabilitation-support": "From limited verbal communication to full sentences and peer engagement.",
+  "sp-parkinsons-rehabilitation": "From tremor and freezing to confident, independent stair-climbing.",
+  "vt-sports-injury-rehabilitation": "ACL recovery rebuilt for a confident return to competitive play.",
+  "ar-post-surgery-recovery": "Returning to unaided walking after knee replacement — in eight weeks.",
+  "lj-multiple-sclerosis-rehabilitation": "Sustaining energy and mobility for family life — with remote follow-up from Oman.",
+  "tm-ortho-neuro-rehabilitation": "Coordinated neuro-orthopedic recovery — from arrival to independent walking home."
+ },
+ "lines": {
+  "home_tag": "MiLife Medicity, a heaven for the health!",
+  "treat_h": "Your road back to independence starts with a clear pathway.",
+  "contact_h": "We're here to help you navigate the first step of recovery.",
+  "contact_p": "Connect directly with our clinical care team — for yourself or a loved one — with clear guidance and a personalized care plan.",
+  "stories_h": "Real journeys of restored independence and renewed hope.",
+  "book_tag": "Milife offers soothing and effective natural therapies that improve the functioning and efficiency of the body and help to maintain your health.",
+  "gallery_p": "Step inside Kerala's rehabilitation ecosystem — where advanced robotic therapy meets peaceful, nature-infused healing spaces."
+ }
+}

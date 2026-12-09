@@ -6,3 +6,7 @@ i18n/
 .htaccess
 README.md
 __pycache__/
+ref_round5.json
+ref_round3.json
+treat_ref.json
+therapies.json

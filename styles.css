@@ -2840,3 +2840,37 @@ html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_)::before 
   html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_) { --ph-photo: clamp(210px, 58vw, 300px); }
   html body:not(#_) :is(.ph-hero.ph-hero:not(.st-hero), .tp-hero):not(#_)::after { background: var(--hero-img) var(--hero-pos, center) / cover no-repeat !important; }
 }
+
+/* ===== Round 5: treatment at-a-glance, lists, card milestones, specialities groups, short lines ===== */
+.dt-glance { margin: 22px 0 18px; padding: 20px 22px; border-radius: 16px; background: #fff; border: 1px solid rgba(11, 43, 44, .1); }
+.dt-tag { margin: 0 0 14px; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--forest); }
+html[lang="ar"] .dt-tag { font-family: "Cairo", sans-serif; font-style: normal; font-size: 1.08rem; }
+.dt-glance dl { margin: 0; display: grid; gap: 10px; }
+.dt-glance dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding-top: 10px; border-top: 1px solid rgba(11, 43, 44, .08); }
+.dt-glance dt { font: 600 .78rem "Outfit", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); padding-top: 2px; }
+html[lang="ar"] .dt-glance dt { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: .85rem; }
+.dt-glance dd { margin: 0; color: var(--ink); line-height: 1.6; }
+@media (max-width: 520px) { .dt-glance dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.dt-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; margin-bottom: 8px; }
+@media (max-width: 700px) { .dt-lists { grid-template-columns: minmax(0, 1fr); } }
+.dt-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.dt-list li { position: relative; padding-inline-start: 20px; line-height: 1.6; color: var(--ink); }
+.dt-list li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.tc-ms { display: block; margin-top: 10px; font: 500 .8rem/1.5 "Outfit", sans-serif; color: var(--gold-soft, #E3CE9F); opacity: .9; }
+html[lang="ar"] .tc-ms { font-family: "Cairo", sans-serif; }
+.tp-kick { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--gold-soft, #E3CE9F) !important; margin: 4px 0 10px; }
+html[lang="ar"] .tp-kick { font-family: "Cairo", sans-serif; font-style: normal; }
+.sp-groups { margin-top: 22px !important; }
+.sp-groups .ab-kick { margin: 4px 0 10px; }
+.r5-lead { margin-bottom: clamp(28px, 4vw, 44px); max-width: 860px; }
+.r5-h { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; color: var(--forest); margin: 0 0 10px; }
+html[lang="ar"] .r5-h { font-family: "Cairo", sans-serif; font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.5; }
+.r5-lead p:not(.r5-h) { color: var(--ink-soft); line-height: 1.7; max-width: 62ch; margin: 0; }
+.r5-h--in { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-style: italic; color: var(--gold-ink); margin-bottom: 6px; }
+.hf-tag { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.2rem; color: var(--gold-ink); margin: 0 0 6px; }
+html[lang="ar"] :is(.hf-tag, .r5-h--in) { font-family: "Cairo", sans-serif; font-style: normal; }
+.bk-tag { margin: 16px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--forest); }
+html[lang="ar"] .bk-tag { font-family: "Cairo", sans-serif; font-style: normal; font-size: 1rem; }
+.ga-sub { margin: -4px 0 18px; max-width: 62ch; }
+html body:not(#_) .tc-ms:not(#_) { color: var(--gold-ink) !important; opacity: 1; }
+html body:not(#_) .tcard--feature .tc-ms:not(#_) { color: rgba(5, 38, 39, .78) !important; }

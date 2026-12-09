@@ -125,8 +125,8 @@ BOOK_NOTE = [
 
 GALLERY = dict(
     h=("A day of recovery", "يوم من التعافي"),
-    p=("Architecture designed for recovery, spaces built for hope. Advanced robotic therapy meets calm, green healing spaces.",
-       "عمارة صُممت للتعافي، ومساحات بُنيت للأمل. حيث يلتقي العلاج الروبوتي المتقدم بمساحات خضراء هادئة للشفاء."),
+    p=("Architecture designed for recovery, spaces built for hope.",
+       "عمارة صُممت للتعافي، ومساحات بُنيت للأمل."),
     steps=[
         (("Morning", "الصباح"), ("Panchakarma and Ayurvedic therapies open the day, easing body and mind before physical rehabilitation begins.",
                                  "تبدأ اليوم علاجات البانشاكارما والأيورفيدا، فتريح الجسد والعقل قبل بدء التأهيل البدني.")),
