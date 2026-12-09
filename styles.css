@@ -2692,3 +2692,55 @@ html body:not(#_) .footer-h:not(#_) { font-family: "Outfit", system-ui, sans-ser
 html[lang="ar"] body:not(#_) :is(.hero-sub, .ip-lede, .dt-feel, .tp-lede, .hero-place, .dt-cat, .tcard h3, .why-item h3, .doc-name, .campus-name, .trust b, .footer-h, summary):not(#_) { font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif !important; letter-spacing: 0 !important; font-style: normal !important; }
 html body:not(#_) .footer-h:not(#_) { font-size: max(.75rem, 12.5px) !important; }
 html[lang="ar"] body:not(#_) :is(h1, h2, h3, .display, .ip-h, blockquote, blockquote p):not(#_) { font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif !important; font-style: normal !important; letter-spacing: 0 !important; }
+
+/* ==========================================================================
+   THERAPY PAGES + "Read more"
+   ========================================================================== */
+.th-narrow { max-width: 760px; }
+.th-body p { font-size: 1.05rem; line-height: 1.8; color: var(--ink); margin: 0 0 16px; }
+.th-h { font-family: "Outfit", system-ui, sans-serif !important; font-weight: 600 !important; font-size: 1.15rem !important; color: var(--forest); margin: 26px 0 10px; letter-spacing: -.01em !important; }
+.th-quote { margin: 22px 0; padding: 18px 22px; border-inline-start: 3px solid var(--gold); background: #fff; border-radius: 0 12px 12px 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; line-height: 1.5; color: var(--forest); }
+[dir="rtl"] .th-quote { border-radius: 12px 0 0 12px; font-family: "Cairo", sans-serif; font-style: normal; font-size: 1.05rem; }
+.th-list { margin: 8px 0 18px; }
+/* Read more / Show less */
+details.rm { margin-top: 4px; }
+details.rm > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(11, 43, 44, .2); background: #fff; color: var(--forest); font: 500 .92rem/1 "Outfit", system-ui, sans-serif; transition: background .3s, border-color .3s; }
+details.rm > summary::-webkit-details-marker { display: none; }
+details.rm > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .3s; }
+details.rm[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+details.rm > summary:hover { border-color: var(--gold); background: #fffaf0; }
+details.rm .rm-less, details.rm[open] .rm-more { display: none; }
+details.rm[open] .rm-less { display: inline; }
+details.rm[open] > summary { margin-bottom: 18px; }
+details.rm .rm-body { animation: rmIn .4s var(--ease); }
+@keyframes rmIn { from { opacity: 0; transform: translateY(-6px); } }
+/* Ayurveda therapies grid + overview cards as links */
+.th-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; }
+.th-grid li, .ip-cards li:has(> .th-link) { padding: 0 !important; }
+.th-card, .th-link { display: flex; flex-direction: column; height: 100%; padding: 24px 24px 20px; color: inherit; text-decoration: none; }
+.th-card p, .th-link p, .th-link span:not(.th-go) { flex: 1; }
+.th-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font: 500 .85rem "Outfit", sans-serif; color: var(--gold-ink); }
+.th-go svg { width: 14px; height: 14px; transition: transform .3s; }
+[dir="rtl"] .th-go svg { transform: scaleX(-1); }
+.th-card:hover .th-go svg, .th-link:hover .th-go svg { transform: translateX(4px); }
+[dir="rtl"] .th-card:hover .th-go svg, [dir="rtl"] .th-link:hover .th-go svg { transform: scaleX(-1) translateX(4px); }
+.ip-mini li:has(> .th-link) { padding: 0 !important; }
+.ip-mini .th-link { padding: 14px 16px; border-radius: 12px; }
+.ip-mini .th-link:hover { background: #fff; }
+.ip-mini .th-go { margin-top: 6px; font-size: .78rem; }
+/* Related therapies chips */
+.th-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.th-chips a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(11, 43, 44, .16); background: #fff; color: var(--forest); font: 500 .92rem "Outfit", sans-serif; text-decoration: none; transition: border-color .3s, background .3s; }
+.th-chips a:hover { border-color: var(--gold); background: #fffaf0; }
+[dir="rtl"] .th-chips a { font-family: "Cairo", sans-serif; }
+/* Ask a doctor box */
+.th-askbox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(24px, 4vw, 40px); border-radius: 20px; background: #0B2B2C; color: #fff; }
+.th-askbox .ip-h { color: #fff !important; margin-bottom: 8px !important; font-size: clamp(1.7rem, 3vw, 2.4rem) !important; }
+.th-askbox p { color: rgba(255, 255, 255, .8); margin: 0; max-width: 52ch; }
+.th-askbox .btn--forest { background: linear-gradient(135deg, #E3CE9F, #C2A263) !important; color: #052627 !important; border-color: transparent !important; }
+.th-askbox .btn--forest svg { color: #052627; }
+.th-askbox .btn--line { color: #fff !important; border-color: rgba(255, 255, 255, .45) !important; background: transparent !important; }
+html body main > .th-ask { background-color: var(--champ) !important; }
+html body:not(#_) :is(.ip-cards h3, .ip-mini b):not(#_) { font-family: "Outfit", system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: -.02em !important; font-size: 1.08rem !important; }
+html[lang="ar"] body:not(#_) :is(.ip-cards h3, .ip-mini b):not(#_) { font-family: "Cairo", sans-serif !important; letter-spacing: 0 !important; }
+.page-therapy .ip-lede { max-width: 56ch; }

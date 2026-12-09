@@ -579,6 +579,238 @@
    "destination": "/treatments.html"
   },
   {
+   "source": "/ar/therapies/abhyanga",
+   "destination": "/therapy-abhyanga-ar.html"
+  },
+  {
+   "source": "/en/therapies/abhyanga",
+   "destination": "/therapy-abhyanga.html"
+  },
+  {
+   "source": "/ar/therapies/acupuncture",
+   "destination": "/therapy-acupuncture-ar.html"
+  },
+  {
+   "source": "/en/therapies/acupuncture",
+   "destination": "/therapy-acupuncture.html"
+  },
+  {
+   "source": "/ar/therapies/agnikarma",
+   "destination": "/therapy-agnikarma-ar.html"
+  },
+  {
+   "source": "/en/therapies/agnikarma",
+   "destination": "/therapy-agnikarma.html"
+  },
+  {
+   "source": "/ar/therapies/ayurveda",
+   "destination": "/therapy-ayurveda-ar.html"
+  },
+  {
+   "source": "/en/therapies/ayurveda",
+   "destination": "/therapy-ayurveda.html"
+  },
+  {
+   "source": "/ar/therapies/bidalaka",
+   "destination": "/therapy-bidalaka-ar.html"
+  },
+  {
+   "source": "/en/therapies/bidalaka",
+   "destination": "/therapy-bidalaka.html"
+  },
+  {
+   "source": "/ar/therapies/chelation-therapy",
+   "destination": "/therapy-chelation-therapy-ar.html"
+  },
+  {
+   "source": "/en/therapies/chelation-therapy",
+   "destination": "/therapy-chelation-therapy.html"
+  },
+  {
+   "source": "/ar/therapies/halotherapy",
+   "destination": "/therapy-halotherapy-ar.html"
+  },
+  {
+   "source": "/en/therapies/halotherapy",
+   "destination": "/therapy-halotherapy.html"
+  },
+  {
+   "source": "/ar/therapies/kativasthi",
+   "destination": "/therapy-kativasthi-ar.html"
+  },
+  {
+   "source": "/en/therapies/kativasthi",
+   "destination": "/therapy-kativasthi.html"
+  },
+  {
+   "source": "/ar/therapies/marma-therapy",
+   "destination": "/therapy-marma-therapy-ar.html"
+  },
+  {
+   "source": "/en/therapies/marma-therapy",
+   "destination": "/therapy-marma-therapy.html"
+  },
+  {
+   "source": "/ar/therapies/nasya",
+   "destination": "/therapy-nasya-ar.html"
+  },
+  {
+   "source": "/en/therapies/nasya",
+   "destination": "/therapy-nasya.html"
+  },
+  {
+   "source": "/ar/therapies/njavarakizhi",
+   "destination": "/therapy-njavarakizhi-ar.html"
+  },
+  {
+   "source": "/en/therapies/njavarakizhi",
+   "destination": "/therapy-njavarakizhi.html"
+  },
+  {
+   "source": "/ar/therapies/ozone-therapy",
+   "destination": "/therapy-ozone-therapy-ar.html"
+  },
+  {
+   "source": "/en/therapies/ozone-therapy",
+   "destination": "/therapy-ozone-therapy.html"
+  },
+  {
+   "source": "/ar/therapies/panchakarma",
+   "destination": "/therapy-panchakarma-ar.html"
+  },
+  {
+   "source": "/en/therapies/panchakarma",
+   "destination": "/therapy-panchakarma.html"
+  },
+  {
+   "source": "/ar/therapies/physiotherapy",
+   "destination": "/therapy-physiotherapy-ar.html"
+  },
+  {
+   "source": "/en/therapies/physiotherapy",
+   "destination": "/therapy-physiotherapy.html"
+  },
+  {
+   "source": "/ar/therapies/pizhichil",
+   "destination": "/therapy-pizhichil-ar.html"
+  },
+  {
+   "source": "/en/therapies/pizhichil",
+   "destination": "/therapy-pizhichil.html"
+  },
+  {
+   "source": "/ar/therapies/raktamoksha",
+   "destination": "/therapy-raktamoksha-ar.html"
+  },
+  {
+   "source": "/en/therapies/raktamoksha",
+   "destination": "/therapy-raktamoksha.html"
+  },
+  {
+   "source": "/ar/therapies/sarvanga-takra-dhara",
+   "destination": "/therapy-sarvanga-takra-dhara-ar.html"
+  },
+  {
+   "source": "/en/therapies/sarvanga-takra-dhara",
+   "destination": "/therapy-sarvanga-takra-dhara.html"
+  },
+  {
+   "source": "/ar/therapies/shirodhara",
+   "destination": "/therapy-shirodhara-ar.html"
+  },
+  {
+   "source": "/en/therapies/shirodhara",
+   "destination": "/therapy-shirodhara.html"
+  },
+  {
+   "source": "/ar/therapies/shirovasti",
+   "destination": "/therapy-shirovasti-ar.html"
+  },
+  {
+   "source": "/en/therapies/shirovasti",
+   "destination": "/therapy-shirovasti.html"
+  },
+  {
+   "source": "/ar/therapies/snehapana",
+   "destination": "/therapy-snehapana-ar.html"
+  },
+  {
+   "source": "/en/therapies/snehapana",
+   "destination": "/therapy-snehapana.html"
+  },
+  {
+   "source": "/ar/therapies/tarpana",
+   "destination": "/therapy-tarpana-ar.html"
+  },
+  {
+   "source": "/en/therapies/tarpana",
+   "destination": "/therapy-tarpana.html"
+  },
+  {
+   "source": "/ar/therapies/udvarthanam",
+   "destination": "/therapy-udvarthanam-ar.html"
+  },
+  {
+   "source": "/en/therapies/udvarthanam",
+   "destination": "/therapy-udvarthanam.html"
+  },
+  {
+   "source": "/ar/therapies/unani-hijama",
+   "destination": "/therapy-unani-hijama-ar.html"
+  },
+  {
+   "source": "/en/therapies/unani-hijama",
+   "destination": "/therapy-unani-hijama.html"
+  },
+  {
+   "source": "/ar/therapies/ushma-sweda",
+   "destination": "/therapy-ushma-sweda-ar.html"
+  },
+  {
+   "source": "/en/therapies/ushma-sweda",
+   "destination": "/therapy-ushma-sweda.html"
+  },
+  {
+   "source": "/ar/therapies/uttara-vasti",
+   "destination": "/therapy-uttara-vasti-ar.html"
+  },
+  {
+   "source": "/en/therapies/uttara-vasti",
+   "destination": "/therapy-uttara-vasti.html"
+  },
+  {
+   "source": "/ar/therapies/vamana",
+   "destination": "/therapy-vamana-ar.html"
+  },
+  {
+   "source": "/en/therapies/vamana",
+   "destination": "/therapy-vamana.html"
+  },
+  {
+   "source": "/ar/therapies/vasti",
+   "destination": "/therapy-vasti-ar.html"
+  },
+  {
+   "source": "/en/therapies/vasti",
+   "destination": "/therapy-vasti.html"
+  },
+  {
+   "source": "/ar/therapies/virechana",
+   "destination": "/therapy-virechana-ar.html"
+  },
+  {
+   "source": "/en/therapies/virechana",
+   "destination": "/therapy-virechana.html"
+  },
+  {
+   "source": "/ar/therapies/yoga",
+   "destination": "/therapy-yoga-ar.html"
+  },
+  {
+   "source": "/en/therapies/yoga",
+   "destination": "/therapy-yoga.html"
+  },
+  {
    "source": "/(en|ar)/images/(.*)",
    "destination": "/images/$2"
   },

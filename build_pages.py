@@ -684,6 +684,7 @@ def seo_files():
         if stem.startswith("treatment-"): return f"{base}/{lang}/treatments/{stem[10:]}"
         if stem == "book": return f"{base}/{lang}/book-now"
         if stem.startswith("blog-"): return f"{base}/{lang}/blog/{stem[5:]}"
+        if stem.startswith("therapy-"): return f"{base}/{lang}/therapies/{stem[8:]}"
         return f"{base}/{lang}/{stem}"
     en_pages = sorted(f for f in glob.glob("*.html") if not f.endswith("-ar.html") and f != "ar.html")
     rows = []
@@ -698,6 +699,159 @@ def seo_files():
     open("robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
     print(f"Wrote sitemap.xml ({len(rows)} URLs) and robots.txt")
 
+
+
+# ---- Therapy detail pages (content from milife.adnora.in, EN + AR) ----------
+THERAPY_MAIN = ["ayurveda", "physiotherapy", "yoga", "unani-hijama", "acupuncture", "ozone-therapy", "halotherapy", "chelation-therapy"]
+THERAPY_AYUR = ["panchakarma", "abhyanga", "shirodhara", "njavarakizhi", "pizhichil", "kativasthi", "marma-therapy", "nasya", "udvarthanam",
+                "ushma-sweda", "sarvanga-takra-dhara", "shirovasti", "tarpana", "bidalaka", "agnikarma", "raktamoksha", "snehapana", "vamana",
+                "virechana", "vasti", "uttara-vasti"]
+THERAPY_IMG = {"ayurveda": "ay-1-1000", "physiotherapy": "tx-physiotherapy-1300", "yoga": "garden-lotus-1400", "unani-hijama": "ay-7-1000",
+               "acupuncture": "sp-hero-1300", "ozone-therapy": "sp-hero-1300", "halotherapy": "sp-hero-1300", "chelation-therapy": "sp-hero-1300",
+               "panchakarma": "tx-panchakarma-1300", "abhyanga": "ay-1-1000", "shirodhara": "ay-4-1000", "njavarakizhi": "ay-5-1000",
+               "pizhichil": "ay-6-1000", "kativasthi": "ay-1-1000", "marma-therapy": "ay-8-1000", "nasya": "ay-8-1000", "udvarthanam": "ay-1-1000",
+               "ushma-sweda": "ay-5-1000", "sarvanga-takra-dhara": "ay-6-1000", "shirovasti": "ay-3-1000", "tarpana": "ay-8-1000",
+               "bidalaka": "ay-8-1000", "agnikarma": "ay-2-1000", "raktamoksha": "ay-7-1000", "snehapana": "ay-7-1000", "vamana": "ay-2-1000",
+               "virechana": "ay-7-1000", "vasti": "ay-2-1000", "uttara-vasti": "ay-2-1000"}
+
+
+def _therapy_names():
+    """English/Arabic display names taken from the Therapies page content (pages.py)."""
+    from pages import PAGES
+    pg = next(p_ for p_ in PAGES if p_["slug"] == "therapies")
+    cards = next(b for b in pg["blocks"] if b["type"] == "cards")["items"]
+    mini = next(b for b in pg["blocks"] if b["type"] == "mini")["items"]
+    names = {slug: it[0] for slug, it in zip(THERAPY_MAIN, cards)}
+    names.update({slug: it[0] for slug, it in zip(THERAPY_AYUR, mini)})
+    return names
+
+
+def therapy_pages(src, lang):
+    import html as H, json
+    e = H.escape
+    k = 0 if lang == "en" else 1
+    data = json.load(open("therapies.json", encoding="utf-8"))
+    names = _therapy_names()
+    s = open(src, encoding="utf-8").read()
+    sfx = "" if lang == "en" else "-ar"
+    home, other_home = ("index.html", "ar.html") if lang == "en" else ("ar.html", "index.html")
+    header0 = cut(s, "<header", "</header>")
+    footer = cut(s, '<footer class="footer">', "</footer>")
+    tail = s[s.index('<a class="wa-float"'):]
+    body_open = s[s.index("<body"): s.index("<header")].replace("<body", '<body class="page-sub page-therapy"', 1)
+    T = dict(home=("Home", "الرئيسية"), th=("Therapies", "العلاجات المساندة"), main=("Therapy", "علاج"), ayur=("Ayurveda therapy", "علاج أيورفيدي"),
+             more=("Read more", "اقرأ المزيد"), less=("Show less", "عرض أقل"), dep=("Ayurveda therapies", "العلاجات الأيورفيدية"),
+             others=("Other therapies", "علاجات أخرى"), moreay=("More Ayurveda therapies", "علاجات أيورفيدية أخرى"),
+             ask=("Ask a doctor about", "اسأل الطبيب عن"), askp=("Every therapy starts with a doctor's check-up. Tell us your condition and we'll suggest the right plan.",
+                                                             "يبدأ كل علاج بفحص الطبيب. أخبرنا بحالتك وسنقترح الخطة المناسبة."),
+             book=("Book a Consultation", "احجز استشارة"), wa=("WhatsApp Us", "راسلنا على واتساب"), view=("View", "عرض"))
+    t = {kk: v[k] for kk, v in T.items()}
+
+    def render(items):
+        out, i = [], 0
+        while i < len(items):
+            tag, txt = items[i]
+            if tag == "LI":
+                lis = []
+                while i < len(items) and items[i][0] == "LI":
+                    lis.append(items[i][1]); i += 1
+                cls = "ip-tags" if len(lis) > 10 else "ip-checks"
+                out.append(f'<ul class="{cls} th-list">' + "".join(f"<li>{e(x)}</li>" for x in lis) + "</ul>")
+                continue
+            if tag in ("H2", "H3", "H4"):
+                out.append(f'<h3 class="th-h">{e(txt)}</h3>')
+            elif tag == "BLOCKQUOTE":
+                out.append(f'<blockquote class="th-quote">{e(txt)}</blockquote>')
+            else:
+                out.append(f"<p>{e(txt)}</p>")
+            i += 1
+        return out
+
+    for slug, d in data.items():
+        items = [list(x) for x in d[lang]]
+        if items and items[0][0] == "H1":
+            items = items[1:]
+        is_ayur = slug in THERAPY_AYUR
+        name = names[slug][k]
+        # Ayurveda: departments become a linked grid, not long text
+        deps = []
+        if slug == "ayurveda":
+            cut_at = next((i for i, x in enumerate(items) if x[0] == "H2"), len(items))
+            items = items[:cut_at]
+            deps = THERAPY_AYUR
+        lede = ""
+        if items and items[0][0] == "P":
+            first = items.pop(0)[1]
+            mt = re.search(r"^(.{40,220}?[.!؟?])\s+(.+)$", first, re.S)
+            if mt:
+                lede = mt.group(1)
+                items.insert(0, ["P", mt.group(2)])
+            elif len(first) <= 200:
+                lede = first
+            else:
+                items.insert(0, ["P", first])
+        blocks = render(items)
+        visible, hidden = blocks[:2], blocks[2:]
+        body = "".join(visible)
+        if hidden:
+            body += (f'<details class="rm"><summary><span class="rm-more">{t["more"]}</span><span class="rm-less">{t["less"]}</span></summary>'
+                     f'<div class="rm-body">{"".join(hidden)}</div></details>')
+        dep_html = ""
+        if deps:
+            def blurb(sl):
+                ps = [x[1] for x in data[sl][lang] if x[0] == "P"]
+                b = ps[0] if ps else ""
+                cutp = b.find(". ", 60)
+                return (b[:cutp + 1] if 0 < cutp < 170 else (b[:150].rsplit(" ", 1)[0] + "…")) if len(b) > 170 else b
+            cards = "".join(f'<li><a class="th-card" href="therapy-{sl}{sfx}.html"><h3>{e(names[sl][k])}</h3><p>{e(blurb(sl))}</p>'
+                            f'<span class="th-go">{t["more"]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>' for sl in deps)
+            dep_html = f'<section class="ip-sec"><div class="wrap"><h2 class="ip-h">{t["dep"]}</h2><ul class="ip-cards th-grid">{cards}</ul></div></section>'
+        pool = [x for x in (THERAPY_AYUR if is_ayur else THERAPY_MAIN) if x != slug]
+        chips = "".join(f'<li><a href="therapy-{x}{sfx}.html">{e(names[x][k])}</a></li>' for x in pool)
+        rel = (f'<section class="ip-sec th-rel"><div class="wrap"><h2 class="ip-h">{t["moreay"] if is_ayur else t["others"]}</h2>'
+               f'<ul class="th-chips">{chips}</ul></div></section>')
+        crumb_mid = (f'<a href="therapies{sfx}.html">{t["th"]}</a><span aria-hidden="true">/</span>'
+                     + (f'<a href="therapy-ayurveda{sfx}.html">{e(names["ayurveda"][k])}</a><span aria-hidden="true">/</span>' if is_ayur else ""))
+        img = THERAPY_IMG.get(slug, "ay-2-1000")
+        self_f, other_f = f"therapy-{slug}{sfx}.html", f'therapy-{slug}{"-ar" if lang == "en" else ""}.html'
+        header = header0.replace(f'class="ls-opt" href="{other_home}"', f'class="ls-opt" href="{other_f}"')
+        wa = "https://wa.me/919526360000?text=" + ("Hello%20Milife%20Medicity%2C%20I%20would%20like%20to%20ask%20about%20" + name.replace(" ", "%20").replace("&", "%26") if k == 0 else "")
+        main = f"""  <section class="ip-hero ph-hero" style="--hero-img:url(images/{img}.webp)" aria-labelledby="ip-title">
+    <div class="wrap"><div>
+      <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="{home}">{t["home"]}</a><span aria-hidden="true">/</span>{crumb_mid}<span aria-current="page">{e(name)}</span></nav>
+      <p class="dt-cat reveal">{t["ayur"] if is_ayur else t["main"]}</p>
+      <h1 class="reveal" id="ip-title">{e(name)}</h1>
+      {f'<p class="ip-lede reveal">{e(lede)}</p>' if lede else ""}
+    </div></div>
+  </section>
+  <section class="ip-sec th-body"><div class="wrap th-narrow">{body}</div></section>
+{dep_html}{rel}
+  <section class="ip-sec th-ask"><div class="wrap th-askbox"><div><h2 class="ip-h">{t["ask"]} {e(name)}</h2><p>{t["askp"]}</p></div>
+    <div class="dt-actions"><a class="btn btn--forest" href="book{sfx}.html"><svg><use href="#i-cal"/></svg>{t["book"]}</a><a class="btn btn--line" href="{wa}" rel="noopener"><svg><use href="#i-wa"/></svg>{t["wa"]}</a></div></div></section>
+"""
+        src_desc = lede or next((x[1] for x in items if x[0] == "P"), name)
+        desc = (src_desc[:150].rsplit(" ", 1)[0] + "…") if len(src_desc) > 155 else src_desc
+        seo = {"title": f"{name} | {'Milife Medicity, Kerala' if k == 0 else 'ماي لايف مدسيتي'}", "desc": e(desc),
+               "canonical": f"https://www.milifemedicity.com/{lang}/therapies/{slug}", "alt_en": f"https://www.milifemedicity.com/en/therapies/{slug}",
+               "alt_ar": f"https://www.milifemedicity.com/ar/therapies/{slug}"}
+        page = page_head(s, seo) + body_open + header + '\n\n<main id="main">\n' + main + "</main>\n\n" + footer + "\n\n" + tail
+        open(self_f, "w", encoding="utf-8").write(page)
+
+    # Therapies overview page: every card and list item links to its page
+    f = f"therapies{sfx}.html"
+    ov = open(f, encoding="utf-8").read()
+    def link_list(block_cls, order, ov):
+        m = re.search(rf'<ul class="{block_cls}[^"]*">(.*?)</ul>', ov, re.S)
+        if not m:
+            return ov
+        lis = re.findall(r"<li>(.*?)</li>", m.group(1), re.S)
+        new = "".join(f'<li><a class="th-link" href="therapy-{sl}{sfx}.html">{inner}<span class="th-go">{t["more"]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>'
+                      for sl, inner in zip(order, lis))
+        return ov[:m.start(1)] + new + ov[m.end(1):]
+    ov = link_list("ip-cards", THERAPY_MAIN, ov)
+    ov = link_list("ip-mini", THERAPY_AYUR, ov)
+    open(f, "w", encoding="utf-8").write(ov)
+    print(f"Wrote {len(data)} {lang} therapy pages")
 
 
 # ---- Photo heroes on inner pages (same treatment as the Treatments page) -----
@@ -756,5 +910,7 @@ if __name__ == "__main__":
     legal_pages("ar.html", "ar")
     blog_pages("index.html", "en")
     blog_pages("ar.html", "ar")
+    therapy_pages("index.html", "en")
+    therapy_pages("ar.html", "ar")
     photo_heroes()
     seo_files()
