@@ -182,13 +182,13 @@ def run(lang):
         return s[:j] + _wrap("r5-ga", f'<p class="ip-muted ga-sub">{e(L["gallery_p"])}</p>') + s[j:] if j > 4 else s
     _edit(f"gallery{sfx}.html", f)
     # 6. Ayurveda page: each therapy card carries the reference summary in full (clamped visually)
-    if lang == "en" and D.get("ayur"):
-        A = {kk.lower(): v for kk, v in D["ayur"].items()}
+    if D.get("ayur"):
+        A = {kk.lower().replace(" ", "-"): v for kk, v in D["ayur"].items()}  # keyed by page slug
 
         def f(s):
             def rep(m):
-                txt = A.get(H.unescape(m.group(2)).lower())
+                txt = A.get(m.group(2))
                 return m.group(1) + (f"<p>{e(txt)}</p>" if txt else m.group(3))
-            return re.sub(r'(<a class="th-card" href="therapy-[^"]+\.html"><h3>([^<]+)</h3>)(<p>.*?</p>)', rep, s)
-        _edit("therapy-ayurveda.html", f)
+            return re.sub(r'(<a class="th-card" href="therapy-([a-z-]+?)(?:-ar)?\.html"><h3>[^<]+</h3>)(<p>.*?</p>)', rep, s)
+        _edit(f"therapy-ayurveda{sfx}.html", f)
     print(f"Round 5 ({lang}): {n} treatment pages, treatment cards, specialities, stories, short lines")
