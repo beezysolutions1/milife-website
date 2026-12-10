@@ -2990,3 +2990,9 @@ html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard.is-lit > a .tc-ms { 
 html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard.is-lit > a::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.28), transparent 60%) !important; }
 html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a .tc-ms { color: #85692F !important; }
 html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a .tcard-go { color: #85692F !important; }
+
+/* Phones: keep the key-points line under the text (it was falling into the narrow arrow column) */
+@media (max-width: 640px) {
+  html body:not(#_):not(#__) .tgrid .tcard > a .tc-ms { grid-column: 1 !important; grid-row: auto !important; margin-top: 6px !important; font-size: .78rem !important; line-height: 1.45 !important; }
+  html body:not(#_):not(#__) .tgrid .tcard > a .tcard-go { grid-column: 2 !important; grid-row: 1 / span 3 !important; align-self: center !important; }
+}

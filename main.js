@@ -395,3 +395,34 @@
     grid.addEventListener('focusout', function (e) { if (!grid.contains(e.relatedTarget)) light(null); });
   });
 })();
+
+/* Touch screens (phones, tablets): no hover, so light the card nearest the middle of the screen while scrolling. */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
+  var grids = document.querySelectorAll('.tgrid'); if (!grids.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var mid = window.innerHeight / 2;
+    Array.prototype.forEach.call(grids, function (grid) {
+      var r = grid.getBoundingClientRect();
+      var cur = grid.querySelector('.tcard.is-lit');
+      if (r.bottom < mid * 0.4 || r.top > mid * 1.6) {           // grid well off screen: back to the default card
+        if (cur) cur.classList.remove('is-lit'); grid.classList.remove('has-lit'); return;
+      }
+      var best = null, bestD = Infinity;
+      Array.prototype.forEach.call(grid.querySelectorAll('.tcard'), function (c) {
+        if (c.offsetParent === null) return;                       // hidden by a filter
+        var b = c.getBoundingClientRect(); if (b.height === 0) return;
+        var d = Math.abs((b.top + b.bottom) / 2 - mid);
+        if (d < bestD) { bestD = d; best = c; }
+      });
+      if (best && best !== cur) { if (cur) cur.classList.remove('is-lit'); best.classList.add('is-lit'); grid.classList.add('has-lit'); }
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.chip')) setTimeout(update, 60); });
+  update();
+})();
