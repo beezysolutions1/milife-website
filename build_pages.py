@@ -1075,5 +1075,7 @@ if __name__ == "__main__":
     import round5
     round5.run("en")
     round5.run("ar")
+    import round6
+    round6.run()
     photo_heroes()
     seo_files()
