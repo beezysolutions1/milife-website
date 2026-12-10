@@ -2982,3 +2982,11 @@ html body:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a h3 { 
 html body:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a p { color: #4A4F4C !important; }
 html body:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a .tcard-go { color: #85692F !important; }
 html body:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a::after { background: none !important; }
+
+/* Treatments page: its featured card is champagne gold, so the hovered / tapped card takes that gold too */
+html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard.is-lit > a { background: linear-gradient(135deg, #E3CE9F, #B89758) !important; border-color: #B89758 !important; box-shadow: 0 1px 0 rgba(5,38,39,.03), 0 28px 60px -30px rgba(184,151,88,.75), 0 0 0 1px rgba(227,206,159,.5) !important; }
+html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard.is-lit > a :is(h3, p, .tcard-go) { color: #052627 !important; }
+html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard.is-lit > a .tc-ms { color: rgba(5,38,39,.78) !important; }
+html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard.is-lit > a::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.28), transparent 60%) !important; }
+html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a .tc-ms { color: #85692F !important; }
+html body.page-treat:not(#_):not(#__) .tgrid.has-lit .tcard--feature:not(.is-lit) > a .tcard-go { color: #85692F !important; }
