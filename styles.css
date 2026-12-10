@@ -2955,3 +2955,16 @@ html body:not(#_) .star-half { -webkit-text-fill-color: transparent; }
 }
 @media (max-width: 760px) { html body:not(#_) .ph-hero.ph-hero.ph-hero.ph-hero:not(.st-hero):not(#_) { --ph-photo: 75vw; } }
 @media (min-width: 761px) and (max-width: 999px) { html body:not(#_) .ph-hero.ph-hero.ph-hero.ph-hero:not(.st-hero):not(#_) { --ph-photo: 66vw; } }
+
+/* ===== Article typography: a calm, editorial reading scale ===== */
+html body:not(#_):not(#__) .ar-body.ar-body h2 { font-family: "Cormorant Garamond", Georgia, serif !important; font-size: clamp(1.9rem, 3vw, 2.4rem) !important; font-weight: 500 !important; line-height: 1.15 !important; letter-spacing: -.005em !important; margin: 2.6rem 0 .9rem !important; color: var(--forest, #0B2B2C) !important; }
+html body:not(#_):not(#__) .ar-body.ar-body h3 { font-family: "Cormorant Garamond", Georgia, serif !important; font-size: clamp(1.4rem, 2.2vw, 1.7rem) !important; font-weight: 600 !important; line-height: 1.2 !important; margin: 2.1rem 0 .7rem !important; color: var(--forest, #0B2B2C) !important; }
+html body:not(#_):not(#__) .ar-body.ar-body > :first-child { margin-top: 0 !important; }
+html body:not(#_):not(#__) .ar-body.ar-body p { line-height: 1.8 !important; margin: 0 0 1.15rem !important; }
+html body:not(#_):not(#__) .ar-body.ar-body p strong, html body:not(#_):not(#__) .ar-body.ar-body p b { font-weight: 600; color: var(--forest, #0B2B2C); }
+html body:not(#_):not(#__) .ar-body.ar-body ul { margin: .2rem 0 1.3rem !important; padding-inline-start: 1.25rem !important; }
+html body:not(#_):not(#__) .ar-body.ar-body li { line-height: 1.6 !important; margin: 0 0 .3rem !important; padding-block: 0 !important; }
+html body:not(#_):not(#__) .ar-body.ar-body li::marker { color: #B89758; }
+html body:not(#_):not(#__) .ar-body[dir="rtl"].ar-body h2, html body:not(#_):not(#__) .ar-body[dir="rtl"].ar-body h3 { font-family: "Cairo", "Readex Pro", system-ui, sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+html body:not(#_):not(#__) .ar-body[dir="rtl"].ar-body h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem) !important; }
+html body:not(#_):not(#__) .ar-body[dir="rtl"].ar-body h3 { font-size: clamp(1.2rem, 1.8vw, 1.4rem) !important; }

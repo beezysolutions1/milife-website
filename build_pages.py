@@ -610,6 +610,9 @@ def blog_pages(src, lang):
     import os
     MONTHS = dict(January="يناير", February="فبراير", March="مارس", April="أبريل", May="مايو", June="يونيو", July="يوليو",
                   August="أغسطس", September="سبتمبر", October="أكتوبر", November="نوفمبر", December="ديسمبر")
+    import blog_clean
+    for p_ in posts:
+        p_["title"] = blog_clean.clean_title(p_["title"]); p_["html"] = blog_clean.drop_title_repeat(blog_clean.clean(p_["html"]), p_["title"])
     for p_ in posts:
         f_ = f'i18n/blog_ar/{p_["slug"]}.json'
         p_["ar"] = json.load(open(f_, encoding="utf-8")) if lang == "ar" and os.path.exists(f_) else None
@@ -827,7 +830,7 @@ def therapy_pages(src, lang):
         lede = ""
         if items and items[0][0] == "P":
             first = items.pop(0)[1]
-            mt = re.search(r"^(.{40,220}?[.!؟?])\s+(.+)$", first, re.S)
+            mt = re.search(r"^(.{40,220}?[.!؟?])\s+([A-Z\"“(؀-ۿ].+)$", first, re.S)
             if mt:
                 lede = mt.group(1)
                 items.insert(0, ["P", mt.group(2)])
