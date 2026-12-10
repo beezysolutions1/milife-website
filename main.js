@@ -373,3 +373,25 @@
     start();
   })();
 })();
+
+/* Pathway cards: light up the card being pointed at, tapped or focused (same green as the featured card). */
+(function () {
+  var grids = document.querySelectorAll('.tgrid'); if (!grids.length) return;
+  Array.prototype.forEach.call(grids, function (grid) {
+    var lit = null;
+    function light(card) {
+      if (lit === card) return;
+      if (lit) lit.classList.remove('is-lit');
+      lit = card;
+      if (card) { card.classList.add('is-lit'); grid.classList.add('has-lit'); }
+      else grid.classList.remove('has-lit');
+    }
+    function pick(e) { var c = e.target.closest && e.target.closest('.tcard'); if (c && grid.contains(c)) light(c); }
+    grid.addEventListener('mouseover', pick);
+    grid.addEventListener('focusin', pick);
+    grid.addEventListener('touchstart', pick, { passive: true });
+    grid.addEventListener('pointerdown', pick);
+    grid.addEventListener('mouseleave', function () { if (!grid.contains(document.activeElement)) light(null); });
+    grid.addEventListener('focusout', function (e) { if (!grid.contains(e.relatedTarget)) light(null); });
+  });
+})();
