@@ -84,6 +84,7 @@ NAMES = [
 
 # ---- visible text: replaced as >English< so only whole text nodes change ----
 TEXT = [
+    ("360° Virtual Tour", "جولة افتراضية 360°"),
     ("Skip to content", "تخطَّ إلى المحتوى"),
     ("Treatments", "العلاجات"), ("Doctors", "الأطباء"), ("GCC patients", "مرضى الخليج"),
     ("Patient stories", "قصص المرضى"), ("Contact", "تواصل معنا"),
@@ -252,7 +253,7 @@ def main():
     # internal site links go to the Arabic site
     s = s.replace('href="/en"', 'href="/ar"').replace('href="/en/', 'href="/ar/')
     s = s.replace('<a class="logo" href="index.html"', '<a class="logo" href="ar.html"').replace('<a class="footer-logo" href="index.html"', '<a class="footer-logo" href="ar.html"')
-    s = re.sub(r'href="(about|doctors|gcc|stay|gallery|blog|specialities|therapies|stories|faq|contact|privacy|refund|cancellation|pricing|terms)\.html"', r'href="\1-ar.html"', s)
+    s = re.sub(r'href="(about|doctors|gcc|stay|gallery|virtual-tour|blog|specialities|therapies|stories|faq|contact|privacy|refund|cancellation|pricing|terms)\.html"', r'href="\1-ar.html"', s)
     s = re.sub(r'href="treatment-([a-z0-9-]+)\.html"', r'href="treatment-\1-ar.html"', s)
     s = s.replace('href="book.html"', 'href="book-ar.html"').replace('href="treatments.html"', 'href="treatments-ar.html"')
 

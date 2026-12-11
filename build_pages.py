@@ -430,6 +430,53 @@ def inner_pages(src, lang):
         if typ == "mini":
             items = "".join(f'<li><b>{e(a[k])}</b><span>{e(c[k])}</span></li>' for a, c in b["items"])
             return f'<section class="ip-sec"><div class="wrap">{hh}<ul class="ip-mini reveal">{items}</ul><p class="ip-muted ip-note">{"Every Ayurveda treatment starts with a doctor\'s check-up." if k == 0 else "يبدأ كل علاج أيورفيدي بفحص الطبيب."}</p></div></section>'
+        if typ == "tour360":
+            import tour, json as J
+            L = TOUR_LBL[lang]
+            first = tour.SCENES[0]
+            groups = ""
+            for g, gl in tour.GROUPS:
+                items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" aria-pressed="{'true' if key == first[0] else 'false'}">'
+                                f'<img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /><span>{e(lab[k])}</span></button></li>'
+                                for key, gg, lab in tour.SCENES if gg == g)
+                groups += f'<div class="vt-group"><h2 class="vt-gh">{e(gl[k])}</h2><ul class="vt-list">{items}</ul></div>'
+            data = J.dumps([[key, lab[k]] for key, gg, lab in tour.SCENES], ensure_ascii=False)
+            ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+            return f'''<section class="ip-sec vt"><div class="wrap">
+    <div class="vt-stage" id="vtStage">
+      <div class="vt-viewer" id="vtViewer" dir="ltr">
+        <img class="vt-poster" src="images/360/{first[0]}/poster.webp" alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" />
+        <div class="vt-pano" id="vtPano"></div>
+        <button type="button" class="vt-start" id="vtStart">{ic('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3v18"/>')}<span>{L["start"]}</span></button>
+      </div>
+      <div class="vt-bar">
+        <p class="vt-now"><small>{L["now"]}</small><b id="vtName">{e(first[2][k])}</b></p>
+        <div class="vt-ctrl">
+          <button type="button" class="vt-btn" id="vtPrev" aria-label="{L["prev"]}">{ic('<path d="m15 6-6 6 6 6"/>')}</button>
+          <button type="button" class="vt-btn" id="vtNext" aria-label="{L["next"]}">{ic('<path d="m9 6 6 6-6 6"/>')}</button>
+          <button type="button" class="vt-btn vt-only-live" id="vtOut" aria-label="{L["out"]}">{ic('<path d="M5 12h14"/>')}</button>
+          <button type="button" class="vt-btn vt-only-live" id="vtIn" aria-label="{L["in"]}">{ic('<path d="M12 5v14M5 12h14"/>')}</button>
+          <button type="button" class="vt-btn" id="vtGyro" aria-pressed="false" aria-label="{L["gyro"]}" hidden>{ic('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>')}</button>
+          <button type="button" class="vt-btn" id="vtFull" aria-pressed="false" aria-label="{L["full"]}">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>
+        </div>
+      </div>
+    </div>
+    <p class="vt-hint">{L["hint"]}</p>
+    <div class="vt-groups">{groups}</div>
+  </div>
+  <script type="application/json" id="vtData">{data}</script>
+  <link rel="stylesheet" href="vendor/pannellum/pannellum.css" />
+  <script defer src="vendor/pannellum/pannellum.js"></script>
+  <script defer src="tour.js"></script>
+</section>'''
+        if typ == "tourteaser":
+            import tour
+            L = TOUR_LBL[lang]
+            tour_f = "virtual-tour.html" if lang == "en" else "virtual-tour-ar.html"
+            key = tour.SCENES[0][0]
+            return (f'<section class="ip-sec"><div class="wrap"><a class="vt-teaser reveal" href="{tour_f}">'
+                    f'<img src="images/360/{key}/poster.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />'
+                    f'<span class="vt-teaser-in"><small>360°</small><b>{L["teaser"]}</b><span class="vt-teaser-go">{L["open"]}<svg><use href="#i-arrow"/></svg></span></span></a></div></section>')
         if typ == "lightbox":
             items = "".join(f'<a class="lb-item" href="images/{lg}.webp" data-cap="{e(c[k])}"><img src="images/{sm}.webp" alt="{e(c[k])}" width="700" height="525" loading="lazy" decoding="async" /><span>{e(c[k])}</span></a>' for sm, lg, c in b["items"])
             return f'<section class="ip-sec"><div class="wrap">{hh}<div class="lb-grid reveal">{items}</div></div></section>'
@@ -497,6 +544,18 @@ def inner_pages(src, lang):
         page = head + body_open + header + '\n\n<main id="main">\n' + hero + body + "\n" + cta + "</main>\n\n" + footer + "\n\n" + tail
         open(self_f, "w", encoding="utf-8").write(page)
     print(f"Wrote {len(PAGES)} {lang} inner pages")
+
+
+TOUR_LBL = {
+    "en": dict(start="Start the 360° tour", now="Now viewing", prev="Previous view", next="Next view", out="Zoom out", **{"in": "Zoom in"},
+               gyro="Look around by moving your phone", full="Full screen",
+               hint="Drag to look around. Pick a place below to move through the campus.",
+               teaser="Walk through Milife in 360°", open="Start the virtual tour"),
+    "ar": dict(start="ابدأ الجولة 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
+               gyro="انظر حولك بتحريك هاتفك", full="ملء الشاشة",
+               hint="اسحب للنظر حولك. اختر مكانًا من الأسفل للتنقل في الحرم.",
+               teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية"),
+}
 
 
 LEGAL = [("privacy", "Privacy Policy", "سياسة الخصوصية"), ("refund", "Refund Policy", "سياسة الاسترداد"),
@@ -1016,6 +1075,7 @@ def round3_pages(src, lang):
 HERO_IMG = {
     "about": "campus-kottakkal-1800", "gcc": "gcc-guest-1300", "stay": "stay-room-1300", "specialities": "sp-hero-1300",
     "doctors": "tx-brain-injury-rehabilitation-1300", "therapies": "ay-1-1000", "gallery": "stay-pool-1300", "stories": "about-courtyard-1300",
+    "virtual-tour": "360/eeba41dd/poster",
     "faq": "stay-walkway-1300", "contact": "hero-kottakkal-1600", "blog": "ay-5-1000",
     "privacy": "campus-kottakkal-1200", "refund": "campus-kottakkal-1200", "cancellation": "campus-kottakkal-1200",
     "pricing": "campus-kottakkal-1200", "terms": "campus-kottakkal-1200",
