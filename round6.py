@@ -99,7 +99,7 @@ def run():
                 continue
             for k in range(i2 - i1):
                 e, a = be[i1 + k], ba[j1 + k]
-                if e["link"] or e["nested"] or a["link"] or a["nested"]:
+                if e["link"] or e["nested"] or a["link"] or a["nested"] or "<span" in sa[a["start"]:a["end"]]:
                     continue
                 tr = M.get(norm(e["text"]))
                 if not tr or not re.search(r"[؀-ۿ]", a["text"]):

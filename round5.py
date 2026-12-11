@@ -162,8 +162,7 @@ def run(lang):
     _edit(f"stories{sfx}.html", f)
 
     def f(s):  # homepage FAQ intro
-        s = _strip(s, "r5-home")
-        return _after(s, '<div class="hf-intro reveal">', _wrap("r5-home", f'<p class="hf-tag">{e(L["home_tag"])}</p>'))
+        return _strip(s, "r5-home")  # the tagline now lives in the homepage hero
     _edit("index.html" if lang == "en" else "ar.html", f)
 
     def f(s):  # book
