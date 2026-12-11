@@ -3070,3 +3070,6 @@ html[dir="rtl"] .vt-teaser-go svg { transform: scaleX(-1); }
   .vt-teaser-in { top: auto; bottom: 22px; transform: none; inset-inline-end: 22px; }
 }
 @media (max-width: 380px) { .vt-bar { flex-wrap: wrap; } .vt-ctrl { width: 100%; justify-content: space-between; } }
+@media (hover: none) { .vt-btn#vtIn, .vt-btn#vtOut { display: none; } }
+@media (max-width: 640px) { .vt-now small { white-space: nowrap; letter-spacing: .1em; } .vt-now { flex: 1; } }
+@media (max-width: 640px) { .vt-viewer { aspect-ratio: 1 / 1; max-height: 56svh; } }

@@ -5,7 +5,7 @@
   var stage = document.getElementById('vtStage');
   var data = JSON.parse(document.getElementById('vtData').textContent);
   var keys = data.map(function (d) { return d[0]; });
-  var names = {}; data.forEach(function (d) { names[d[0]] = d[1]; });
+  var names = {}, pitch = {}; data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; });
   var nameEl = document.getElementById('vtName');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.vt-th'));
   var gyroBtn = document.getElementById('vtGyro');
@@ -21,9 +21,9 @@
     thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-scene') === k ? 'true' : 'false'); });
   }
   function start(k) {
-    if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k, 0, 0, 100); mark(k); return; }
+    if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k); mark(k); return; }
     var scenes = {};
-    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: 0, yaw: 0 }; });
+    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: 0 }; });
     viewer = window.pannellum.viewer('vtPano', {
       default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: false, sceneFadeDuration: 300, minHfov: 40, maxHfov: 110 },
       scenes: scenes
@@ -48,7 +48,7 @@
     t.addEventListener('click', function () {
       start(t.getAttribute('data-scene'));
       var r = stage.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > window.innerHeight) stage.scrollIntoView({ block: 'center' });
+      if (r.top < 0 || r.bottom > window.innerHeight) stage.scrollIntoView({ block: 'start' });
     });
   });
 

@@ -440,7 +440,7 @@ def inner_pages(src, lang):
                                 f'<img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /><span>{e(lab[k])}</span></button></li>'
                                 for key, gg, lab in tour.SCENES if gg == g)
                 groups += f'<div class="vt-group"><h2 class="vt-gh">{e(gl[k])}</h2><ul class="vt-list">{items}</ul></div>'
-            data = J.dumps([[key, lab[k]] for key, gg, lab in tour.SCENES], ensure_ascii=False)
+            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0)] for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
             return f'''<section class="ip-sec vt"><div class="wrap">
     <div class="vt-stage" id="vtStage">

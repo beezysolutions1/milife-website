@@ -40,3 +40,6 @@ SCENES = [
     ("8a2704a9", "rooms", ("Diamond villa, living room", "فيلا دايموند، غرفة المعيشة")),
     ("877265e5", "rooms", ("Diamond villa, dining area", "فيلا دايموند، منطقة الطعام")),
 ]
+
+# Opening pitch (degrees) for scenes that should start looking down, e.g. drone shots.
+PITCH = {"e844e8cb": -32, "e74595b5": -22}
