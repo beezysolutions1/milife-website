@@ -2761,3 +2761,31 @@ html[dir="rtl"] .vt-teaser-go svg { transform: scaleX(-1); }
 @media (hover: none) { .vt-btn#vtIn, .vt-btn#vtOut { display: none; } }
 @media (max-width: 640px) { .vt-now small { white-space: nowrap; letter-spacing: .1em; } .vt-now { flex: 1; } }
 @media (max-width: 640px) { .vt-viewer { aspect-ratio: 1 / 1; max-height: 56svh; } }
+
+/* ---------------------------------------------------------------- Responsive polish (tablets & touch) */
+/* 1. The closing CTA band: let the section above fill the gap instead of a white strip */
+html body main > section.ip-cta { margin-top: 0 !important; }
+html body main > section:has(+ section.ip-cta):not(.ip-campuses) { padding-bottom: clamp(64px, 8vw, 112px); }
+
+/* 2. Card grids: no lone card on its own row (columns follow the space the grid really has) */
+.wrap:has(> .ip-cards), .ip-sec > .wrap:has(.ip-cards) { container-type: inline-size; }
+@container (min-width: 600px) {
+  .ip-cards:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ip-cards:has(> li:nth-child(4):last-child), .ip-cards:has(> li:nth-child(8):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 1000px) {
+  .ip-cards:has(> li:nth-child(4):last-child), .ip-cards:has(> li:nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .ip-steps:has(> li:nth-child(5):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .ip-steps:has(> li:nth-child(5):last-child) li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .ip-steps:has(> li:nth-child(5):last-child) .ip-n { margin: 0; }
+}
+
+/* 3. Touch targets: bigger hit areas, same look */
+.hero-dots button { height: 44px; }
+@media (pointer: coarse) {
+  .link, .logo, .ls-opt, .campus-map, .ip-c a, .ip-c-more a { position: relative; }
+  .link::before, .logo::before, .ls-opt::before, .campus-map::before, .ip-c a::before, .ip-c-more a::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+}
+html body .book-direct small { font-size: .78rem; }
