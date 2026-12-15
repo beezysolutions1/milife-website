@@ -327,6 +327,14 @@
    "destination": "/gallery.html"
   },
   {
+   "source": "/ar/virtual-tour",
+   "destination": "/virtual-tour-ar.html"
+  },
+  {
+   "source": "/en/virtual-tour",
+   "destination": "/virtual-tour.html"
+  },
+  {
    "source": "/ar/gcc",
    "destination": "/gcc-ar.html"
   },
@@ -902,7 +910,7 @@
    ]
   },
   {
-   "source": "/(styles\\.css|main\\.js)",
+   "source": "/(styles\\.css|main\\.js|tour\\.js|vendor/.*)",
    "headers": [
     {
      "key": "Cache-Control",

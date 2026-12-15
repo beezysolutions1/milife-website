@@ -22,7 +22,7 @@ def _cta(k, sfx):
 
 HOME_FAQ = dict(
     h=("Questions families ask", "أسئلة تطرحها العائلات"),
-    p=("Milife Medicity is an Ayurveda and rehabilitation hospital in Kottakkal. Ayurveda, physiotherapy and natural therapies help restore function and keep you healthy.", "إجابات قصيرة عمّا تسأل عنه معظم العائلات أولًا."),
+    p=("Short answers to what most families ask first.", "إجابات قصيرة عمّا تسأل عنه معظم العائلات أولًا."),
     items=[
         (("What is Milife Medicity?", "ما هو ماي لايف مدسيتي؟"),
          ("Milife Medicity is an Ayurveda and rehabilitation hospital in Kottakkal, Kerala, India. It combines Ayurveda, physiotherapy, yoga and other natural therapies with rehabilitation care.",
