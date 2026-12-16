@@ -2799,3 +2799,19 @@ html[lang="ar"] .vt-btn.vt-btn--vr { font-family: "Cairo", var(--sans); letter-s
 .vt-btn.vt-btn--vr { white-space: nowrap; }
 .vt-vr-s { display: none; }
 @media (max-width: 640px) { .vt-btn.vt-btn--vr { padding: 0 12px 0 10px; gap: 6px; } .vt-vr-l { display: none; } .vt-vr-s { display: inline; font-family: var(--sans); letter-spacing: .06em; } }
+
+/* 360° tour: phone VR viewer (split screen) */
+.vt-cb { position: fixed; inset: 0; z-index: 2147483000; background: #000; touch-action: none; user-select: none; -webkit-user-select: none; }
+.vt-cb canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vt-cb-mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: rgba(227, 206, 159, .5); pointer-events: none; }
+.vt-cb.is-portrait .vt-cb-mid { display: none; }
+.vt-cb-x { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(227, 206, 159, .6); background: rgba(5, 38, 39, .82); color: #F4EFE6; display: grid; place-items: center; padding: 0; cursor: pointer; }
+.vt-cb-x svg { width: 20px; height: 20px; }
+.vt-cb-tip { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(92vw, 520px); margin: 0; padding: 12px 18px; border-radius: 14px; background: rgba(5, 38, 39, .88); color: #F4EFE6; font: 500 .9rem/1.45 var(--sans); text-align: center; pointer-events: none; transition: opacity .6s ease; }
+.vt-cb[dir="rtl"] .vt-cb-tip { font-family: "Cairo", var(--sans); }
+.vt-cb .vt-cb-rot { display: none; }
+.vt-cb.is-portrait .vt-cb-rot { display: block; }
+.vt-cb.is-portrait .vt-cb-put { display: none; }
+.vt-cb.tip-done:not(.is-portrait) .vt-cb-tip { opacity: 0; }
+.vt-cb.is-portrait .vt-cb-tip { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 56px); }
+@media (max-width: 480px) { .vt-bar:has(#vtVR:not([hidden])) { flex-wrap: wrap; } .vt-bar:has(#vtVR:not([hidden])) .vt-ctrl { width: 100%; justify-content: space-between; } }

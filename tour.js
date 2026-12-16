@@ -75,18 +75,34 @@
     });
   }
 
-  /* VR headsets (WebXR: Meta Quest, Pico, Apple Vision Pro). The button only appears where
-     immersive VR is supported; the VR module (three.js) is fetched only on those devices. */
-  var vrBtn = document.getElementById('vtVR'), vrMod = null, vrOn = false;
-  if (vrBtn && navigator.xr && navigator.xr.isSessionSupported) {
-    navigator.xr.isSessionSupported('immersive-vr').then(function (ok) {
-      if (!ok) return;
-      vrBtn.hidden = false;
-      vrMod = import('./tour-vr.js');
-      vrMod.catch(function () { vrBtn.hidden = true; });
-    }).catch(function () {});
+  /* VR. Headsets (WebXR: Meta Quest, Pico, Apple Vision Pro) get immersive VR; phones get a
+     split-screen view for a Cardboard-style viewer. The VR module (three.js) is only fetched when used
+     (headsets fetch it ahead, as soon as VR support is confirmed). */
+  var vrBtn = document.getElementById('vtVR'), vrMod = null, vrOn = false, vrMode = null;
+  function canCardboard() {
+    return window.matchMedia('(hover: none) and (pointer: coarse)').matches && 'DeviceOrientationEvent' in window && !!window.WebGLRenderingContext;
+  }
+  if (vrBtn) {
+    var xrCheck = navigator.xr && navigator.xr.isSessionSupported
+      ? navigator.xr.isSessionSupported('immersive-vr').catch(function () { return false; }) : Promise.resolve(false);
+    xrCheck.then(function (ok) {
+      if (ok) {
+        vrMode = 'xr'; vrBtn.hidden = false;
+        vrMod = import('./tour-vr.js');
+        vrMod.catch(function () { vrBtn.hidden = true; });
+      } else if (canCardboard()) { vrMode = 'cb'; vrBtn.hidden = false; }
+    });
     vrBtn.addEventListener('click', function () {
-      if (!vrMod || vrOn) return;
+      if (!vrMode || vrOn) return;
+      var waits = [];
+      if (vrMode === 'cb') {
+        /* both need the tap itself: full screen (Android) and motion-sensor permission (iPhone) */
+        var de = document.documentElement;
+        if (de.requestFullscreen && !document.fullscreenElement) waits.push(de.requestFullscreen({ navigationUI: 'hide' }).catch(function () {}));
+        var DOE = window.DeviceOrientationEvent;
+        if (DOE && typeof DOE.requestPermission === 'function') waits.push(DOE.requestPermission().catch(function () { return 'denied'; }));
+        if (!vrMod) vrMod = import('./tour-vr.js');
+      }
       var groups = Array.prototype.map.call(document.querySelectorAll('.vt-group'), function (g) {
         return {
           label: g.querySelector('.vt-gh').textContent,
@@ -95,17 +111,19 @@
       });
       vrOn = true;
       vrBtn.setAttribute('aria-pressed', 'true');
-      vrMod.then(function (m) {
-        return m.enterVR({
+      var d = vrBtn.dataset;
+      Promise.all([vrMod].concat(waits)).then(function (r) {
+        var opts = {
           keys: keys, names: names, hi: hi, groups: groups, start: cur, base: 'images/360/',
           lang: (document.documentElement.lang || 'en').slice(0, 2),
-          labels: { all: vrBtn.dataset.all, exit: vrBtn.dataset.exit, close: vrBtn.dataset.close, loading: vrBtn.dataset.loading },
+          labels: { all: d.all, exit: d.exit, close: d.close, loading: d.loading, rotate: d.rotate, put: d.put },
           onScene: function (k) { mark(k); },
           onEnd: function (k) {
             vrOn = false; vrBtn.setAttribute('aria-pressed', 'false');
             if (viewer) start(k); else mark(k);
           }
-        });
+        };
+        return vrMode === 'xr' ? r[0].enterVR(opts) : r[0].enterCardboard(opts);
       }).catch(function (err) {
         vrOn = false; vrBtn.setAttribute('aria-pressed', 'false');
         if (window.console) console.warn('VR could not start', err);
