@@ -2789,3 +2789,13 @@ html body main > section:has(+ section.ip-cta):not(.ip-campuses) { padding-botto
   .link::before, .logo::before, .ls-opt::before, .campus-map::before, .ip-c a::before, .ip-c-more a::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
 }
 html body .book-direct small { font-size: .78rem; }
+
+/* 360° tour: VR headset button (shown only on WebXR headsets) */
+.vt-btn.vt-btn--vr { width: auto; padding: 0 16px 0 12px; gap: 8px; display: inline-flex; align-items: center; border-radius: 22px; border-color: var(--gold-soft); color: var(--gold-soft); font: 600 .82rem/1 var(--sans); letter-spacing: .04em; }
+.vt-btn.vt-btn--vr[hidden] { display: none; }
+.vt-btn.vt-btn--vr svg { width: 22px; height: 22px; }
+.vt-btn.vt-btn--vr:hover, .vt-btn.vt-btn--vr:focus-visible { background: var(--gold-soft); color: var(--forest-deep); }
+html[lang="ar"] .vt-btn.vt-btn--vr { font-family: "Cairo", var(--sans); letter-spacing: 0; }
+.vt-btn.vt-btn--vr { white-space: nowrap; }
+.vt-vr-s { display: none; }
+@media (max-width: 640px) { .vt-btn.vt-btn--vr { padding: 0 12px 0 10px; gap: 6px; } .vt-vr-l { display: none; } .vt-vr-s { display: inline; font-family: var(--sans); letter-spacing: .06em; } }

@@ -8,6 +8,7 @@ Writes:
   book.html      English booking page   (from index.html)
   book-ar.html   Arabic booking page    (from ar.html)
 """
+import os
 import re
 import build_ar
 
@@ -440,7 +441,7 @@ def inner_pages(src, lang):
                                 f'<img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /><span>{e(lab[k])}</span></button></li>'
                                 for key, gg, lab in tour.SCENES if gg == g)
                 groups += f'<div class="vt-group"><h2 class="vt-gh">{e(gl[k])}</h2><ul class="vt-list">{items}</ul></div>'
-            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0)] for key, gg, lab in tour.SCENES], ensure_ascii=False)
+            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr"))] for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
             return f'''<section class="ip-sec vt"><div class="wrap">
     <div class="vt-stage" id="vtStage">
@@ -457,6 +458,7 @@ def inner_pages(src, lang):
           <button type="button" class="vt-btn vt-only-live" id="vtOut" aria-label="{L["out"]}">{ic('<path d="M5 12h14"/>')}</button>
           <button type="button" class="vt-btn vt-only-live" id="vtIn" aria-label="{L["in"]}">{ic('<path d="M12 5v14M5 12h14"/>')}</button>
           <button type="button" class="vt-btn" id="vtGyro" aria-pressed="false" aria-label="{L["gyro"]}" hidden>{ic('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>')}</button>
+          <button type="button" class="vt-btn vt-btn--vr" id="vtVR" data-all="{L["vr_all"]}" data-exit="{L["vr_exit"]}" data-close="{L["vr_close"]}" data-loading="{L["vr_loading"]}" aria-label="{L["vr"]}" hidden>{ic('<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.9-2.6a1.7 1.7 0 0 0-2.8 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/>')}<span class="vt-vr-l">{L["vr"]}</span><span class="vt-vr-s" aria-hidden="true">VR</span></button>
           <button type="button" class="vt-btn" id="vtFull" aria-pressed="false" aria-label="{L["full"]}">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>
         </div>
       </div>
@@ -550,11 +552,13 @@ TOUR_LBL = {
     "en": dict(start="Start the 360° tour", now="Now viewing", prev="Previous view", next="Next view", out="Zoom out", **{"in": "Zoom in"},
                gyro="Look around by moving your phone", full="Full screen",
                hint="Drag to look around. Pick a place below to move through the campus.",
-               teaser="Walk through Milife in 360°", open="Start the virtual tour"),
+               teaser="Walk through Milife in 360°", open="Start the virtual tour",
+               vr="Enter VR", vr_all="All places", vr_exit="Exit VR", vr_close="Close", vr_loading="Loading…"),
     "ar": dict(start="ابدأ الجولة 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
                gyro="انظر حولك بتحريك هاتفك", full="ملء الشاشة",
                hint="اسحب للنظر حولك. اختر مكانًا من الأسفل للتنقل في الحرم.",
-               teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية"),
+               teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية",
+               vr="الواقع الافتراضي", vr_all="كل الأماكن", vr_exit="خروج", vr_close="إغلاق", vr_loading="جارٍ التحميل…"),
 }
 
 

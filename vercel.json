@@ -883,6 +883,10 @@
    "destination": "/story-vt-sports-injury-rehabilitation.html"
   },
   {
+   "source": "/(en|ar)/vendor/(.*)",
+   "destination": "/vendor/$2"
+  },
+  {
    "source": "/(en|ar)/images/(.*)",
    "destination": "/images/$2"
   },
@@ -910,7 +914,7 @@
    ]
   },
   {
-   "source": "/(styles\\.css|main\\.js|tour\\.js|vendor/.*)",
+   "source": "/(styles\\.css|main\\.js|tour\\.js|tour-vr\\.js|vendor/.*)",
    "headers": [
     {
      "key": "Cache-Control",

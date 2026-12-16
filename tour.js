@@ -5,7 +5,7 @@
   var stage = document.getElementById('vtStage');
   var data = JSON.parse(document.getElementById('vtData').textContent);
   var keys = data.map(function (d) { return d[0]; });
-  var names = {}, pitch = {}; data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; });
+  var names = {}, pitch = {}, hi = {}; data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; });
   var nameEl = document.getElementById('vtName');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.vt-th'));
   var gyroBtn = document.getElementById('vtGyro');
@@ -72,6 +72,44 @@
       if (typeof DOE.requestPermission === 'function') {
         DOE.requestPermission().then(function (s) { if (s === 'granted') on(); }).catch(function () {});
       } else on();
+    });
+  }
+
+  /* VR headsets (WebXR: Meta Quest, Pico, Apple Vision Pro). The button only appears where
+     immersive VR is supported; the VR module (three.js) is fetched only on those devices. */
+  var vrBtn = document.getElementById('vtVR'), vrMod = null, vrOn = false;
+  if (vrBtn && navigator.xr && navigator.xr.isSessionSupported) {
+    navigator.xr.isSessionSupported('immersive-vr').then(function (ok) {
+      if (!ok) return;
+      vrBtn.hidden = false;
+      vrMod = import('./tour-vr.js');
+      vrMod.catch(function () { vrBtn.hidden = true; });
+    }).catch(function () {});
+    vrBtn.addEventListener('click', function () {
+      if (!vrMod || vrOn) return;
+      var groups = Array.prototype.map.call(document.querySelectorAll('.vt-group'), function (g) {
+        return {
+          label: g.querySelector('.vt-gh').textContent,
+          keys: Array.prototype.map.call(g.querySelectorAll('.vt-th'), function (t) { return t.getAttribute('data-scene'); })
+        };
+      });
+      vrOn = true;
+      vrBtn.setAttribute('aria-pressed', 'true');
+      vrMod.then(function (m) {
+        return m.enterVR({
+          keys: keys, names: names, hi: hi, groups: groups, start: cur, base: 'images/360/',
+          lang: (document.documentElement.lang || 'en').slice(0, 2),
+          labels: { all: vrBtn.dataset.all, exit: vrBtn.dataset.exit, close: vrBtn.dataset.close, loading: vrBtn.dataset.loading },
+          onScene: function (k) { mark(k); },
+          onEnd: function (k) {
+            vrOn = false; vrBtn.setAttribute('aria-pressed', 'false');
+            if (viewer) start(k); else mark(k);
+          }
+        });
+      }).catch(function (err) {
+        vrOn = false; vrBtn.setAttribute('aria-pressed', 'false');
+        if (window.console) console.warn('VR could not start', err);
+      });
     });
   }
 
