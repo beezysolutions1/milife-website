@@ -78,17 +78,22 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   let veilTarget = 1;
 
   const keys = o.keys, names = o.names;
-  const w = { cur: o.start, closed: false, scene };
+  /* campuses: steps and the places list stay within the campus you are in */
+  const locOf = (k) => (o.loc && o.loc[k]) || '';
+  const locs = o.locs && o.locs.length > 1 ? o.locs : null;
+  const locKeys = (k) => keys.filter(x => locOf(x) === locOf(k));
+  const locLabel = (l) => (locs && (locs.find(x => x.id === l) || {}).label) || '';
+  const w = { cur: o.start, closed: false, scene, pl: locOf(o.start) };
   let loading = 0;
 
   /* dock: below the eye line, follows when you look down */
   const dock = makePanel(1400, 420, 1.0, (p) => {
     const c = p.ctx, W = 1400;
     rr(c, 4, 4, W - 8, 412, 44); c.fillStyle = BG; c.fill(); c.lineWidth = 3; c.strokeStyle = 'rgba(227,206,159,.35)'; c.stroke();
-    const i = keys.indexOf(w.cur);
+    const lk = locKeys(w.cur), i = lk.indexOf(w.cur);
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = GOLD2; c.font = `600 30px ${fam}`;
-    c.fillText(loading ? L.loading : `${i + 1} / ${keys.length}`, W / 2, 70);
+    c.fillText(loading ? L.loading : `${locs ? locLabel(locOf(w.cur)) + '  ·  ' : ''}${i + 1} / ${lk.length}`, W / 2, 70);
     c.fillStyle = INK; c.font = `600 60px ${serif}`;
     c.fillText(names[w.cur], W / 2, 142, 900);
     button(p, rtl ? 'next' : 'prev', 40, 60, 150, 150, rtl ? '›' : '‹', { font: `400 86px ${fam}` });
@@ -99,7 +104,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   scene.add(dock.mesh);
 
   /* places panel: every scene, grouped */
-  const PW = 2400, ROW = 84, TOP = 250;
+  const PW = 2400, ROW = 84, TOP = locs ? 360 : 250;
   const maxRows = Math.max(...o.groups.map(g => g.keys.length));
   const PH = TOP + maxRows * (ROW + 14) + 60;
   const places = makePanel(PW, PH, 2.3, (p) => {
@@ -108,9 +113,17 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
     c.textBaseline = 'middle'; c.textAlign = 'center';
     c.fillStyle = INK; c.font = `600 70px ${serif}`; c.fillText(L.all, PW / 2, 100);
     button(p, 'close', rtl ? 60 : PW - 260, 54, 200, 96, L.close, { font: `600 36px ${fam}` });
-    const colW = (PW - 160) / 3;
-    o.groups.forEach((g, gi) => {
-      const col = rtl ? 2 - gi : gi, x = 80 + col * colW;
+    if (locs) {
+      const TW = 380, gap = 30, tw = locs.length * TW + (locs.length - 1) * gap;
+      locs.forEach((l, li) => {
+        const pos = rtl ? locs.length - 1 - li : li;
+        button(p, 'loc:' + l.id, (PW - tw) / 2 + pos * (TW + gap), 160, TW, 96, l.label, { font: `600 40px ${fam}`, active: l.id === w.pl });
+      });
+    }
+    const gs = o.groups.filter(g => !locs || g.loc === w.pl), n = Math.max(3, gs.length);
+    const colW = (PW - 160) / n;
+    gs.forEach((g, gi) => {
+      const col = rtl ? n - 1 - gi : gi, x = 80 + col * colW;
       c.textAlign = rtl ? 'right' : 'left'; c.fillStyle = GOLD2; c.font = `600 38px ${fam}`;
       c.fillText(g.label.toUpperCase(), rtl ? x + colW - 40 : x + 10, TOP - 50);
       g.keys.forEach((k, ri) => {
@@ -154,18 +167,20 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
       const m = faces[f].material; if (m.map) m.map.dispose();
       m.map = tex[i]; m.color.set(0xffffff); m.needsUpdate = true;
     });
+    if (o.yaw) pano.rotation.y = yawNow() + (o.yaw[k] || 0) * Math.PI / 180;   // open facing the place's start view
     loading = 0; veilTarget = 0; dock.redraw();
   }
-  function step(d) { show(keys[(keys.indexOf(w.cur) + d + keys.length) % keys.length]); }
+  function step(d) { const lk = locKeys(w.cur); show(lk[(lk.indexOf(w.cur) + d + lk.length) % lk.length]); }
   w.step = (d) => step(rtl ? -d : d);   // thumbstick: right = the arrow on the right
 
   function act(id) {
     if (!id) return;
     if (id === 'prev') step(-1);
     else if (id === 'next') step(1);
-    else if (id === 'all') { places.mesh.visible = true; places.redraw(); place(places.mesh, yawNow(), 0.02, cfg.placesDist); }
+    else if (id === 'all') { w.pl = locOf(w.cur); places.mesh.visible = true; places.redraw(); place(places.mesh, yawNow(), 0.02, cfg.placesDist); }
     else if (id === 'close') places.mesh.visible = false;
     else if (id === 'exit') exit();
+    else if (id.startsWith('loc:')) { w.pl = id.slice(4); places.redraw(); }
     else if (id.startsWith('go:')) { places.mesh.visible = false; show(id.slice(3)); }
   }
   w.act = act;

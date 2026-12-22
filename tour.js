@@ -5,7 +5,13 @@
   var stage = document.getElementById('vtStage');
   var data = JSON.parse(document.getElementById('vtData').textContent);
   var keys = data.map(function (d) { return d[0]; });
-  var names = {}, pitch = {}, hi = {}; data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; });
+  var names = {}, pitch = {}, hi = {}, yaw = {}, loc = {};
+  data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; yaw[d[0]] = d[4] || 0; loc[d[0]] = d[5] || ''; });
+  var locNames = JSON.parse((document.getElementById('vtLocs') || {}).textContent || '{}');
+  var locBtns = Array.prototype.slice.call(document.querySelectorAll('.vt-loc'));
+  var groupEls = Array.prototype.slice.call(document.querySelectorAll('.vt-group'));
+  var locEl = document.getElementById('vtLoc');
+  var poster = root.querySelector('.vt-poster');
   var nameEl = document.getElementById('vtName');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.vt-th'));
   var gyroBtn = document.getElementById('vtGyro');
@@ -15,15 +21,23 @@
   function cube(k) {
     return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + x + '.jpg'; });
   }
+  function locKeys(l) { return keys.filter(function (x) { return loc[x] === l; }); }
+  function showLoc(l) {
+    locBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-loc') === l ? 'true' : 'false'); });
+    groupEls.forEach(function (g) { g.hidden = g.getAttribute('data-loc') !== l; });
+    if (locEl && locNames[l]) locEl.textContent = locNames[l];
+  }
   function mark(k) {
     cur = k;
     nameEl.textContent = names[k];
+    showLoc(loc[k]);
+    if (!viewer && poster) { poster.src = 'images/360/' + k + '/poster.webp'; poster.alt = names[k]; }
     thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-scene') === k ? 'true' : 'false'); });
   }
   function start(k) {
     if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k); mark(k); return; }
     var scenes = {};
-    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: 0 }; });
+    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: yaw[key] }; });
     viewer = window.pannellum.viewer('vtPano', {
       default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: false, sceneFadeDuration: 300, minHfov: 40, maxHfov: 110 },
       scenes: scenes
@@ -34,9 +48,17 @@
     mark(k);
   }
   function step(d) {
-    var i = (keys.indexOf(cur) + d + keys.length) % keys.length;
-    start(keys[i]);
+    var lk = locKeys(loc[cur]);
+    start(lk[(lk.indexOf(cur) + d + lk.length) % lk.length]);
   }
+  locBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-loc');
+      if (l === loc[cur]) return;
+      var k = locKeys(l)[0];
+      if (viewer) start(k); else mark(k);
+    });
+  });
 
   document.getElementById('vtStart').addEventListener('click', function () { start(cur); });
   root.addEventListener('click', function (e) { if (!viewer && e.target.closest('.vt-poster')) start(cur); });
@@ -103,9 +125,9 @@
         if (DOE && typeof DOE.requestPermission === 'function') waits.push(DOE.requestPermission().catch(function () { return 'denied'; }));
         if (!vrMod) vrMod = import('./tour-vr.js');
       }
-      var groups = Array.prototype.map.call(document.querySelectorAll('.vt-group'), function (g) {
+      var groups = groupEls.map(function (g) {
         return {
-          label: g.querySelector('.vt-gh').textContent,
+          label: g.querySelector('.vt-gh').textContent, loc: g.getAttribute('data-loc') || '',
           keys: Array.prototype.map.call(g.querySelectorAll('.vt-th'), function (t) { return t.getAttribute('data-scene'); })
         };
       });
@@ -115,6 +137,7 @@
       Promise.all([vrMod].concat(waits)).then(function (r) {
         var opts = {
           keys: keys, names: names, hi: hi, groups: groups, start: cur, base: 'images/360/',
+          loc: loc, yaw: yaw, locs: locBtns.map(function (b) { var l = b.getAttribute('data-loc'); return { id: l, label: locNames[l] || l }; }),
           lang: (document.documentElement.lang || 'en').slice(0, 2),
           labels: { all: d.all, exit: d.exit, close: d.close, loading: d.loading, rotate: d.rotate, put: d.put },
           onScene: function (k) { mark(k); },

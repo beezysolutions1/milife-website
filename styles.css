@@ -2815,3 +2815,18 @@ html[lang="ar"] .vt-btn.vt-btn--vr { font-family: "Cairo", var(--sans); letter-s
 .vt-cb.tip-done:not(.is-portrait) .vt-cb-tip { opacity: 0; }
 .vt-cb.is-portrait .vt-cb-tip { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 56px); }
 @media (max-width: 480px) { .vt-bar:has(#vtVR:not([hidden])) { flex-wrap: wrap; } .vt-bar:has(#vtVR:not([hidden])) .vt-ctrl { width: 100%; justify-content: space-between; } }
+
+/* 360° tour: campus switch (Kottakkal / Chinakkal) */
+.vt-locs { margin-top: clamp(24px, 3.5vw, 40px); display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--linen, #EFE7D8); border: 1px solid rgba(5, 38, 39, .08); max-width: 100%; }
+.vt-loc { display: inline-flex; align-items: baseline; gap: 8px; padding: 11px 22px; border: 0; border-radius: 999px; background: transparent; color: var(--forest); font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.vt-loc small { font-weight: 500; font-size: .8rem; color: var(--ink-soft); }
+.vt-loc:hover { background: rgba(184, 151, 88, .16); }
+.vt-loc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.vt-loc[aria-pressed="true"] { background: var(--forest-deep); color: var(--on-dark, #F4EFE6); }
+.vt-loc[aria-pressed="true"] small { color: var(--gold-soft); }
+.vt-locs + .vt-groups { margin-top: clamp(22px, 3vw, 36px); }
+.vt-group[hidden] { display: none; }
+@media (max-width: 480px) {
+  .vt-locs { display: flex; }
+  .vt-loc { flex: 1 1 0; justify-content: center; padding: 11px 10px; flex-direction: column; align-items: center; gap: 1px; }
+}

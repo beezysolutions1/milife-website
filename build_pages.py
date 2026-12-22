@@ -435,13 +435,19 @@ def inner_pages(src, lang):
             import tour, json as J
             L = TOUR_LBL[lang]
             first = tour.SCENES[0]
+            loc0 = tour.loc_of(first[1])
             groups = ""
-            for g, gl in tour.GROUPS:
+            for g, gloc, gl in tour.GROUPS:
                 items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" aria-pressed="{'true' if key == first[0] else 'false'}">'
                                 f'<img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /><span>{e(lab[k])}</span></button></li>'
                                 for key, gg, lab in tour.SCENES if gg == g)
-                groups += f'<div class="vt-group"><h2 class="vt-gh">{e(gl[k])}</h2><ul class="vt-list">{items}</ul></div>'
-            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr"))] for key, gg, lab in tour.SCENES], ensure_ascii=False)
+                groups += f'<div class="vt-group" data-loc="{gloc}"{"" if gloc == loc0 else " hidden"}><h2 class="vt-gh">{e(gl[k])}</h2><ul class="vt-list">{items}</ul></div>'
+            locs = "".join(f'<button type="button" class="vt-loc" data-loc="{l}" aria-pressed="{'true' if l == loc0 else 'false'}">{e(ll[k])}'
+                           f'<small>{sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == l)} {L["places"]}</small></button>'
+                           for l, ll in tour.LOCATIONS)
+            locnames = J.dumps({l: ll[k] for l, ll in tour.LOCATIONS}, ensure_ascii=False)
+            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg)]
+                            for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
             return f'''<section class="ip-sec vt"><div class="wrap">
     <div class="vt-stage" id="vtStage">
@@ -451,7 +457,7 @@ def inner_pages(src, lang):
         <button type="button" class="vt-start" id="vtStart">{ic('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3v18"/>')}<span>{L["start"]}</span></button>
       </div>
       <div class="vt-bar">
-        <p class="vt-now"><small>{L["now"]}</small><b id="vtName">{e(first[2][k])}</b></p>
+        <p class="vt-now"><small>{L["now"]} · <span id="vtLoc">{e(dict(tour.LOCATIONS)[loc0][k])}</span></small><b id="vtName">{e(first[2][k])}</b></p>
         <div class="vt-ctrl">
           <button type="button" class="vt-btn" id="vtPrev" aria-label="{L["prev"]}">{ic('<path d="m15 6-6 6 6 6"/>')}</button>
           <button type="button" class="vt-btn" id="vtNext" aria-label="{L["next"]}">{ic('<path d="m9 6 6 6-6 6"/>')}</button>
@@ -464,9 +470,11 @@ def inner_pages(src, lang):
       </div>
     </div>
     <p class="vt-hint">{L["hint"]}</p>
+    <div class="vt-locs" role="group" aria-label="{L["campus"]}">{locs}</div>
     <div class="vt-groups">{groups}</div>
   </div>
   <script type="application/json" id="vtData">{data}</script>
+  <script type="application/json" id="vtLocs">{locnames}</script>
   <link rel="stylesheet" href="vendor/pannellum/pannellum.css" />
   <script defer src="vendor/pannellum/pannellum.js"></script>
   <script defer src="tour.js"></script>
@@ -551,13 +559,13 @@ def inner_pages(src, lang):
 TOUR_LBL = {
     "en": dict(start="Start the 360° tour", now="Now viewing", prev="Previous view", next="Next view", out="Zoom out", **{"in": "Zoom in"},
                gyro="Look around by moving your phone", full="Full screen",
-               hint="Drag to look around. Pick a place below to move through the campus.",
+               hint="Drag to look around. Choose a campus, then pick a place below.", places="places", campus="Choose a campus",
                teaser="Walk through Milife in 360°", open="Start the virtual tour",
                vr="Enter VR", vr_all="All places", vr_exit="Exit VR", vr_close="Close", vr_loading="Loading…",
                vr_rotate="Turn your phone sideways to use a VR viewer", vr_put="Place your phone in your VR viewer. Look at a button for a moment, or tap, to choose it."),
     "ar": dict(start="ابدأ الجولة 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
                gyro="انظر حولك بتحريك هاتفك", full="ملء الشاشة",
-               hint="اسحب للنظر حولك. اختر مكانًا من الأسفل للتنقل في الحرم.",
+               hint="اسحب للنظر حولك. اختر الحرم، ثم اختر مكانًا من الأسفل.", places="مكانًا", campus="اختر الحرم",
                teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية",
                vr="الواقع الافتراضي", vr_all="كل الأماكن", vr_exit="خروج", vr_close="إغلاق", vr_loading="جارٍ التحميل…",
                vr_rotate="أدر هاتفك أفقيًا لاستخدام نظارة الواقع الافتراضي", vr_put="ضع هاتفك في نظارة الواقع الافتراضي. انظر إلى الزر لحظة، أو اضغط، لاختياره."),
