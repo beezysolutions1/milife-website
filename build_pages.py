@@ -437,19 +437,29 @@ def inner_pages(src, lang):
             first = tour.SCENES[0]
             loc0 = tour.loc_of(first[1])
             groups = ""
+            gnum = {}
             for g, gloc, gl in tour.GROUPS:
-                items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" aria-pressed="{'true' if key == first[0] else 'false'}">'
-                                f'<img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /><span>{e(lab[k])}</span></button></li>'
-                                for key, gg, lab in tour.SCENES if gg == g)
-                groups += f'<div class="vt-group" data-loc="{gloc}"{"" if gloc == loc0 else " hidden"}><h2 class="vt-gh">{e(gl[k])}</h2><ul class="vt-list">{items}</ul></div>'
-            locs = "".join(f'<button type="button" class="vt-loc" data-loc="{l}" aria-pressed="{'true' if l == loc0 else 'false'}">{e(ll[k])}'
+                gnum[gloc] = gnum.get(gloc, 0) + 1
+                sc = [(key, lab) for key, gg, lab in tour.SCENES if gg == g]
+                items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" data-now="{L["now"]}" aria-pressed="{'true' if key == first[0] else 'false'}">'
+                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
+                                for key, lab in sc)
+                groups += (f'<div class="vt-group" data-loc="{gloc}"{"" if gloc == loc0 else " hidden"}><div class="vt-gh-row">'
+                           f'<span class="vt-gn" aria-hidden="true">{gnum[gloc]:02d}</span><h2 class="vt-gh">{e(gl[k])}</h2><span class="vt-gl" aria-hidden="true"></span>'
+                           f'<span class="vt-gc">{len(sc)} {L["places"]}</span></div><ul class="vt-list">{items}</ul></div>')
+            locs = "".join(f'<button type="button" class="vt-loc" data-loc="{l}" aria-pressed="{'true' if l == loc0 else 'false'}"><span class="vt-loc-n">{e(ll[k])}</span>'
                            f'<small>{sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == l)} {L["places"]}</small></button>'
                            for l, ll in tour.LOCATIONS)
             locnames = J.dumps({l: ll[k] for l, ll in tour.LOCATIONS}, ensure_ascii=False)
             data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg)]
                             for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
-            return f'''<section class="ip-sec vt"><div class="wrap">
+            n0 = sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == loc0)
+            return f'''<section class="ip-sec vt vt--lux"><div class="wrap">
+    <div class="vt-top">
+      <p class="vt-eyebrow">{L["campus"]}</p>
+      <div class="vt-locs" role="group" aria-label="{L["campus"]}">{locs}</div>
+    </div>
     <div class="vt-stage" id="vtStage">
       <div class="vt-viewer" id="vtViewer" dir="ltr">
         <img class="vt-poster" src="images/360/{first[0]}/poster.webp" alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" />
@@ -457,7 +467,7 @@ def inner_pages(src, lang):
         <button type="button" class="vt-start" id="vtStart">{ic('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3v18"/>')}<span>{L["start"]}</span></button>
       </div>
       <div class="vt-bar">
-        <p class="vt-now"><small>{L["now"]} · <span id="vtLoc">{e(dict(tour.LOCATIONS)[loc0][k])}</span></small><b id="vtName">{e(first[2][k])}</b></p>
+        <p class="vt-now"><small><span id="vtLoc">{e(dict(tour.LOCATIONS)[loc0][k])}</span><span class="vt-dot" aria-hidden="true"></span><span class="vt-idx" id="vtIdx" dir="ltr">01 / {n0:02d}</span></small><b id="vtName">{e(first[2][k])}</b></p>
         <div class="vt-ctrl">
           <button type="button" class="vt-btn" id="vtPrev" aria-label="{L["prev"]}">{ic('<path d="m15 6-6 6 6 6"/>')}</button>
           <button type="button" class="vt-btn" id="vtNext" aria-label="{L["next"]}">{ic('<path d="m9 6 6 6-6 6"/>')}</button>
@@ -470,7 +480,6 @@ def inner_pages(src, lang):
       </div>
     </div>
     <p class="vt-hint">{L["hint"]}</p>
-    <div class="vt-locs" role="group" aria-label="{L["campus"]}">{locs}</div>
     <div class="vt-groups">{groups}</div>
   </div>
   <script type="application/json" id="vtData">{data}</script>

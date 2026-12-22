@@ -34,10 +34,13 @@
     groupEls.forEach(function (g) { g.hidden = g.getAttribute('data-loc') !== l; });
     if (locEl && locNames[l]) locEl.textContent = locNames[l];
   }
+  var idxEl = document.getElementById('vtIdx');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
   function mark(k) {
     cur = k;
     nameEl.textContent = names[k];
     showLoc(loc[k]);
+    if (idxEl) { var lk = locKeys(loc[k]); idxEl.textContent = pad(lk.indexOf(k) + 1) + ' / ' + pad(lk.length); }
     if (!viewer && poster) { poster.src = 'images/360/' + k + '/poster.webp'; poster.alt = names[k]; }
     thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-scene') === k ? 'true' : 'false'); });
   }
