@@ -21,6 +21,13 @@
   function cube(k) {
     return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + x + '.jpg'; });
   }
+  /* bring the viewer into view with an eased glide (smooth-scroll engine on desktop, native smooth elsewhere) */
+  function glideTo(el) {
+    var head = document.getElementById('header'), off = head ? head.getBoundingClientRect().height + 12 : 0;
+    var L = window.miLenis;
+    if (L) { L.scrollTo(el, { offset: -off, duration: 1.1, easing: function (x) { return 1 - Math.pow(1 - x, 4); } }); if (L.miKick) L.miKick(); return; }
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+  }
   function locKeys(l) { return keys.filter(function (x) { return loc[x] === l; }); }
   function showLoc(l) {
     locBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-loc') === l ? 'true' : 'false'); });
@@ -70,7 +77,7 @@
     t.addEventListener('click', function () {
       start(t.getAttribute('data-scene'));
       var r = stage.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > window.innerHeight) stage.scrollIntoView({ block: 'start' });
+      if (r.top < 0 || r.bottom > window.innerHeight) glideTo(stage);
     });
   });
 
