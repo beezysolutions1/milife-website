@@ -38,6 +38,10 @@ function button(p, id, x, y, w, h, label, o = {}) {
   c.lineWidth = 3; c.strokeStyle = on || o.active ? GOLD : LINE; c.stroke();
   c.fillStyle = o.active || on ? GOLD : INK;
   c.font = o.font; c.textBaseline = 'middle';
+  if (o.fit) { /* shrink long labels to fit instead of squeezing them */
+    let px = parseInt(o.font.match(/(\d+)px/)[1], 10);
+    while (px > 28 && c.measureText(label).width > w - 60) { px -= 2; c.font = o.font.replace(/\d+px/, px + 'px'); }
+  }
   c.textAlign = o.align === 'start' ? (o.rtl ? 'right' : 'left') : 'center';
   const tx = o.align === 'start' ? (o.rtl ? x + w - 34 : x + 34) : x + w / 2;
   c.fillText(label, tx, y + h / 2 + 2, w - 60);
@@ -105,7 +109,11 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
 
   /* places panel: every scene, grouped */
   const PW = 2400, ROW = 84, TOP = locs ? 360 : 250;
-  const maxRows = Math.max(...o.groups.map(g => g.keys.length));
+  /* long groups wrap into extra columns so the panel stays short enough to take in at a glance */
+  const CAP = 12;
+  const split = g => { const n = Math.ceil(g.keys.length / CAP), per = Math.ceil(g.keys.length / n);
+    return Array.from({ length: n }, (_, i) => g.keys.slice(i * per, (i + 1) * per)); };
+  const maxRows = Math.max(...o.groups.map(g => split(g)[0].length));
   const PH = TOP + maxRows * (ROW + 14) + 60;
   const places = makePanel(PW, PH, 2.3, (p) => {
     const c = p.ctx;
@@ -120,15 +128,18 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
         button(p, 'loc:' + l.id, (PW - tw) / 2 + pos * (TW + gap), 160, TW, 96, l.label, { font: `600 40px ${fam}`, active: l.id === w.pl });
       });
     }
-    const gs = o.groups.filter(g => !locs || g.loc === w.pl), n = Math.max(3, gs.length);
-    const colW = (PW - 160) / n;
-    gs.forEach((g, gi) => {
+    const cols = [];
+    o.groups.filter(g => !locs || g.loc === w.pl).forEach(g => split(g).forEach((keys, si) => cols.push({ keys, label: si ? '' : g.label })));
+    const n = Math.max(3, cols.length), colW = (PW - 160) / n;
+    cols.forEach((cl, gi) => {
       const col = rtl ? n - 1 - gi : gi, x = 80 + col * colW;
-      c.textAlign = rtl ? 'right' : 'left'; c.fillStyle = GOLD2; c.font = `600 38px ${fam}`;
-      c.fillText(g.label.toUpperCase(), rtl ? x + colW - 40 : x + 10, TOP - 50);
-      g.keys.forEach((k, ri) => {
+      if (cl.label) {
+        c.textAlign = rtl ? 'right' : 'left'; c.fillStyle = GOLD2; c.font = `600 38px ${fam}`;
+        c.fillText(cl.label.toUpperCase(), rtl ? x + colW - 40 : x + 10, TOP - 50);
+      }
+      cl.keys.forEach((k, ri) => {
         button(p, 'go:' + k, x, TOP + ri * (ROW + 14), colW - 30, ROW, names[k],
-          { font: `${k === w.cur ? 600 : 400} 41px ${fam}`, align: 'start', rtl, radius: 18, active: k === w.cur });
+          { font: `${k === w.cur ? 600 : 400} 41px ${fam}`, align: 'start', rtl, radius: 18, active: k === w.cur, fit: true });
       });
     });
   });

@@ -2884,3 +2884,11 @@ html[lang="ar"] .vt--lux .vt-th[aria-pressed="true"]::before { letter-spacing: 0
   .vt--lux .vt-list { gap: 14px; }
   .vt--lux .vt-list li { flex-basis: 64%; }
 }
+@media (max-width: 640px) {
+  /* live tour on phones: place name on its own line, controls in a row below */
+  .vt--lux .vt-stage.is-live .vt-bar { flex-wrap: wrap; row-gap: 12px; }
+  .vt--lux .vt-stage.is-live .vt-now { flex: 1 1 100%; }
+  .vt--lux .vt-stage.is-live .vt-now b { white-space: normal; }
+  .vt--lux .vt-stage.is-live .vt-ctrl { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 380px) { .vt--lux .vt-loc-n { font-size: 1.22rem; } }

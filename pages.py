@@ -300,10 +300,10 @@ PAGES.insert(PAGES.index(next(p for p in PAGES if p["slug"] == "stories")), dict
 # ------------------------------------------------------------------ 360° virtual tour (client requirement)
 PAGES.insert(PAGES.index(next(p for p in PAGES if p["slug"] == "gallery")) + 1, dict(slug="virtual-tour",
      nav=("360° Virtual Tour", "جولة افتراضية 360°"),
-     title=("360° Virtual Tour | Walk Through Milife Medicity, Kottakkal & Chinakkal", "جولة افتراضية 360° | تجوّل في ماي لايف مدسيتي، كوتاكال وتشيناكال"),
+     title=("360° Virtual Tour | Walk Through Milife Medicity, Kottakkal, Chinakkal & Valanchery", "جولة افتراضية 360° | تجوّل في ماي لايف مدسيتي، كوتاكال وتشيناكال وفالانشيري"),
      h1=("Walk through Milife in 360°", "تجوّل في ماي لايف بزاوية 360°"),
-     lede=("Look around our Kottakkal and Chinakkal campuses, therapy halls, rooms and villas before you travel. Drag to look in any direction, or move your phone.",
-           "شاهد حرمَينا في كوتاكال وتشيناكال، وقاعات العلاج والغرف والفلل قبل أن تسافر. اسحب للنظر في أي اتجاه، أو حرّك هاتفك."),
+     lede=("Look around our Kottakkal, Chinakkal and Valanchery campuses, therapy halls, rooms and villas before you travel. Drag to look in any direction, or move your phone.",
+           "شاهد حُرُمنا في كوتاكال وتشيناكال وفالانشيري، وقاعات العلاج والغرف والفلل قبل أن تسافر. اسحب للنظر في أي اتجاه، أو حرّك هاتفك."),
      blocks=[dict(type="tour360")],
      cta=(("Like what you see?", "هل أعجبك ما رأيت؟"),
           ("Tell us about the patient. We'll suggest a plan and the right room.", "أخبرنا عن المريض، وسنقترح خطة العلاج والغرفة المناسبة."))))
