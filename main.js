@@ -264,31 +264,16 @@
     /* 1. Smooth inertia scroll (desktop pointers only) */
     var lenis = null;
     if (!reduce && window.Lenis && matchMedia('(pointer: fine)').matches) {
-      /* 360° tour page: a lighter, quicker glide, and the frame loop only runs while the page is moving
-         (that page also carries the 360° viewer and many thumbnails, so idle frames matter there) */
-      var tourPage = !!document.querySelector('.vt');
-      lenis = new window.Lenis(tourPage
-        ? { duration: 0.85, easing: function (x) { return 1 - Math.pow(1 - x, 4); }, wheelMultiplier: 1, smoothWheel: true, syncTouch: false }
-        : { lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
+      lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
       window.miLenis = lenis;
       document.documentElement.classList.add('lenis-on');
-      if (tourPage) {
-        var running = false;
-        var tick = function (t) { lenis.raf(t); if (lenis.isScrolling) requestAnimationFrame(tick); else running = false; };
-        var kick = function () { if (!running) { running = true; requestAnimationFrame(tick); } };
-        window.addEventListener('wheel', kick, { passive: true });
-        lenis.on('scroll', kick);
-        lenis.miKick = kick;
-        kick();
-      } else {
-        var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
-        requestAnimationFrame(raf);
-      }
+      var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
       document.querySelectorAll('a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           var id = a.getAttribute('href'); if (id.length < 2) return;
           var el = document.querySelector(id); if (!el) return;
-          e.preventDefault(); lenis.scrollTo(el, { offset: -headerH() + 1, duration: 1.4 }); if (lenis.miKick) lenis.miKick();
+          e.preventDefault(); lenis.scrollTo(el, { offset: -headerH() + 1, duration: 1.4 });
         });
       });
     }

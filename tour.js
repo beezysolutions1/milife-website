@@ -25,7 +25,7 @@
   function glideTo(el) {
     var head = document.getElementById('header'), off = head ? head.getBoundingClientRect().height + 12 : 0;
     var L = window.miLenis;
-    if (L) { L.scrollTo(el, { offset: -off, duration: 1.1, easing: function (x) { return 1 - Math.pow(1 - x, 4); } }); if (L.miKick) L.miKick(); return; }
+    if (L) { L.scrollTo(el, { offset: -off, duration: 1.1, easing: function (x) { return 1 - Math.pow(1 - x, 4); } }); return; }
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
   }
   function locKeys(l) { return keys.filter(function (x) { return loc[x] === l; }); }

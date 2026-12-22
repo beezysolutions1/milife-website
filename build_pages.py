@@ -1137,6 +1137,15 @@ def photo_heroes():
     print(f"Photo heroes on {n} pages")
 
 
+def no_smooth_scroll():
+    """The 360° tour page scrolls natively: eased wheel scrolling trails behind the wheel there."""
+    tag = '<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>\n'
+    for f in ("virtual-tour.html", "virtual-tour-ar.html"):
+        s = open(f, encoding="utf-8").read()
+        if tag in s:
+            open(f, "w", encoding="utf-8").write(s.replace(tag, ""))
+
+
 if __name__ == "__main__":
     build_ar.main()
     book_page("index.html", "en")
@@ -1164,4 +1173,5 @@ if __name__ == "__main__":
     import round6
     round6.run()
     photo_heroes()
+    no_smooth_scroll()
     seo_files()
