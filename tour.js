@@ -1,5 +1,7 @@
 /* Milife 360° virtual tour — Pannellum cube maps, custom controls. */
 (function () {
+  /* the VR module carries the same version stamp as this file, so updates reach visitors at once */
+  var VER = (function (s) { return s && s.src.indexOf('?') > 0 ? s.src.slice(s.src.indexOf('?')) : ''; })(document.currentScript);
   var root = document.getElementById('vtViewer');
   if (!root || !window.pannellum) return;
   var stage = document.getElementById('vtStage');
@@ -120,7 +122,7 @@
     xrCheck.then(function (ok) {
       if (ok) {
         vrMode = 'xr'; vrBtn.hidden = false;
-        vrMod = import('./tour-vr.js');
+        vrMod = import('./tour-vr.js' + VER);
         vrMod.catch(function () { vrBtn.hidden = true; });
       } else if (canCardboard()) { vrMode = 'cb'; vrBtn.hidden = false; }
     });
@@ -133,7 +135,7 @@
         if (de.requestFullscreen && !document.fullscreenElement) waits.push(de.requestFullscreen({ navigationUI: 'hide' }).catch(function () {}));
         var DOE = window.DeviceOrientationEvent;
         if (DOE && typeof DOE.requestPermission === 'function') waits.push(DOE.requestPermission().catch(function () { return 'denied'; }));
-        if (!vrMod) vrMod = import('./tour-vr.js');
+        if (!vrMod) vrMod = import('./tour-vr.js' + VER);
       }
       var groups = groupEls.map(function (g) {
         return {

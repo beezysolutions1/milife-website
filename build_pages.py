@@ -1137,13 +1137,23 @@ def photo_heroes():
     print(f"Photo heroes on {n} pages")
 
 
-def no_smooth_scroll():
-    """The 360° tour page scrolls natively: eased wheel scrolling trails behind the wheel there."""
-    tag = '<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>\n'
-    for f in ("virtual-tour.html", "virtual-tour-ar.html"):
+def stamp_assets():
+    """Add a content version to our CSS/JS links (styles.css?v=1a2b3c4d) so each deploy reaches visitors
+    at once instead of browsers reusing yesterday's cached copy."""
+    import glob, hashlib, re
+    def ver(*files):
+        h = hashlib.md5()
+        for f in files:
+            h.update(open(f, "rb").read())
+        return h.hexdigest()[:8]
+    v = {"styles.css": ver("styles.css"), "main.js": ver("main.js"), "tour.js": ver("tour.js", "tour-vr.js")}
+    for f in glob.glob("*.html"):
         s = open(f, encoding="utf-8").read()
-        if tag in s:
-            open(f, "w", encoding="utf-8").write(s.replace(tag, ""))
+        t = s
+        for name, h in v.items():
+            t = re.sub(r'((?:href|src)="(?:/)?)' + re.escape(name) + r'(?:\?v=\w+)?"', r"\g<1>" + name + "?v=" + h + '"', t)
+        if t != s:
+            open(f, "w", encoding="utf-8").write(t)
 
 
 if __name__ == "__main__":
@@ -1173,5 +1183,5 @@ if __name__ == "__main__":
     import round6
     round6.run()
     photo_heroes()
-    no_smooth_scroll()
+    stamp_assets()
     seo_files()
