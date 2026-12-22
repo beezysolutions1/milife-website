@@ -1790,8 +1790,12 @@ html[lang="ar"] .bl-card h2 { text-align: left; }
 /* =====================================================================
    PERFORMANCE: smooth scroll + fast perceived image loading
    ===================================================================== */
-html.lenis-on, html.lenis-on body { height: auto; }
-@media (prefers-reduced-motion: no-preference) { html:not(.lenis-on) { scroll-behavior: smooth; } }
+/* "smooth-engine" marks pages where the smooth-scroll library drives scrolling. The browser's own smooth
+   scrolling must be off there, or the two fight (the page sticks, then jumps). Not named "lenis-…": the
+   library strips its own lenis-* classes from <html>. */
+html.smooth-engine, html.smooth-engine body { height: auto; }
+html.smooth-engine { scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: no-preference) { html:not(.smooth-engine) { scroll-behavior: smooth; } }
 img { background-color: rgba(11, 43, 44, .06); }
 .img-fade { opacity: 0; transition: opacity .6s var(--ease); }
 .img-fade.is-loaded { opacity: 1; }

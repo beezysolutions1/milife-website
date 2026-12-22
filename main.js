@@ -266,7 +266,7 @@
     if (!reduce && window.Lenis && matchMedia('(pointer: fine)').matches) {
       lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
       window.miLenis = lenis;
-      document.documentElement.classList.add('lenis-on');
+      document.documentElement.classList.add('smooth-engine');
       var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);
       document.querySelectorAll('a[href^="#"]').forEach(function (a) {
