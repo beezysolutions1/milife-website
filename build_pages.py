@@ -436,7 +436,7 @@ def inner_pages(src, lang):
             L = TOUR_LBL[lang]
             first = tour.SCENES[0]
             loc0 = tour.loc_of(first[1])
-            groups = ""
+            groups = cats = ""
             gnum = {}
             for g, gloc, gl in tour.GROUPS:
                 gnum[gloc] = gnum.get(gloc, 0) + 1
@@ -444,11 +444,12 @@ def inner_pages(src, lang):
                 items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" data-now="{L["now"]}" aria-pressed="{'true' if key == first[0] else 'false'}">'
                                 f'<span class="vt-th-img"><img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
                                 for key, lab in sc)
-                groups += (f'<div class="vt-group" data-loc="{gloc}"{"" if gloc == loc0 else " hidden"}><div class="vt-gh-row">'
-                           f'<span class="vt-gn" aria-hidden="true">{gnum[gloc]:02d}</span><h2 class="vt-gh">{e(gl[k])}</h2><span class="vt-gl" aria-hidden="true"></span>'
-                           f'<span class="vt-gc">{len(sc)} {L["places"]}</span></div><ul class="vt-list">{items}</ul></div>')
-            locs = "".join(f'<button type="button" class="vt-loc" data-loc="{l}" aria-pressed="{'true' if l == loc0 else 'false'}"><span class="vt-loc-n">{e(ll[k])}</span>'
-                           f'<small>{sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == l)} {L["places"]}</small></button>'
+                first_g = gnum[gloc] == 1
+                groups += (f'<div class="vt-group" data-loc="{gloc}" data-g="{g}"{"" if gloc == loc0 and first_g else " hidden"}>'
+                           f'<h2 class="vt-gh sr-only">{e(gl[k])}</h2><ul class="vt-list">{items}</ul></div>')
+                cats += (f'<button type="button" class="vt-cat" data-loc="{gloc}" data-g="{g}" aria-pressed="{'true' if gloc == loc0 and first_g else 'false'}"'
+                         f'{"" if gloc == loc0 else " hidden"}>{e(gl[k])}</button>')
+            locs = "".join(f'<button type="button" class="vt-loc" data-loc="{l}" aria-pressed="{'true' if l == loc0 else 'false'}"><span class="vt-loc-n">{e(ll[k])}</span></button>'
                            for l, ll in tour.LOCATIONS)
             locnames = J.dumps({l: ll[k] for l, ll in tour.LOCATIONS}, ensure_ascii=False)
             data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg), [list(x) for x in tour.LINKS.get(key, [])]]
@@ -457,7 +458,6 @@ def inner_pages(src, lang):
             n0 = sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == loc0)
             return f'''<section class="ip-sec vt vt--lux"><div class="wrap">
     <div class="vt-top">
-      <p class="vt-eyebrow">{L["campus"]}</p>
       <div class="vt-locs" role="group" aria-label="{L["campus"]}">{locs}</div>
     </div>
     <div class="vt-stage" id="vtStage" data-go="{L["go"]}">
@@ -480,7 +480,13 @@ def inner_pages(src, lang):
       </div>
     </div>
     <p class="vt-hint">{L["hint"]}</p>
-    <div class="vt-groups">{groups}</div>
+    <div class="vt-places">
+      <div class="vt-cats-row">
+        <div class="vt-cats" role="group" aria-label="{L["places_l"]}">{cats}</div>
+        <div class="vt-sc"><button type="button" class="vt-btn vt-sc-b" data-d="-1" aria-label="{L["prev"]}">{ic('<path d="m15 6-6 6 6 6"/>')}</button><button type="button" class="vt-btn vt-sc-b" data-d="1" aria-label="{L["next"]}">{ic('<path d="m9 6 6 6-6 6"/>')}</button></div>
+      </div>
+      <div class="vt-groups">{groups}</div>
+    </div>
   </div>
   <script type="application/json" id="vtData">{data}</script>
   <script type="application/json" id="vtLocs">{locnames}</script>
@@ -568,13 +574,13 @@ def inner_pages(src, lang):
 TOUR_LBL = {
     "en": dict(start="Start the 360° tour", now="Now viewing", prev="Previous view", next="Next view", out="Zoom out", **{"in": "Zoom in"},
                gyro="Look around by moving your phone", full="Full screen",
-               hint="Drag to look around. Tap the arrows to walk from place to place, or pick one below.", places="places", campus="Choose a campus", go="Go to",
+               hint="Drag to look around, and follow the arrows to walk through.", places="places", places_l="Places", campus="Choose a campus", go="Go to",
                teaser="Walk through Milife in 360°", open="Start the virtual tour",
                vr="Enter VR", vr_all="All places", vr_exit="Exit VR", vr_close="Close", vr_loading="Loading…",
                vr_rotate="Turn your phone sideways to use a VR viewer", vr_put="Place your phone in your VR viewer. Look at a button for a moment, or tap, to choose it."),
     "ar": dict(start="ابدأ الجولة 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
                gyro="انظر حولك بتحريك هاتفك", full="ملء الشاشة",
-               hint="اسحب للنظر حولك. اضغط على الأسهم للتنقّل بين الأماكن، أو اختر مكانًا من الأسفل.", places="مكانًا", campus="اختر الحرم", go="انتقل إلى",
+               hint="اسحب للنظر حولك، واتبع الأسهم للتجوّل في المكان.", places="مكانًا", places_l="الأماكن", campus="اختر الحرم", go="انتقل إلى",
                teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية",
                vr="الواقع الافتراضي", vr_all="كل الأماكن", vr_exit="خروج", vr_close="إغلاق", vr_loading="جارٍ التحميل…",
                vr_rotate="أدر هاتفك أفقيًا لاستخدام نظارة الواقع الافتراضي", vr_put="ضع هاتفك في نظارة الواقع الافتراضي. انظر إلى الزر لحظة، أو اضغط، لاختياره."),
