@@ -81,6 +81,35 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   veil.renderOrder = 1; scene.add(veil);
   let veilTarget = 1;
 
+  /* walk-through arrows: one small panel per neighbouring place, fixed in the photo (child of the cube) */
+  const HS_D = 6, HS_W = 1.1;
+  let hs = [];
+  function arrowPanel(to) {
+    const p = makePanel(560, 330, HS_W, (q) => {
+      const c = q.ctx, on = q.hover === 'go:' + to;
+      c.beginPath(); c.arc(280, 92, 78, 0, Math.PI * 2);
+      c.fillStyle = on ? GOLD2 : 'rgba(5,38,39,.72)'; c.fill(); c.lineWidth = 8; c.strokeStyle = GOLD; c.stroke();
+      c.beginPath(); c.moveTo(236, 112); c.lineTo(280, 66); c.lineTo(324, 112);
+      c.lineWidth = 14; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = on ? '#052627' : INK; c.stroke();
+      c.font = `600 40px ${fam}`; c.textBaseline = 'middle'; c.textAlign = 'center';
+      const label = names[to], tw = Math.min(540, c.measureText(label).width + 60);
+      rr(c, 280 - tw / 2, 200, tw, 84, 42); c.fillStyle = 'rgba(5,38,39,.82)'; c.fill();
+      c.lineWidth = 3; c.strokeStyle = on ? GOLD : LINE; c.stroke();
+      c.fillStyle = on ? GOLD : INK; c.fillText(label, 280, 244, tw - 40);
+      q.regions.push({ id: 'go:' + to, x: 180, y: 0, w: 200, h: 190 }, { id: 'go:' + to, x: 280 - tw / 2, y: 200, w: tw, h: 84 });
+    });
+    return p;
+  }
+  function setArrows(k) {
+    hs.forEach(p => { pano.remove(p.mesh); p.mesh.geometry.dispose(); p.tex.dispose(); p.mesh.material.dispose(); });
+    hs = ((o.links && o.links[k]) || []).filter(l => keys.includes(l[0])).map(([to, y, pt]) => {
+      const p = arrowPanel(to), Y = y * Math.PI / 180, P = Math.max(-70, Math.min(70, pt)) * Math.PI / 180;
+      p.mesh.position.set(Math.sin(Y) * Math.cos(P) * HS_D, Math.sin(P) * HS_D, -Math.cos(Y) * Math.cos(P) * HS_D);
+      p.mesh.renderOrder = 2; p.hs = true; p.redraw(); pano.add(p.mesh);
+      return p;
+    });
+  }
+
   const keys = o.keys, names = o.names;
   /* campuses: steps and the places list stay within the campus you are in */
   const locOf = (k) => (o.loc && o.loc[k]) || '';
@@ -165,6 +194,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   }
   async function show(k) {
     const ticket = ++loading; w.cur = k; veilTarget = 1; dock.redraw(); if (places.mesh.visible) places.redraw();
+    hs.forEach(p => { p.mesh.visible = false; });
     o.onScene && o.onScene(k);
     const base = `${o.base}${k}/`;
     const sets = cfg.hires && o.hi && o.hi[k] ? [`${base}vr/`, base] : [base];
@@ -179,6 +209,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
       m.map = tex[i]; m.color.set(0xffffff); m.needsUpdate = true;
     });
     if (o.yaw) pano.rotation.y = yawNow() + (o.yaw[k] || 0) * Math.PI / 180;   // open facing the place's start view
+    setArrows(k);
     loading = 0; veilTarget = 0; dock.redraw();
   }
   function step(d) { const lk = locKeys(w.cur); show(lk[(lk.indexOf(w.cur) + d + lk.length) % lk.length]); }
@@ -201,9 +232,10 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
     m4.identity().extractRotation(matrixWorld);
     ray.ray.origin.setFromMatrixPosition(matrixWorld);
     ray.ray.direction.set(0, 0, -1).applyMatrix4(m4);
-    const hits = ray.intersectObjects(panels.filter(p => p.mesh.visible).map(p => p.mesh), false);
+    const all = panels.concat(places.mesh.visible ? [] : hs);   // arrows are inactive while the places list is open
+    const hits = ray.intersectObjects(all.filter(p => p.mesh.visible).map(p => p.mesh), false);
     for (const h of hits) {
-      const p = panels.find(q => q.mesh === h.object);
+      const p = all.find(q => q.mesh === h.object);
       return { panel: p, region: p.at(h.uv), distance: h.distance };   // nearest panel blocks what is behind it
     }
     return null;
@@ -222,6 +254,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   w.update = (dt, hovers, useGaze) => {
     const hd = head(); hd.getWorldPosition(hp);
     pano.position.copy(hp); veil.position.copy(hp);
+    hs.forEach(p => p.mesh.lookAt(hp));
     const vm = veil.material; vm.opacity += (veilTarget - vm.opacity) * Math.min(1, dt * 6);
     veil.visible = vm.opacity > 0.01;
 
@@ -231,7 +264,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
     wasUp = pitch > -0.3;
     place(dock.mesh, dockYaw, DOCK_PITCH, DOCK_DIST);
 
-    let hoverDock = hovers.dock || null, hoverPlaces = hovers.places || null;
+    let hoverDock = hovers.dock || null, hoverPlaces = hovers.places || null, hoverHs = hovers.hs || null;
     reticle.visible = useGaze; gazeId = null;
     if (useGaze) {
       const h = cast(hd.matrixWorld);
@@ -239,7 +272,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
       const s = h ? Math.max(0.3, h.distance - 0.02) : 1.2;
       reticle.position.copy(hp).addScaledVector(dir, s); reticle.lookAt(hp); reticle.scale.setScalar(s);
       const id = h && h.region ? h.region.id : null; gazeId = id;
-      if (id) { if (h.panel === dock) hoverDock = id; else hoverPlaces = id; }
+      if (id) { if (h.panel === dock) hoverDock = id; else if (h.panel.hs) hoverHs = id; else hoverPlaces = id; }
       if (id && id === dwellId) { dwellT += dt; if (dwellT >= DWELL) { act(id); dwellT = -0.8; } }
       else { dwellId = id; dwellT = 0; }
       const f = Math.max(0, dwellT) / DWELL;
@@ -247,8 +280,10 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
     }
     if (hoverDock !== dock.hover) { dock.hover = hoverDock; dock.redraw(); }
     if (places.mesh.visible && hoverPlaces !== places.hover) { places.hover = hoverPlaces; places.redraw(); }
+    hs.forEach(p => { const v = hoverHs && hoverHs === 'go:' + p.regions[0].id.slice(3) ? hoverHs : null; if (v !== p.hover) { p.hover = v; p.redraw(); } });
   };
   w.isDock = (p) => p === dock;
+  w.kind = (p) => p === dock ? 'dock' : p.hs ? 'hs' : 'places';
 
   w.dispose = () => {
     w.closed = true;
@@ -310,7 +345,7 @@ export async function enterVR(o) {
       anyPointer = true;
       const h = w.cast(p.ctl.matrixWorld);
       p.line.scale.z = h ? h.distance : 3;
-      if (h && h.region) hovers[w.isDock(h.panel) ? 'dock' : 'places'] = h.region.id;
+      if (h && h.region) hovers[w.kind(h.panel)] = h.region.id;
       const gp = p.src.gamepad;   // thumbstick left / right = previous / next place
       if (gp && gp.axes && gp.axes.length >= 4) {
         const ax = gp.axes[2];

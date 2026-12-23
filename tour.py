@@ -111,16 +111,11 @@ SCENES = [
     ("e46225fe", "va-rooms", ("Suite 2, bedroom", "الجناح 2، غرفة النوم")),
 ]
 
-# Opening pitch (degrees) for scenes that should start looking down, e.g. drone shots.
-PITCH = {"e844e8cb": -32, "e74595b5": -22, "e355439b": -15, "e4a27b75": -8,
-         "e3d5eed7": -30, "e46206b4": -8, "e462ae9a": -5, "e4629d1a": -5, "e462f24b": -5, "1d856608": -5, "e4624e6e": -5, "e461899c": -5, "e461c5c5": -5, "e4618268": -5, "e461f137": -5, "8abbbe69": -5, "8abc4b92": -5, "e46225fe": -5}
+# Opening view and walk-through arrows come from the client's own 3DVista tours (see tour_nav.py).
+from tour_nav import CAM, LINKS  # noqa: E402
 
-# Opening direction (degrees, + = right) where the photo's front is a plain wall.
-YAW = {"e355439b": 100, "e4a27b75": 80, "e4bbe807": 160, "e4bbff47": 25, "e22072e0": 220, "e4a6302e": 120,
-       "e4b8ed3c": 340, "e4bbdb0e": 125, "e4bbd5f2": 140, "e4bbc324": 100, "e4a61ab4": 260, "e4bbf083": 100,
-       "14b73085": 140, "bf0ccb37": 220, "e4ba2da5": 120, "1f13a302": 100, "e4ba2af8": 140, "e4b8601e": 100,
-       "e4bb0889": 180,
-       "e3d5eed7": -100, "e4625131": -75, "e462a47e": 112, "e46287d5": -120, "e462832b": -100, "e462ae9a": -70, "e4629d1a": 140, "e462f24b": 90, "e461fca6": 150, "e36d64d1": -105, "e462ab81": 60, "1d856608": 120, "e462e93d": 67, "e461a3b8": 37, "071cc80b": 100, "e461a7f8": 97, "e4624e6e": -30, "e461899c": 82, "e461c5c5": 170, "e4629f44": 30, "e4618268": 150, "e461f137": 120, "88d569d6": 67, "8abbbe69": -37, "8ab372ac": 45, "8abc3735": -45, "8abc4b92": 120, "e46279fe": 60, "e46225fe": 120}
+PITCH = {k: p for k, (y, p) in CAM.items()}
+YAW = {k: y for k, (y, p) in CAM.items()}
 
 
 def loc_of(group):

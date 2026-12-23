@@ -7,8 +7,9 @@
   var stage = document.getElementById('vtStage');
   var data = JSON.parse(document.getElementById('vtData').textContent);
   var keys = data.map(function (d) { return d[0]; });
-  var names = {}, pitch = {}, hi = {}, yaw = {}, loc = {};
-  data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; yaw[d[0]] = d[4] || 0; loc[d[0]] = d[5] || ''; });
+  var names = {}, pitch = {}, hi = {}, yaw = {}, loc = {}, links = {};
+  data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; yaw[d[0]] = d[4] || 0; loc[d[0]] = d[5] || ''; links[d[0]] = d[6] || []; });
+  var goLabel = stage.getAttribute('data-go') || 'Go to';
   var locNames = JSON.parse((document.getElementById('vtLocs') || {}).textContent || '{}');
   var locBtns = Array.prototype.slice.call(document.querySelectorAll('.vt-loc'));
   var groupEls = Array.prototype.slice.call(document.querySelectorAll('.vt-group'));
@@ -46,15 +47,40 @@
     if (!viewer && poster) { poster.src = 'images/360/' + k + '/poster.webp'; poster.alt = names[k]; }
     thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-scene') === k ? 'true' : 'false'); });
   }
+  /* walk-through arrows (from the client's 3DVista tour): a gold ring with the next place's name */
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>';
+  function arrow(div, to) {
+    div.innerHTML = '<span class="vt-hs-dot">' + CHEV + '</span><span class="vt-hs-l" dir="auto">' + names[to] + '</span>';
+    div.setAttribute('role', 'button');
+    div.setAttribute('tabindex', '0');
+    div.setAttribute('aria-label', goLabel + ' ' + names[to]);
+    div.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(to); }
+    });
+  }
+  function hotSpots(k) {
+    return links[k].filter(function (l) { return names[l[0]]; }).map(function (l) {
+      return { type: 'scene', sceneId: l[0], yaw: l[1], pitch: l[2], cssClass: 'vt-hs', createTooltipFunc: arrow, createTooltipArgs: l[0] };
+    });
+  }
+  /* fetch the neighbouring places in the background, so walking on is instant */
+  var warmed = {};
+  function warm(k) {
+    links[k].forEach(function (l) {
+      if (warmed[l[0]]) return; warmed[l[0]] = true;
+      cube(l[0]).forEach(function (u) { var im = new Image(); im.crossOrigin = 'anonymous'; im.src = u; });
+    });
+  }
   function start(k) {
     if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k); mark(k); return; }
     var scenes = {};
-    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: yaw[key] }; });
+    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: yaw[key], hotSpots: hotSpots(key) }; });
     viewer = window.pannellum.viewer('vtPano', {
-      default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: false, sceneFadeDuration: 300, minHfov: 40, maxHfov: 110 },
+      default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: false, sceneFadeDuration: 450, minHfov: 40, maxHfov: 110, crossOrigin: 'anonymous' },
       scenes: scenes
     });
     viewer.on('scenechange', mark);
+    viewer.on('load', function () { warm(viewer.getScene()); });
     root.classList.add('is-live');
     stage.classList.add('is-live');
     mark(k);
@@ -149,7 +175,7 @@
       Promise.all([vrMod].concat(waits)).then(function (r) {
         var opts = {
           keys: keys, names: names, hi: hi, groups: groups, start: cur, base: 'images/360/',
-          loc: loc, yaw: yaw, locs: locBtns.map(function (b) { var l = b.getAttribute('data-loc'); return { id: l, label: locNames[l] || l }; }),
+          loc: loc, yaw: yaw, links: links, locs: locBtns.map(function (b) { var l = b.getAttribute('data-loc'); return { id: l, label: locNames[l] || l }; }),
           lang: (document.documentElement.lang || 'en').slice(0, 2),
           labels: { all: d.all, exit: d.exit, close: d.close, loading: d.loading, rotate: d.rotate, put: d.put },
           onScene: function (k) { mark(k); },

@@ -451,7 +451,7 @@ def inner_pages(src, lang):
                            f'<small>{sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == l)} {L["places"]}</small></button>'
                            for l, ll in tour.LOCATIONS)
             locnames = J.dumps({l: ll[k] for l, ll in tour.LOCATIONS}, ensure_ascii=False)
-            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg)]
+            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg), [list(x) for x in tour.LINKS.get(key, [])]]
                             for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
             n0 = sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == loc0)
@@ -460,7 +460,7 @@ def inner_pages(src, lang):
       <p class="vt-eyebrow">{L["campus"]}</p>
       <div class="vt-locs" role="group" aria-label="{L["campus"]}">{locs}</div>
     </div>
-    <div class="vt-stage" id="vtStage">
+    <div class="vt-stage" id="vtStage" data-go="{L["go"]}">
       <div class="vt-viewer" id="vtViewer" dir="ltr">
         <img class="vt-poster" src="images/360/{first[0]}/poster.webp" alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" />
         <div class="vt-pano" id="vtPano"></div>
@@ -568,13 +568,13 @@ def inner_pages(src, lang):
 TOUR_LBL = {
     "en": dict(start="Start the 360° tour", now="Now viewing", prev="Previous view", next="Next view", out="Zoom out", **{"in": "Zoom in"},
                gyro="Look around by moving your phone", full="Full screen",
-               hint="Drag to look around. Choose a campus, then pick a place below.", places="places", campus="Choose a campus",
+               hint="Drag to look around. Tap the arrows to walk from place to place, or pick one below.", places="places", campus="Choose a campus", go="Go to",
                teaser="Walk through Milife in 360°", open="Start the virtual tour",
                vr="Enter VR", vr_all="All places", vr_exit="Exit VR", vr_close="Close", vr_loading="Loading…",
                vr_rotate="Turn your phone sideways to use a VR viewer", vr_put="Place your phone in your VR viewer. Look at a button for a moment, or tap, to choose it."),
     "ar": dict(start="ابدأ الجولة 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
                gyro="انظر حولك بتحريك هاتفك", full="ملء الشاشة",
-               hint="اسحب للنظر حولك. اختر الحرم، ثم اختر مكانًا من الأسفل.", places="مكانًا", campus="اختر الحرم",
+               hint="اسحب للنظر حولك. اضغط على الأسهم للتنقّل بين الأماكن، أو اختر مكانًا من الأسفل.", places="مكانًا", campus="اختر الحرم", go="انتقل إلى",
                teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية",
                vr="الواقع الافتراضي", vr_all="كل الأماكن", vr_exit="خروج", vr_close="إغلاق", vr_loading="جارٍ التحميل…",
                vr_rotate="أدر هاتفك أفقيًا لاستخدام نظارة الواقع الافتراضي", vr_put="ضع هاتفك في نظارة الواقع الافتراضي. انظر إلى الزر لحظة، أو اضغط، لاختياره."),
