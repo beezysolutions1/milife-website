@@ -2959,3 +2959,111 @@ html[dir="rtl"] .vt--lux .vt-sc-b svg { transform: scaleX(-1); }
 }
 @media (prefers-reduced-motion: reduce) { .vt--lux .vt-th img { transition: none; } .vt--lux .vt-th:hover img { transform: none; } }
 @media (max-width: 640px) { .vt--lux .vt-cat { min-height: 44px; padding: 14px 0 8px; } }
+
+/* ================= 360° tour, cinematic: the tour is the page's hero =================
+   Full-width stage under the header; the title, campus switcher and controls float on the photo. */
+html body main > .ip-sec.vt--cine:not(#_):not(#__) { padding-top: 0; }
+.vt--cine .vt-stage { margin-top: var(--header-h); height: calc(100svh - var(--header-h)); min-height: 560px; max-height: 1000px; border-radius: 0; box-shadow: none; background: #041F20; isolation: isolate; }
+.vt--cine .vt-viewer { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; height: auto; }
+.vt--cine .vt-poster { transform-origin: 60% 50%; animation: vt-drift 26s ease-in-out infinite alternate; }
+@keyframes vt-drift { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.1) translateX(-1.5%); } }
+
+/* overlay: legible top and bottom without darkening the middle of the photo */
+.vt--cine .vt-ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
+.vt--cine .vt-ui::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .9s ease;
+  background: linear-gradient(180deg, rgba(4, 31, 32, .55) 0%, rgba(4, 31, 32, 0) 22%, rgba(4, 31, 32, 0) 42%, rgba(4, 31, 32, .55) 72%, rgba(4, 31, 32, .9) 100%); }
+.vt--cine .vt-stage.is-live .vt-ui::before { background: linear-gradient(180deg, rgba(4, 31, 32, .42) 0%, rgba(4, 31, 32, 0) 16%, rgba(4, 31, 32, 0) 70%, rgba(4, 31, 32, .72) 100%); }
+.vt--cine .vt-ui > *, .vt--cine .vt-ui-in > * { pointer-events: auto; }
+.vt--cine .vt-ui-in { pointer-events: none; width: 100%; padding-bottom: clamp(28px, 5vh, 56px); display: grid; }
+.vt--cine .vt-ui-in > * { grid-area: 1 / 1; align-self: end; }
+
+/* campus switcher: a glass pill at the top */
+.vt--cine .vt-top { display: flex; justify-content: center; margin: clamp(18px, 3vh, 28px) auto 0; padding: 0; border: 0; }
+.vt--cine .vt-locs { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(4, 31, 32, .42); border: 1px solid rgba(244, 239, 230, .18); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.vt--cine .vt-loc { padding: 9px 20px; margin: 0; border: 0; border-radius: 999px; color: rgba(244, 239, 230, .78); transition: background .35s, color .35s; }
+.vt--cine .vt-loc-n { font-family: var(--serif); font-size: 1.08rem; font-weight: 500; letter-spacing: .01em; line-height: 1.1; }
+html[lang="ar"] .vt--cine .vt-loc-n { font-family: "Cairo", var(--sans); font-size: .98rem; font-weight: 600; }
+.vt--cine .vt-loc:hover { color: #fff; }
+.vt--cine .vt-loc[aria-pressed="true"] { background: linear-gradient(135deg, #EEDDB5, #CFB27A); color: #052627; }
+
+/* the opening: title and one clear action */
+.vt--cine .vt-intro { max-width: 640px; color: #fff; transition: opacity .6s ease, transform .8s cubic-bezier(.2, .7, .2, 1), visibility .6s; }
+.vt--cine .vt-intro .crumbs { margin-bottom: 22px; color: rgba(244, 239, 230, .7); }
+.vt--cine .vt-intro .crumbs a { color: var(--gold-soft); }
+.vt--cine .vt-kicker { margin: 0 0 14px; font-size: .76rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-soft); }
+html[lang="ar"] .vt--cine .vt-kicker { letter-spacing: 0; font-size: .9rem; }
+.vt--cine .vt-intro h1 { margin: 0; color: #fff; font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+.vt--cine .vt-lede { margin: 18px 0 30px; max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.6; color: rgba(244, 239, 230, .86); }
+.vt--cine .vt-start { position: static; transform: none; display: inline-flex; align-items: center; gap: 14px; padding: 8px 26px 8px 8px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #F0E0BA, #C9AA6C); color: #052627; font: 600 1rem/1 var(--sans); letter-spacing: .01em; box-shadow: 0 20px 44px -18px rgba(0, 0, 0, .7); transition: transform .3s, box-shadow .3s; }
+html[dir="rtl"] .vt--cine .vt-start { padding: 8px 8px 8px 26px; }
+.vt--cine .vt-start-i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #052627; color: var(--gold-soft); }
+.vt--cine .vt-start svg { width: 22px; height: 22px; color: inherit; }
+.vt--cine .vt-start:hover, .vt--cine .vt-start:focus-visible { transform: translateY(-2px); box-shadow: 0 26px 52px -18px rgba(0, 0, 0, .75); background: linear-gradient(135deg, #F5E8C8, #D4B77E); }
+.vt--cine .vt-start:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.vt--cine .vt-stage.is-live .vt-intro { opacity: 0; visibility: hidden; transform: translateY(14px); pointer-events: none; }
+
+/* live: place name and glass controls on the photo */
+.vt--cine .vt-bar { padding: 0; background: none; border: 0; align-items: flex-end; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .7s ease .15s, transform .8s cubic-bezier(.2, .7, .2, 1) .15s, visibility .7s; }
+html[dir="rtl"] .vt--cine .vt-bar { padding: 0; }
+.vt--cine .vt-stage.is-live .vt-bar { opacity: 1; visibility: visible; transform: none; }
+.vt--cine .vt-now { gap: 8px; text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+.vt--cine .vt-now small { color: var(--gold-soft); }
+.vt--cine .vt-now b { font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 500; line-height: 1.05; color: #fff; }
+html[lang="ar"] .vt--cine .vt-now b { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 600; }
+.vt--cine .vt-ctrl { gap: 10px; }
+.vt--cine .vt-btn { width: 48px; height: 48px; border: 1px solid rgba(244, 239, 230, .24); background: rgba(4, 31, 32, .4); color: #fff; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); transition: background .25s, border-color .25s, color .25s; }
+.vt--cine .vt-btn:hover, .vt--cine .vt-btn:focus-visible { background: rgba(227, 206, 159, .92); border-color: transparent; color: #052627; }
+.vt--cine .vt-btn[aria-pressed="true"] { background: var(--gold-soft); color: #052627; }
+.vt--cine .vt-btn--vr { width: auto; padding: 0 16px; border-radius: 999px; }
+
+/* hint: a quiet note that appears once, then fades */
+.vt--cine .vt-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: 12px 22px; border-radius: 999px; background: rgba(4, 31, 32, .55); color: #fff; font-size: .9rem; text-align: center; white-space: nowrap; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; pointer-events: none !important; }
+.vt--cine .vt-stage.show-hint .vt-hint { opacity: 1; visibility: visible; }
+
+/* full screen keeps the same overlay */
+.vt--cine .vt-stage.is-full, .vt--cine .vt-stage:fullscreen { margin: 0; height: 100%; max-height: none; display: block; }
+.vt--cine .vt-stage.is-full .vt-ui-in, .vt--cine .vt-stage:fullscreen .vt-ui-in { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+
+/* places below the stage */
+.vt--cine .vt-places { margin-top: clamp(48px, 6vw, 80px); }
+
+@media (max-width: 640px) {
+  .vt--cine .vt-stage { height: calc(100svh - var(--header-h) - 72px); min-height: 520px; }
+  .vt--cine .vt-top { margin-top: 14px; width: calc(100% - 24px); }
+  .vt--cine .vt-locs { width: 100%; justify-content: space-between; border-bottom: 1px solid rgba(244, 239, 230, .18); }
+  .vt--cine .vt-loc { flex: 1 1 0; padding: 9px 6px; justify-content: center; }
+  .vt--cine .vt-loc-n { font-size: .98rem; }
+  .vt--cine .vt-ui-in { padding-bottom: 20px; }
+  .vt--cine .vt-intro h1 { font-size: 2.3rem; }
+  .vt--cine .vt-intro .crumbs { margin-bottom: 14px; }
+  .vt--cine .vt-lede { margin: 12px 0 22px; font-size: .98rem; }
+  .vt--cine .vt-stage.is-live .vt-bar { flex-wrap: wrap; row-gap: 14px; }
+  .vt--cine .vt-now b { font-size: 1.75rem; white-space: normal; }
+  .vt--cine .vt-ctrl { width: 100%; justify-content: space-between; gap: 6px; }
+  .vt--cine .vt-btn { width: 46px; height: 46px; }
+  .vt--cine .vt-hint { white-space: normal; width: max-content; max-width: 80%; font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt--cine .vt-poster { animation: none; }
+  .vt--cine .vt-intro, .vt--cine .vt-bar { transition: none; }
+}
+/* cinematic tour: fixes */
+html body main > .ip-sec.vt--cine:not(#_):not(#__) { padding-top: 0 !important; }
+.vt--cine .vt-ui::before { background:
+  linear-gradient(90deg, rgba(4, 31, 32, .5) 0%, rgba(4, 31, 32, 0) 58%),
+  linear-gradient(180deg, rgba(4, 31, 32, .5) 0%, rgba(4, 31, 32, 0) 20%, rgba(4, 31, 32, 0) 34%, rgba(4, 31, 32, .6) 66%, rgba(4, 31, 32, .92) 100%); }
+html[dir="rtl"] .vt--cine .vt-ui::before { background:
+  linear-gradient(270deg, rgba(4, 31, 32, .5) 0%, rgba(4, 31, 32, 0) 58%),
+  linear-gradient(180deg, rgba(4, 31, 32, .5) 0%, rgba(4, 31, 32, 0) 20%, rgba(4, 31, 32, 0) 34%, rgba(4, 31, 32, .6) 66%, rgba(4, 31, 32, .92) 100%); }
+.vt--cine .vt-stage.is-live .vt-ui::before { background: linear-gradient(180deg, rgba(4, 31, 32, .42) 0%, rgba(4, 31, 32, 0) 16%, rgba(4, 31, 32, 0) 68%, rgba(4, 31, 32, .74) 100%); }
+@media (min-width: 641px) {
+  /* keep the controls clear of the floating WhatsApp button */
+  .vt--cine .vt-ui-in { padding-bottom: 104px; }
+  .vt--cine .vt-stage.is-full .vt-ui-in, .vt--cine .vt-stage:fullscreen .vt-ui-in { padding-bottom: 40px; }
+}
+@media (max-width: 640px) { .vt--cine .vt-btn--vr { width: auto; padding: 0 14px; } }
+.vt--cine .vt-intro .vt-start { vertical-align: middle; }
+.vt--cine .vt-vr2 { vertical-align: middle; margin-inline-start: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244, 239, 230, .45); background: rgba(4, 31, 32, .35); color: #fff; font: 500 .98rem/1 var(--sans); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background .25s, border-color .25s, color .25s; }
+.vt--cine .vt-vr2:hover, .vt--cine .vt-vr2:focus-visible { border-color: var(--gold-soft); color: var(--gold-soft); }
+.vt--cine .vt-vr2[hidden] { display: none; }
+@media (max-width: 380px) { .vt--cine .vt-vr2 { margin: 12px 0 0; } }

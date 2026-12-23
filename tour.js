@@ -122,12 +122,21 @@
         if (hit) o.h.classList.add('hs-mute'); else kept.push(box);
       });
   }
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hintEl = stage.querySelector('.vt-hint'), hintT = 0;
+  function hint(on) {
+    if (!hintEl) return;
+    clearTimeout(hintT); stage.classList.toggle('show-hint', on);
+    if (on) hintT = setTimeout(function () { hint(false); }, 5000);
+  }
   function start(k) {
     if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k); mark(k); return; }
     var scenes = {};
     keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: yaw[key], hotSpots: hotSpots(key) }; });
     viewer = window.pannellum.viewer('vtPano', {
-      default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: false, sceneFadeDuration: 450, minHfov: 40, maxHfov: 110, crossOrigin: 'anonymous' },
+      default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: false, sceneFadeDuration: 800, minHfov: 40, maxHfov: 110, crossOrigin: 'anonymous',
+        /* a slow cinematic drift until the visitor takes over (and again after a quiet spell) */
+        autoRotate: calm ? 0 : -1.4, autoRotateInactivityDelay: 9000 },
       scenes: scenes
     });
     viewer.on('scenechange', mark);
@@ -147,6 +156,9 @@
     viewer.on('scenechange', quiet);
     root.classList.add('is-live');
     stage.classList.add('is-live');
+    hint(true);
+    viewer.on('mousedown', function () { hint(false); });
+    viewer.on('touchstart', function () { hint(false); });
     mark(k);
   }
   function step(d) {
@@ -216,6 +228,12 @@
         vrMod.catch(function () { vrBtn.hidden = true; });
       } else if (canCardboard()) { vrMode = 'cb'; vrBtn.hidden = false; }
     });
+    /* on the opening screen, VR is offered next to "Begin the tour" */
+    var vr2 = document.getElementById('vtVR2');
+    if (vr2) {
+      new MutationObserver(function () { vr2.hidden = vrBtn.hidden; }).observe(vrBtn, { attributes: true, attributeFilter: ['hidden'] });
+      vr2.addEventListener('click', function () { vrBtn.click(); });
+    }
     vrBtn.addEventListener('click', function () {
       if (!vrMode || vrOn) return;
       var waits = [];

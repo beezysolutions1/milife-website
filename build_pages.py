@@ -456,38 +456,43 @@ def inner_pages(src, lang):
                             for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
             n0 = sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == loc0)
-            return f'''<section class="ip-sec vt vt--lux"><div class="wrap">
-    <div class="vt-top">
-      <div class="vt-locs" role="group" aria-label="{L["campus"]}">{locs}</div>
-    </div>
+            intro = (f'<div class="vt-intro">{b.get("crumb", "")}<p class="vt-kicker">{L["kicker"]}</p>'
+                     f'<h1 id="ip-title">{e(b["h1"])}</h1><p class="vt-lede">{e(b["lede"])}</p>'
+                     f'<button type="button" class="vt-start" id="vtStart"><span class="vt-start-i">{ic('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3v18"/>')}</span><span>{L["start"]}</span></button><button type="button" class="vt-vr2" id="vtVR2" hidden>{L["vr"]}</button></div>') if b.get("h1") else \
+                    f'<div class="vt-intro"><button type="button" class="vt-start" id="vtStart"><span class="vt-start-i">{ic('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3v18"/>')}</span><span>{L["start"]}</span></button></div>'
+            return f'''<section class="ip-sec vt vt--lux vt--cine" aria-labelledby="ip-title">
     <div class="vt-stage" id="vtStage" data-go="{L["go"]}">
       <div class="vt-viewer" id="vtViewer" dir="ltr">
         <img class="vt-poster" src="images/360/{first[0]}/poster.webp" alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" />
         <div class="vt-pano" id="vtPano"></div>
-        <button type="button" class="vt-start" id="vtStart">{ic('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3v18"/>')}<span>{L["start"]}</span></button>
       </div>
-      <div class="vt-bar">
-        <p class="vt-now"><small><span id="vtLoc">{e(dict(tour.LOCATIONS)[loc0][k])}</span><span class="vt-dot" aria-hidden="true"></span><span class="vt-idx" id="vtIdx" dir="ltr">01 / {n0:02d}</span></small><b id="vtName">{e(first[2][k])}</b></p>
-        <div class="vt-ctrl">
-          <button type="button" class="vt-btn" id="vtPrev" aria-label="{L["prev"]}">{ic('<path d="m15 6-6 6 6 6"/>')}</button>
-          <button type="button" class="vt-btn" id="vtNext" aria-label="{L["next"]}">{ic('<path d="m9 6 6 6-6 6"/>')}</button>
-          <button type="button" class="vt-btn vt-only-live" id="vtOut" aria-label="{L["out"]}">{ic('<path d="M5 12h14"/>')}</button>
-          <button type="button" class="vt-btn vt-only-live" id="vtIn" aria-label="{L["in"]}">{ic('<path d="M12 5v14M5 12h14"/>')}</button>
-          <button type="button" class="vt-btn" id="vtGyro" aria-pressed="false" aria-label="{L["gyro"]}" hidden>{ic('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>')}</button>
-          <button type="button" class="vt-btn vt-btn--vr" id="vtVR" data-all="{L["vr_all"]}" data-exit="{L["vr_exit"]}" data-close="{L["vr_close"]}" data-loading="{L["vr_loading"]}" data-rotate="{L["vr_rotate"]}" data-put="{L["vr_put"]}" aria-label="{L["vr"]}" hidden>{ic('<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.9-2.6a1.7 1.7 0 0 0-2.8 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/>')}<span class="vt-vr-l">{L["vr"]}</span><span class="vt-vr-s" aria-hidden="true">VR</span></button>
-          <button type="button" class="vt-btn" id="vtFull" aria-pressed="false" aria-label="{L["full"]}">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>
+      <div class="vt-ui">
+        <div class="vt-top"><div class="vt-locs" role="group" aria-label="{L["campus"]}">{locs}</div></div>
+        <div class="wrap vt-ui-in">
+          {intro}
+          <div class="vt-bar">
+            <p class="vt-now"><small><span id="vtLoc">{e(dict(tour.LOCATIONS)[loc0][k])}</span><span class="vt-dot" aria-hidden="true"></span><span class="vt-idx" id="vtIdx" dir="ltr">01 / {n0:02d}</span></small><b id="vtName">{e(first[2][k])}</b></p>
+            <div class="vt-ctrl">
+              <button type="button" class="vt-btn" id="vtPrev" aria-label="{L["prev"]}">{ic('<path d="m15 6-6 6 6 6"/>')}</button>
+              <button type="button" class="vt-btn" id="vtNext" aria-label="{L["next"]}">{ic('<path d="m9 6 6 6-6 6"/>')}</button>
+              <button type="button" class="vt-btn vt-only-live" id="vtOut" aria-label="{L["out"]}">{ic('<path d="M5 12h14"/>')}</button>
+              <button type="button" class="vt-btn vt-only-live" id="vtIn" aria-label="{L["in"]}">{ic('<path d="M12 5v14M5 12h14"/>')}</button>
+              <button type="button" class="vt-btn" id="vtGyro" aria-pressed="false" aria-label="{L["gyro"]}" hidden>{ic('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>')}</button>
+              <button type="button" class="vt-btn vt-btn--vr" id="vtVR" data-all="{L["vr_all"]}" data-exit="{L["vr_exit"]}" data-close="{L["vr_close"]}" data-loading="{L["vr_loading"]}" data-rotate="{L["vr_rotate"]}" data-put="{L["vr_put"]}" aria-label="{L["vr"]}" hidden>{ic('<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.9-2.6a1.7 1.7 0 0 0-2.8 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/>')}<span class="vt-vr-l">{L["vr"]}</span><span class="vt-vr-s" aria-hidden="true">VR</span></button>
+              <button type="button" class="vt-btn" id="vtFull" aria-pressed="false" aria-label="{L["full"]}">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>
+            </div>
+          </div>
         </div>
+        <p class="vt-hint" role="status">{L["hint"]}</p>
       </div>
     </div>
-    <p class="vt-hint">{L["hint"]}</p>
-    <div class="vt-places">
+    <div class="wrap vt-places">
       <div class="vt-cats-row">
         <div class="vt-cats" role="group" aria-label="{L["places_l"]}">{cats}</div>
         <div class="vt-sc"><button type="button" class="vt-btn vt-sc-b" data-d="-1" aria-label="{L["prev"]}">{ic('<path d="m15 6-6 6 6 6"/>')}</button><button type="button" class="vt-btn vt-sc-b" data-d="1" aria-label="{L["next"]}">{ic('<path d="m9 6 6 6-6 6"/>')}</button></div>
       </div>
       <div class="vt-groups">{groups}</div>
     </div>
-  </div>
   <script type="application/json" id="vtData">{data}</script>
   <script type="application/json" id="vtLocs">{locnames}</script>
   <link rel="stylesheet" href="vendor/pannellum/pannellum.css" />
@@ -564,6 +569,10 @@ def inner_pages(src, lang):
     </div>{photo_html}</div>
   </section>
 '''
+        if pg.get("immersive"):
+            hero = ""
+            for bl in pg["blocks"]:
+                bl.update(h1=pg["h1"][k], lede=pg.get("short", pg["lede"])[k], crumb=f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{t["home"]}</a><span aria-hidden="true">/</span><span aria-current="page">{e(pg["nav"][k])}</span></nav>')
         body = "\n".join(block(b) for b in pg["blocks"])
         cta = cta_html(pg["cta"][0][k], pg["cta"][1][k] if pg["cta"][1] else None) if pg["cta"] else ""
         page = head + body_open + header + '\n\n<main id="main">\n' + hero + body + "\n" + cta + "</main>\n\n" + footer + "\n\n" + tail
@@ -572,13 +581,13 @@ def inner_pages(src, lang):
 
 
 TOUR_LBL = {
-    "en": dict(start="Start the 360° tour", now="Now viewing", prev="Previous view", next="Next view", out="Zoom out", **{"in": "Zoom in"},
+    "en": dict(start="Begin the tour", kicker="360° virtual tour", now="Now viewing", prev="Previous view", next="Next view", out="Zoom out", **{"in": "Zoom in"},
                gyro="Look around by moving your phone", full="Full screen",
                hint="Drag to look around, and follow the arrows to walk through.", places="places", places_l="Places", campus="Choose a campus", go="Go to",
                teaser="Walk through Milife in 360°", open="Start the virtual tour",
                vr="Enter VR", vr_all="All places", vr_exit="Exit VR", vr_close="Close", vr_loading="Loading…",
                vr_rotate="Turn your phone sideways to use a VR viewer", vr_put="Place your phone in your VR viewer. Look at a button for a moment, or tap, to choose it."),
-    "ar": dict(start="ابدأ الجولة 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
+    "ar": dict(start="ابدأ الجولة", kicker="جولة افتراضية 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
                gyro="انظر حولك بتحريك هاتفك", full="ملء الشاشة",
                hint="اسحب للنظر حولك، واتبع الأسهم للتجوّل في المكان.", places="مكانًا", places_l="الأماكن", campus="اختر الحرم", go="انتقل إلى",
                teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية",
