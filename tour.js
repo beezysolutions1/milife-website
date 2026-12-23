@@ -8,7 +8,8 @@
   var data = JSON.parse(document.getElementById('vtData').textContent);
   var keys = data.map(function (d) { return d[0]; });
   var names = {}, pitch = {}, hi = {}, yaw = {}, loc = {}, links = {};
-  data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; yaw[d[0]] = d[4] || 0; loc[d[0]] = d[5] || ''; links[d[0]] = d[6] || []; });
+  var lo = {};
+  data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; yaw[d[0]] = d[4] || 0; loc[d[0]] = d[5] || ''; links[d[0]] = d[6] || []; lo[d[0]] = !!d[7]; });
   var goLabel = stage.getAttribute('data-go') || 'Go to';
   var locNames = JSON.parse((document.getElementById('vtLocs') || {}).textContent || '{}');
   var locBtns = Array.prototype.slice.call(document.querySelectorAll('.vt-loc'));
@@ -132,9 +133,11 @@
   function start(k) {
     if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k); mark(k); return; }
     var scenes = {};
-    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: yaw[key], hotSpots: hotSpots(key) }; });
+    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: yaw[key], hotSpots: hotSpots(key) };
+      /* places only available as small originals: open wider and don't allow zooming into blur */
+      if (lo[key]) { scenes[key].hfov = 112; scenes[key].minHfov = 92; scenes[key].maxHfov = 120; } });
     viewer = window.pannellum.viewer('vtPano', {
-      default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: false, sceneFadeDuration: 800, minHfov: 40, maxHfov: 110, crossOrigin: 'anonymous',
+      default: { firstScene: k, autoLoad: true, showControls: false, mouseZoom: 'fullscreenonly', sceneFadeDuration: 800, minHfov: 40, maxHfov: 110, crossOrigin: 'anonymous',
         /* a slow cinematic drift until the visitor takes over (and again after a quiet spell) */
         autoRotate: calm ? 0 : -1.4, autoRotateInactivityDelay: 9000 },
       scenes: scenes
