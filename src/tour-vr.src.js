@@ -85,20 +85,21 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   const HS_D = 6, HS_W = 1.1;
   let hs = [];
   function arrowPanel(to) {
-    const p = makePanel(560, 330, HS_W, (q) => {
-      const c = q.ctx, on = q.hover === 'go:' + to;
-      c.beginPath(); c.arc(280, 92, 78, 0, Math.PI * 2);
-      c.fillStyle = on ? GOLD2 : 'rgba(5,38,39,.72)'; c.fill(); c.lineWidth = 8; c.strokeStyle = GOLD; c.stroke();
-      c.beginPath(); c.moveTo(236, 112); c.lineTo(280, 66); c.lineTo(324, 112);
-      c.lineWidth = 14; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = on ? '#052627' : INK; c.stroke();
+    const id = 'go:' + to;
+    return makePanel(560, 330, HS_W, (q) => {
+      const c = q.ctx, on = q.hover === id;
+      c.beginPath(); c.arc(280, 92, on ? 66 : 56, 0, Math.PI * 2);
+      c.fillStyle = on ? GOLD2 : 'rgba(5,38,39,.5)'; c.fill(); c.lineWidth = 5; c.strokeStyle = GOLD; c.stroke();
+      c.beginPath(); c.moveTo(250, 106); c.lineTo(280, 76); c.lineTo(310, 106);
+      c.lineWidth = 10; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = on ? '#052627' : INK; c.stroke();
+      q.regions.push({ id, x: 190, y: 0, w: 180, h: 190 });
+      if (!on) return;   // the name only while it is pointed or looked at
       c.font = `600 40px ${fam}`; c.textBaseline = 'middle'; c.textAlign = 'center';
       const label = names[to], tw = Math.min(540, c.measureText(label).width + 60);
-      rr(c, 280 - tw / 2, 200, tw, 84, 42); c.fillStyle = 'rgba(5,38,39,.82)'; c.fill();
-      c.lineWidth = 3; c.strokeStyle = on ? GOLD : LINE; c.stroke();
-      c.fillStyle = on ? GOLD : INK; c.fillText(label, 280, 244, tw - 40);
-      q.regions.push({ id: 'go:' + to, x: 180, y: 0, w: 200, h: 190 }, { id: 'go:' + to, x: 280 - tw / 2, y: 200, w: tw, h: 84 });
+      rr(c, 280 - tw / 2, 200, tw, 84, 42); c.fillStyle = 'rgba(5,38,39,.85)'; c.fill();
+      c.lineWidth = 3; c.strokeStyle = GOLD; c.stroke();
+      c.fillStyle = GOLD; c.fillText(label, 280, 244, tw - 40);
     });
-    return p;
   }
   function setArrows(k) {
     hs.forEach(p => { pano.remove(p.mesh); p.mesh.geometry.dispose(); p.tex.dispose(); p.mesh.material.dispose(); });

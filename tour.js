@@ -71,6 +71,21 @@
       cube(l[0]).forEach(function (u) { var im = new Image(); im.crossOrigin = 'anonymous'; im.src = u; });
     });
   }
+  /* names shown on arrival must never overlap: keep the ones nearest the centre, mute the rest */
+  function unclash() {
+    var v = root.getBoundingClientRect(), cx = v.left + v.width / 2, cy = v.top + v.height / 2, kept = [];
+    var els = Array.prototype.slice.call(root.querySelectorAll('.vt-hs'));
+    els.forEach(function (h) { h.classList.remove('hs-mute'); });
+    els.map(function (h) { var r = h.getBoundingClientRect(); return { h: h, d: Math.hypot(r.left - cx, r.top - cy), r: r }; })
+      .filter(function (o) { return o.r.width && o.r.right > v.left && o.r.left < v.right && o.r.bottom > v.top && o.r.top < v.bottom; })
+      .sort(function (a, b) { return a.d - b.d; })
+      .forEach(function (o) {
+        var l = o.h.querySelector('.vt-hs-l').getBoundingClientRect(), pad = 6;
+        var box = { l: Math.min(l.left, o.r.left) - pad, r: Math.max(l.right, o.r.right) + pad, t: o.r.top - pad, b: l.bottom + pad };
+        var hit = box.l < v.left || box.r > v.right || kept.some(function (k) { return box.l < k.r && box.r > k.l && box.t < k.b && box.b > k.t; });
+        if (hit) o.h.classList.add('hs-mute'); else kept.push(box);
+      });
+  }
   function start(k) {
     if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k); mark(k); return; }
     var scenes = {};
@@ -80,7 +95,20 @@
       scenes: scenes
     });
     viewer.on('scenechange', mark);
-    viewer.on('load', function () { warm(viewer.getScene()); });
+    var introT = 0;
+    viewer.on('load', function () {
+      warm(viewer.getScene());
+      /* show where the arrows lead for a moment, then keep the view clean */
+      clearTimeout(introT);
+      introT = setTimeout(function () {   /* after the viewer has placed the arrows */
+        unclash(); root.classList.add('hs-intro');
+        introT = setTimeout(function () { root.classList.remove('hs-intro'); }, 2600);
+      }, 150);
+    });
+    function quiet() { clearTimeout(introT); root.classList.remove('hs-intro'); }
+    viewer.on('mousedown', quiet);
+    viewer.on('touchstart', quiet);
+    viewer.on('scenechange', quiet);
     root.classList.add('is-live');
     stage.classList.add('is-live');
     mark(k);
