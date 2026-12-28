@@ -21,10 +21,13 @@
   var gyroBtn = document.getElementById('vtGyro');
   var fullBtn = document.getElementById('vtFull');
   var viewer = null, cur = keys[0];
+  var safe = false, fails = 0;   /* safe: fall back to the lighter faces after a graphics failure */
 
   function cube(k) {
     /* Large or high-density screens get the 2560 px faces (the VR set) where a place has them; phones keep 2048 px. */
-    var big = hi[k] && !lo[k] && ((document.getElementById('vtViewer') || {}).clientWidth || window.innerWidth) * (window.devicePixelRatio || 1) >= 1900 && window.matchMedia('(pointer: fine)').matches;
+    /* 2048 px already covers ~2400 device px at the 100° view; only true Retina screens wider than that gain from 2560. */
+    var dpr = window.devicePixelRatio || 1;
+    var big = !safe && hi[k] && !lo[k] && dpr >= 1.5 && ((document.getElementById('vtViewer') || {}).clientWidth || window.innerWidth) * dpr >= 2440 && window.matchMedia('(pointer: fine)').matches;
     return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + (big ? 'vr/' : '') + x + '.jpg' + (lo[k] ? '?v=2' : ''); });   /* v=2: sharpened faces */
   }
   /* bring the viewer into view with an eased glide (smooth-scroll engine on desktop, native smooth elsewhere) */
@@ -150,8 +153,23 @@
       scenes: scenes
     });
     viewer.on('scenechange', mark);
+    /* If the graphics context fails (GPU memory pressure, driver reset), rebuild the viewer with the lighter
+       images instead of showing the viewer's raw "Unknown error" box; after repeated failures offer a retry. */
+    viewer.on('error', function () {
+      var at = cur;
+      try { at = viewer.getScene() || cur; viewer.destroy(); } catch (e) {}
+      viewer = null; safe = true; fails++;
+      var pano = document.getElementById('vtPano'); pano.innerHTML = '';
+      if (fails <= 2) { setTimeout(function () { start(at); }, 250); return; }
+      var ar = document.documentElement.lang === 'ar';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'vt-retry';
+      b.textContent = ar ? 'تعذّر تحميل هذا المنظر. اضغط لإعادة المحاولة' : 'This view didn\u2019t load. Tap to try again';
+      b.addEventListener('click', function () { fails = 0; pano.innerHTML = ''; start(at); });
+      pano.appendChild(b);
+    });
     var introT = 0;
     viewer.on('load', function () {
+      fails = 0;
       warm(viewer.getScene());
       /* show where the arrows lead for a moment, then keep the view clean */
       clearTimeout(introT);

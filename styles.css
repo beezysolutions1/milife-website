@@ -3127,3 +3127,8 @@ html[lang="ar"] .vt--cine .vt-th-t { font-family: "Cairo", var(--sans); font-siz
   .vt--cine .vt-hint { bottom: 150px; }
 }
 @media (max-width: 640px) { .vt--cine .vt-cat { font-size: .8rem; letter-spacing: .1em; } }
+
+/* tour: the viewer's own error box is replaced by an automatic rebuild, then a calm retry button */
+.vt .pnlm-error-msg { display: none !important; }
+.vt-retry { position: absolute; inset: 0; margin: auto; width: max-content; max-width: 86%; height: max-content; z-index: 3; padding: 14px 22px; border: 1px solid rgba(227, 206, 159, .45); border-radius: 999px; background: rgba(4, 31, 32, .78); color: #F4EFE6; font: 500 .95rem/1.4 Outfit, system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
+.vt-retry:hover, .vt-retry:focus-visible { border-color: #E3CE9F; }
