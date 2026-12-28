@@ -9,7 +9,8 @@
   var keys = data.map(function (d) { return d[0]; });
   var names = {}, pitch = {}, hi = {}, yaw = {}, loc = {}, links = {};
   var lo = {};
-  data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; yaw[d[0]] = d[4] || 0; loc[d[0]] = d[5] || ''; links[d[0]] = d[6] || []; lo[d[0]] = !!d[7]; });
+  var ver = {};   /* cache version of each place's cube faces (2 = sharpened low-res, 3 = AI-upscaled) */
+  data.forEach(function (d) { names[d[0]] = d[1]; pitch[d[0]] = d[2] || 0; hi[d[0]] = !!d[3]; yaw[d[0]] = d[4] || 0; loc[d[0]] = d[5] || ''; links[d[0]] = d[6] || []; lo[d[0]] = !!d[7]; ver[d[0]] = d[8] || 0; });
   var goLabel = stage.getAttribute('data-go') || 'Go to';
   var locNames = JSON.parse((document.getElementById('vtLocs') || {}).textContent || '{}');
   var locBtns = Array.prototype.slice.call(document.querySelectorAll('.vt-loc'));
@@ -28,7 +29,7 @@
     /* 2048 px already covers ~2400 device px at the 100° view; only true Retina screens wider than that gain from 2560. */
     var dpr = window.devicePixelRatio || 1;
     var big = !safe && hi[k] && !lo[k] && dpr >= 1.5 && ((document.getElementById('vtViewer') || {}).clientWidth || window.innerWidth) * dpr >= 2440 && window.matchMedia('(pointer: fine)').matches;
-    return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + (big ? 'vr/' : '') + x + '.jpg' + (lo[k] ? '?v=2' : ''); });   /* v=2: sharpened faces */
+    return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + (big ? 'vr/' : '') + x + '.jpg' + (ver[k] ? '?v=' + ver[k] : ''); });
   }
   /* bring the viewer into view with an eased glide (smooth-scroll engine on desktop, native smooth elsewhere) */
   function glideTo(el) {
@@ -89,7 +90,7 @@
     showLoc(loc[k], k);
     if (idxEl) { var lk = locKeys(loc[k]), ix = lk.indexOf(k); idxEl.hidden = ix < 0; if (idxEl.previousElementSibling) idxEl.previousElementSibling.hidden = ix < 0; if (ix >= 0) idxEl.textContent = pad(ix + 1) + ' / ' + pad(lk.length); }
     if (!viewer && poster) {
-      var pb = 'images/360/' + k + '/', pv = '.webp?v=3', ps = poster.previousElementSibling;
+      var pb = 'images/360/' + k + '/', pv = '.webp?v=' + (ver[k] === 3 ? 4 : 3), ps = poster.previousElementSibling;
       if (ps && ps.tagName === 'SOURCE') ps.srcset = pb + 'poster-m' + pv;
       if (lo[k]) poster.removeAttribute('srcset'); else { poster.srcset = pb + 'poster' + pv + ' 1600w, ' + pb + 'poster-2x' + pv + ' 2880w'; poster.sizes = '100vw'; }
       poster.src = pb + 'poster' + pv; poster.alt = names[k];
@@ -288,7 +289,7 @@
       var d = vrBtn.dataset;
       Promise.all([vrMod].concat(waits)).then(function (r) {
         var opts = {
-          keys: keys, names: names, hi: hi, ver: Object.keys(lo).reduce(function (m, x) { if (lo[x]) m[x] = 2; return m; }, {}), groups: groups, start: cur, base: 'images/360/',
+          keys: keys, names: names, hi: hi, ver: Object.keys(ver).reduce(function (m, x) { if (ver[x]) m[x] = ver[x]; return m; }, {}), groups: groups, start: cur, base: 'images/360/',
           loc: loc, yaw: yaw, links: links, locs: locBtns.map(function (b) { var l = b.getAttribute('data-loc'); return { id: l, label: locNames[l] || l }; }),
           lang: (document.documentElement.lang || 'en').slice(0, 2),
           labels: { all: d.all, exit: d.exit, close: d.close, loading: d.loading, rotate: d.rotate, put: d.put },

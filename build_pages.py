@@ -437,6 +437,8 @@ def inner_pages(src, lang):
             first = tour.SCENES[0]
             loc0 = tour.loc_of(first[1])
             groups = cats = ""
+            iv = lambda key: 4 if key in tour.AI_UPSCALED else 3   # cache version of posters/thumbs (4 = AI-upscaled set)
+            fv = lambda key: 3 if key in tour.AI_UPSCALED else (2 if lowres(key) else 0)   # cache version of the cube faces
             def lowres(key, _c={}):
                 if key not in _c:
                     from PIL import Image
@@ -448,7 +450,7 @@ def inner_pages(src, lang):
                 gnum[gloc] = gnum.get(gloc, 0) + 1
                 sc = [(key, lab) for key, gg, lab in tour.SCENES if gg == g]
                 items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" data-now="{L["now"]}" aria-pressed="{'true' if key == first[0] else 'false'}">'
-                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
+                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp?v={iv(key)}" alt="" width="960" height="720" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
                                 for key, lab in sc)
                 first_g = gnum[gloc] == 1
                 groups += (f'<div class="vt-group" data-loc="{gloc}" data-g="{g}"{"" if gloc == loc0 and first_g else " hidden"}>'
@@ -458,7 +460,7 @@ def inner_pages(src, lang):
             locs = "".join(f'<button type="button" class="vt-loc" data-loc="{l}" aria-pressed="{'true' if l == loc0 else 'false'}"><span class="vt-loc-n">{e(ll[k])}</span></button>'
                            for l, ll in tour.LOCATIONS)
             locnames = J.dumps({l: ll[k] for l, ll in tour.LOCATIONS}, ensure_ascii=False)
-            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg), [list(x) for x in tour.LINKS.get(key, [])], int(lowres(key))]
+            data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg), [list(x) for x in tour.LINKS.get(key, [])], int(lowres(key)), fv(key)]
                             for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
             n0 = sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == loc0 and gg != "walk")
@@ -469,7 +471,7 @@ def inner_pages(src, lang):
             return f'''<section class="ip-sec vt vt--lux vt--cine" aria-labelledby="ip-title">
     <div class="vt-stage" id="vtStage" data-go="{L["go"]}">
       <div class="vt-viewer" id="vtViewer" dir="ltr">
-        <picture><source media="(orientation: portrait)" srcset="images/360/{first[0]}/poster-m.webp?v=3" /><img class="vt-poster" src="images/360/{first[0]}/poster.webp?v=3"{"" if lowres(first[0]) else f' srcset="images/360/{first[0]}/poster.webp?v=3 1600w, images/360/{first[0]}/poster-2x.webp?v=3 2880w" sizes="100vw"'} alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" /></picture>
+        <picture><source media="(orientation: portrait)" srcset="images/360/{first[0]}/poster-m.webp?v={iv(first[0])}" /><img class="vt-poster" src="images/360/{first[0]}/poster.webp?v={iv(first[0])}"{"" if lowres(first[0]) else f' srcset="images/360/{first[0]}/poster.webp?v={iv(first[0])} 1600w, images/360/{first[0]}/poster-2x.webp?v={iv(first[0])} 2880w" sizes="100vw"'} alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" /></picture>
         <div class="vt-pano" id="vtPano"></div>
       </div>
       <div class="vt-ui">
@@ -510,9 +512,9 @@ def inner_pages(src, lang):
             import tour
             L = TOUR_LBL[lang]
             tour_f = "virtual-tour.html" if lang == "en" else "virtual-tour-ar.html"
-            key = tour.SCENES[0][0]
+            key = tour.SCENES[0][0]; tv = 4 if key in tour.AI_UPSCALED else 3
             return (f'<section class="ip-sec"><div class="wrap"><a class="vt-teaser reveal" href="{tour_f}">'
-                    f'<img src="images/360/{key}/poster.webp?v=3" srcset="images/360/{key}/poster.webp?v=3 1600w, images/360/{key}/poster-2x.webp?v=3 2880w" sizes="(min-width: 1200px) 1160px, 100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />'
+                    f'<img src="images/360/{key}/poster.webp?v={tv}" srcset="images/360/{key}/poster.webp?v={tv} 1600w, images/360/{key}/poster-2x.webp?v={tv} 2880w" sizes="(min-width: 1200px) 1160px, 100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />'
                     f'<span class="vt-teaser-in"><small>360°</small><b>{L["teaser"]}</b><span class="vt-teaser-go">{L["open"]}<svg><use href="#i-arrow"/></svg></span></span></a></div></section>')
         if typ == "campusgallery":
             import gallery_data as G

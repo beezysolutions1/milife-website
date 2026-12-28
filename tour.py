@@ -130,3 +130,7 @@ YAW = {k: y for k, (y, p) in CAM.items()}
 
 def loc_of(group):
     return next(l for g, l, _ in GROUPS if g == group)
+
+# Places whose 512px source faces were enlarged x4 (512 -> 2048) with Real-ESRGAN (AI), approved as a stopgap
+# until the client sends the original 360° photos. Replace these with real originals when they arrive.
+AI_UPSCALED = {"bf0ccb37", "e4629d1a", "e46287d5", "e4bbd5f2"}
