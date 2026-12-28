@@ -201,7 +201,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
     const sets = cfg.hires && o.hi && o.hi[k] ? [`${base}vr/`, base] : [base];
     let tex = null;
     for (const d of sets) {
-      try { tex = await Promise.all('frbldu'.split('').map(f => loadTex(`${d}${f}.jpg`))); break; } catch (e) {}
+      try { tex = await Promise.all('frbldu'.split('').map(f => loadTex(`${d}${f}.jpg${o.ver && o.ver[k] ? `?v=${o.ver[k]}` : ''}`))); break; } catch (e) {}
     }
     if (!tex) { if (ticket === loading) { loading = 0; dock.redraw(); } return; }
     if (w.closed || ticket !== loading) { tex.forEach(t => t.dispose()); return; }

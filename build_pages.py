@@ -437,12 +437,17 @@ def inner_pages(src, lang):
             first = tour.SCENES[0]
             loc0 = tour.loc_of(first[1])
             groups = cats = ""
+            def lowres(key, _c={}):
+                if key not in _c:
+                    from PIL import Image
+                    with Image.open(f"images/360/{key}/f.jpg") as im: _c[key] = im.size[0] < 1500   # originals were 512 px (enlarged + sharpened); full-res faces are 2048
+                return _c[key]
             gnum = {}
             for g, gloc, gl in tour.GROUPS:
                 gnum[gloc] = gnum.get(gloc, 0) + 1
                 sc = [(key, lab) for key, gg, lab in tour.SCENES if gg == g]
                 items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" data-now="{L["now"]}" aria-pressed="{'true' if key == first[0] else 'false'}">'
-                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp" alt="" width="480" height="300" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
+                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp{"?v=2" if lowres(key) else ""}" alt="" width="480" height="300" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
                                 for key, lab in sc)
                 first_g = gnum[gloc] == 1
                 groups += (f'<div class="vt-group" data-loc="{gloc}" data-g="{g}"{"" if gloc == loc0 and first_g else " hidden"}>'
@@ -452,11 +457,6 @@ def inner_pages(src, lang):
             locs = "".join(f'<button type="button" class="vt-loc" data-loc="{l}" aria-pressed="{'true' if l == loc0 else 'false'}"><span class="vt-loc-n">{e(ll[k])}</span></button>'
                            for l, ll in tour.LOCATIONS)
             locnames = J.dumps({l: ll[k] for l, ll in tour.LOCATIONS}, ensure_ascii=False)
-            def lowres(key, _c={}):
-                if key not in _c:
-                    from PIL import Image
-                    with Image.open(f"images/360/{key}/f.jpg") as im: _c[key] = im.size[0] < 1500   # originals were 512 px (enlarged + sharpened); full-res faces are 2048
-                return _c[key]
             data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg), [list(x) for x in tour.LINKS.get(key, [])], int(lowres(key))]
                             for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'

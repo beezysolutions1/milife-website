@@ -23,7 +23,7 @@
   var viewer = null, cur = keys[0];
 
   function cube(k) {
-    return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + x + '.jpg'; });
+    return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + x + '.jpg' + (lo[k] ? '?v=2' : ''); });   /* v=2: sharpened faces */
   }
   /* bring the viewer into view with an eased glide (smooth-scroll engine on desktop, native smooth elsewhere) */
   function glideTo(el) {
@@ -81,7 +81,7 @@
     nameEl.textContent = names[k];
     showLoc(loc[k], k);
     if (idxEl) { var lk = locKeys(loc[k]); idxEl.textContent = pad(lk.indexOf(k) + 1) + ' / ' + pad(lk.length); }
-    if (!viewer && poster) { poster.src = 'images/360/' + k + '/poster.webp'; poster.alt = names[k]; }
+    if (!viewer && poster) { poster.src = 'images/360/' + k + '/poster.webp' + (lo[k] ? '?v=2' : ''); poster.alt = names[k]; }
     thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-scene') === k ? 'true' : 'false'); });
   }
   /* walk-through arrows (from the client's 3DVista tour): a gold ring with the next place's name */
@@ -259,7 +259,7 @@
       var d = vrBtn.dataset;
       Promise.all([vrMod].concat(waits)).then(function (r) {
         var opts = {
-          keys: keys, names: names, hi: hi, groups: groups, start: cur, base: 'images/360/',
+          keys: keys, names: names, hi: hi, ver: Object.keys(lo).reduce(function (m, x) { if (lo[x]) m[x] = 2; return m; }, {}), groups: groups, start: cur, base: 'images/360/',
           loc: loc, yaw: yaw, links: links, locs: locBtns.map(function (b) { var l = b.getAttribute('data-loc'); return { id: l, label: locNames[l] || l }; }),
           lang: (document.documentElement.lang || 'en').slice(0, 2),
           labels: { all: d.all, exit: d.exit, close: d.close, loading: d.loading, rotate: d.rotate, put: d.put },
