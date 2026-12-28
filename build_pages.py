@@ -513,6 +513,28 @@ def inner_pages(src, lang):
             return (f'<section class="ip-sec"><div class="wrap"><a class="vt-teaser reveal" href="{tour_f}">'
                     f'<img src="images/360/{key}/poster.webp?v=3" srcset="images/360/{key}/poster.webp?v=3 1600w, images/360/{key}/poster-2x.webp?v=3 2880w" sizes="(min-width: 1200px) 1160px, 100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />'
                     f'<span class="vt-teaser-in"><small>360°</small><b>{L["teaser"]}</b><span class="vt-teaser-go">{L["open"]}<svg><use href="#i-arrow"/></svg></span></span></a></div></section>')
+        if typ == "campusgallery":
+            import gallery_data as G
+            camps = [c for c in G.CAMPUSES if any(x["c"] == c[0] for x in G.PHOTOS)]
+            tour_f = "virtual-tour.html" if lang == "en" else "virtual-tour-ar.html"
+            cbtn = "".join(f'<button type="button" class="gx-camp-b" data-c="{cid}" aria-pressed="{"true" if i == 0 else "false"}">{e(nm[k])}</button>'
+                           for i, (cid, nm) in enumerate(camps))
+            kbtn = "".join(f'<button type="button" class="gx-cat" data-k="{kid}" aria-pressed="{"true" if kid == "all" else "false"}">{e(nm[k])}</button>'
+                           for kid, nm in G.CATS)
+            def item(x):
+                f, cap = x["f"], x["cap"][k]
+                return (f'<a class="lb-item gx-it" data-c="{x["c"]}" data-k="{x["k"]}" href="images/gal/{f}-2000.webp" data-cap="{e(cap)}">'
+                        f'<img src="images/gal/{f}-640.webp" srcset="images/gal/{f}-640.webp 640w, images/gal/{f}-1200.webp 1200w, images/gal/{f}-2000.webp 2000w" '
+                        f'sizes="(max-width: 640px) 46vw, (max-width: 1000px) 46vw, 31vw" alt="{e(cap)}" width="640" height="480" loading="lazy" decoding="async" />'
+                        f'<span>{e(cap)}</span></a>')
+            items = "".join(item(x) for x in G.PHOTOS)
+            lbl = G.LBL
+            return (f'<section class="ip-sec gx"><div class="wrap">{hh}'
+                    f'<div class="gx-bar"><div class="gx-camps" role="group" aria-label="{e(lbl["campus"][k])}">{cbtn}</div>'
+                    f'<div class="gx-cats" role="group" aria-label="{e(lbl["show"][k])}">{kbtn}</div></div>'
+                    f'<div class="gx-grid">{items}</div>'
+                    f'<p class="gx-360"><a href="{tour_f}" data-tour="{e(lbl["tour"][k])}">{e(lbl["tour"][k].replace("%s", camps[0][1][k]))}</a></p>'
+                    f'</div></section>')
         if typ == "lightbox":
             items = "".join(f'<a class="lb-item" href="images/{lg}.webp" data-cap="{e(c[k])}"><img src="images/{sm}.webp" alt="{e(c[k])}" width="700" height="525" loading="lazy" decoding="async" /><span>{e(c[k])}</span></a>' for sm, lg, c in b["items"])
             return f'<section class="ip-sec"><div class="wrap">{hh}<div class="lb-grid reveal">{items}</div></div></section>'

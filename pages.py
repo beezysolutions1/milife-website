@@ -258,20 +258,16 @@ PAGES.insert(PAGES.index(next(p for p in PAGES if p["slug"] == "stories")), dict
      nav=("Gallery", "معرض الصور"),
      title=("Gallery | Inside Milife Medicity, Kottakkal", "معرض الصور | داخل ماي لايف مدسيتي، كوتاكال"),
      h1=("See where healing happens", "شاهد أين يبدأ التعافي"),
-     lede=("Real photos of our campus, rooms, therapy halls and Ayurveda suites in Kottakkal, Kerala.",
-           "صور حقيقية لحرمنا وغرفنا وقاعات العلاج وأجنحة الأيورفيدا في كوتاكال، كيرالا."),
+     lede=("Real photos of our three campuses in Kerala: the grounds, rooms, therapy halls and dining.",
+           "صور حقيقية لحرمنا الثلاثة في كيرالا: المكان والغرف وقاعات العلاج والمطعم."),
      blocks=[
-         dict(type="lightbox", h=("Campus", "الحرم"), items=[
+         dict(type="campusgallery", h=("Our three campuses", "حرمنا الثلاثة")),
+         dict(type="lightbox", h=("Kottakkal highlights", "أبرز صور كوتاكال"), items=[
              _g("campus-kottakkal-800", "campus-kottakkal-1800", "Kottakkal main campus at sunrise", "الحرم الرئيسي في كوتاكال عند الشروق"),
              _g("about-hero-700", "about-hero-1300", "Gardens around the main building", "الحدائق حول المبنى الرئيسي"),
              _g("stay-walkway-700", "stay-walkway-1300", "Laterite walkway", "ممر من حجر اللاتيريت"),
              _g("stay-pool-700", "stay-pool-1300", "Pool at dusk", "المسبح عند الغروب"),
-             _g("campus-perashannoor-real-600", "campus-perashannoor-real-1000", "Perashannoor campus", "حرم بيراشانور"),
-             _g("campus-puthur-real-600", "campus-puthur-real-1000", "Puthur campus", "حرم بوتور"),
-         ]),
-         dict(type="lightbox", h=("Rooms & dining", "الغرف والمطعم"), items=[
              _g("stay-room-700", "stay-room-1300", "Twin room with balcony", "غرفة مزدوجة مع شرفة"),
-             _g("stay-room2-700", "stay-room2-1300", "Guest room", "غرفة الضيوف"),
              _g("stay-lounge-700", "stay-lounge-1300", "Lounge", "الصالة"),
              _g("gcc-guest-700", "gcc-guest-1300", "Restaurant with halal food", "مطعم بطعام حلال"),
              _g("stay-dining-700", "stay-dining-1300", "Tea is served", "تقديم الشاي"),

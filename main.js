@@ -214,6 +214,46 @@
     }); });
   })();
 
+  /* Campus gallery: campus switcher + category chips (without JS every photo simply shows) */
+  (function () {
+    var gx = document.querySelector('.gx'); if (!gx) return;
+    var its = Array.prototype.slice.call(gx.querySelectorAll('.gx-it'));
+    var cb = Array.prototype.slice.call(gx.querySelectorAll('.gx-camp-b')), kb = Array.prototype.slice.call(gx.querySelectorAll('.gx-cat'));
+    var tour = gx.querySelector('.gx-360 a');
+    var c = cb[0] && cb[0].dataset.c, k = 'all';
+    var h = (location.hash || '').slice(1); if (cb.some(function (b) { return b.dataset.c === h; })) c = h;
+    function apply() {
+      cb.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === c ? 'true' : 'false'); });
+      /* only offer categories this campus has photos for */
+      kb.forEach(function (b) {
+        var has = b.dataset.k === 'all' || its.some(function (x) { return x.dataset.c === c && x.dataset.k === b.dataset.k; });
+        b.hidden = !has; if (!has && k === b.dataset.k) k = 'all';
+      });
+      kb.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'); });
+      var first = true;
+      its.forEach(function (x) {
+        var on = x.dataset.c === c && (k === 'all' || x.dataset.k === k);
+        var lead = on && first && k === 'all';
+        x.hidden = !on; x.classList.toggle('is-lead', lead); if (on) first = false;
+        var im = x.querySelector('img'); if (im) im.sizes = lead ? '(max-width: 640px) 92vw, (max-width: 1000px) 92vw, 62vw' : '(max-width: 1000px) 46vw, 31vw';
+      });
+      fill();
+      if (tour) { var cur = cb.filter(function (b) { return b.dataset.c === c; })[0]; tour.textContent = tour.dataset.tour.replace('%s', cur ? cur.textContent : ''); }
+    }
+    /* stretch the last photo so the final row never ends with an empty gap */
+    var grid = gx.querySelector('.gx-grid');
+    function fill() {
+      var on = its.filter(function (x) { x.style.gridColumn = ''; return !x.hidden; }); if (!on.length) return;
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, cells = 0;
+      on.forEach(function (x) { cells += x.classList.contains('is-lead') ? (cols > 2 ? 4 : 2) : 1; });
+      var r = cells % cols; if (r) on[on.length - 1].style.gridColumn = 'span ' + (cols - r + 1);
+    }
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fill, 150); });
+    cb.forEach(function (b) { b.addEventListener('click', function () { c = b.dataset.c; k = 'all'; apply(); if (history.replaceState) history.replaceState(null, '', '#' + c); }); });
+    kb.forEach(function (b) { b.addEventListener('click', function () { k = b.dataset.k; apply(); }); });
+    gx.classList.add('is-js'); apply();
+  })();
+
   /* Gallery lightbox */
   (function () {
     var items = Array.prototype.slice.call(document.querySelectorAll('.lb-item')); if (!items.length) return;
@@ -224,11 +264,15 @@
       '<button type="button" class="lb-prev" aria-label="' + (AR ? 'السابق' : 'Previous') + '">‹</button>' +
       '<button type="button" class="lb-next" aria-label="' + (AR ? 'التالي' : 'Next') + '">›</button>';
     document.body.appendChild(lb);
-    var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), cur = 0, last = null;
-    var show = function (i) { cur = (i + items.length) % items.length; var a = items[cur]; img.src = a.getAttribute('href'); img.alt = a.dataset.cap; cap.textContent = a.dataset.cap; };
-    var open = function (i) { last = document.activeElement; show(i); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); };
+    var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), cur = 0, last = null, set = items;
+    var show = function (i) { cur = (i + set.length) % set.length; var a = set[cur]; img.src = a.getAttribute('href'); img.alt = a.dataset.cap; cap.textContent = a.dataset.cap; };
+    var open = function (a) {
+      /* step through the photos of the same group that are currently shown (campus gallery filters hide the rest) */
+      var grid = a.parentNode; set = Array.prototype.slice.call(grid.querySelectorAll('.lb-item')).filter(function (x) { return !x.hidden; });
+      last = document.activeElement; show(set.indexOf(a)); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus();
+    };
     var close = function () { lb.classList.remove('is-open'); document.body.style.overflow = ''; if (last) last.focus(); };
-    items.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); open(i); }); });
+    items.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(a); }); });
     lb.querySelector('.lb-close').addEventListener('click', close);
     lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
     lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
