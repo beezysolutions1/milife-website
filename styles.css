@@ -3132,3 +3132,32 @@ html[lang="ar"] .vt--cine .vt-th-t { font-family: "Cairo", var(--sans); font-siz
 .vt .pnlm-error-msg { display: none !important; }
 .vt-retry { position: absolute; inset: 0; margin: auto; width: max-content; max-width: 86%; height: max-content; z-index: 3; padding: 14px 22px; border: 1px solid rgba(227, 206, 159, .45); border-radius: 999px; background: rgba(4, 31, 32, .78); color: #F4EFE6; font: 500 .95rem/1.4 Outfit, system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
 .vt-retry:hover, .vt-retry:focus-visible { border-color: #E3CE9F; }
+
+/* =====================================================================
+   tour on phones: fit the stage between the header and the floating
+   Call / WhatsApp / Book dock, compact short screens, and landscape
+   ===================================================================== */
+@media (max-width: 640px) {
+  .vt--cine .vt-stage { margin-inline: 0; height: calc(100svh - var(--header-h) - 92px - env(safe-area-inset-bottom, 0px)); min-height: 400px; }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .vt--cine .vt-intro .crumbs { display: none; }
+  .vt--cine .vt-intro h1 { font-size: 1.95rem; }
+  .vt--cine .vt-lede { margin: 8px 0 16px; font-size: .92rem; }
+  .vt--cine .vt-top { margin-top: 10px; }
+  .vt--cine .vt-now b { font-size: 1.45rem; }
+  .vt--cine .vt-stage.is-live .vt-bar { row-gap: 10px; }
+  .vt--cine .vt-btn { width: 42px; height: 42px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .vt--cine .vt-stage { margin-inline: 0; height: calc(100svh - var(--header-h)); min-height: 260px; max-height: none; }
+  .vt--cine .vt-top { margin-top: 8px; }
+  .vt--cine .vt-ui-in { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  .vt--cine .vt-intro .crumbs, .vt--cine .vt-intro .vt-kicker, .vt--cine .vt-lede { display: none; }
+  .vt--cine .vt-intro h1 { font-size: 1.7rem; margin-bottom: 14px; }
+  .vt--cine .vt-intro .vt-start, .vt--cine .vt-vr2 { min-height: 44px; }
+  .vt--cine .vt-now small { display: none; }
+  .vt--cine .vt-now b { font-size: 1.3rem; }
+  .vt--cine .vt-btn { width: 40px; height: 40px; }
+  .vt--cine .vt-hint { display: none; }
+}
