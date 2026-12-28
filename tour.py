@@ -6,8 +6,8 @@
 # Campuses, shown as a switch above the place list (and inside VR).
 LOCATIONS = [
     ("kottakkal", ("Kottakkal", "كوتاكال")),
-    ("chinakkal", ("Chinakkal", "تشيناكال")),
-    ("valanchery", ("Valanchery", "فالانشيري")),
+    ("valanchery", ("Perashannoor", "بيراشانور")),   # Drive folder "Valanchery" = the Perashannoor (Kuttippuram) campus
+    ("chinakkal", ("Puthur", "بوتور")),              # Drive folder "Chinakkal" = the Puthur campus
 ]
 
 # (group id, location, (en, ar))
@@ -67,7 +67,7 @@ SCENES = [
     # Chinakkal. For now these are built from the export's 1536 px preview panoramas
     # (media/panorama_<id>_hd_t.jpg); the full-quality tiles were missing from the upload.
     ("e355439b", "ch-campus", ("Campus from above", "الحرم من الأعلى")),
-    ("e4a27b75", "ch-campus", ("Chinakkal from above", "تشيناكال من الأعلى")),
+    ("e4a27b75", "ch-campus", ("Puthur from above", "بوتور من الأعلى")),
     ("e4bbe807", "ch-campus", ("Arrival bay", "منطقة الوصول")),
     ("e4bbff47", "ch-campus", ("Reception", "الاستقبال")),
     ("e22072e0", "ch-campus", ("Corridor 1", "الممر 1")),
@@ -87,7 +87,7 @@ SCENES = [
     ("e4b882f9", "ch-rooms", ("Platinum, living room", "بلاتينيوم، غرفة المعيشة")),
     ("e4bb0889", "ch-rooms", ("Platinum, kitchen", "بلاتينيوم، المطبخ")),
     ("e3d5eed7", "va-campus", ("Campus from above", "الحرم من الأعلى")),
-    ("e46206b4", "va-campus", ("Valanchery from above", "فالانشيري من الأعلى")),
+    ("e46206b4", "va-campus", ("Perashannoor from above", "بيراشانور من الأعلى")),
     ("e4625131", "va-campus", ("Entrance", "المدخل")),
     ("e462a47e", "va-campus", ("Arrival", "منطقة الوصول")),
     ("e46287d5", "va-campus", ("Reception", "الاستقبال")),
