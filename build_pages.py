@@ -447,7 +447,7 @@ def inner_pages(src, lang):
                 gnum[gloc] = gnum.get(gloc, 0) + 1
                 sc = [(key, lab) for key, gg, lab in tour.SCENES if gg == g]
                 items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" data-now="{L["now"]}" aria-pressed="{'true' if key == first[0] else 'false'}">'
-                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp{"?v=2" if lowres(key) else ""}" alt="" width="480" height="300" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
+                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp?v=3" alt="" width="960" height="720" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
                                 for key, lab in sc)
                 first_g = gnum[gloc] == 1
                 groups += (f'<div class="vt-group" data-loc="{gloc}" data-g="{g}"{"" if gloc == loc0 and first_g else " hidden"}>'
@@ -468,7 +468,7 @@ def inner_pages(src, lang):
             return f'''<section class="ip-sec vt vt--lux vt--cine" aria-labelledby="ip-title">
     <div class="vt-stage" id="vtStage" data-go="{L["go"]}">
       <div class="vt-viewer" id="vtViewer" dir="ltr">
-        <img class="vt-poster" src="images/360/{first[0]}/poster.webp" alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" />
+        <picture><source media="(orientation: portrait)" srcset="images/360/{first[0]}/poster-m.webp?v=3" /><img class="vt-poster" src="images/360/{first[0]}/poster.webp?v=3"{"" if lowres(first[0]) else f' srcset="images/360/{first[0]}/poster.webp?v=3 1600w, images/360/{first[0]}/poster-2x.webp?v=3 2880w" sizes="100vw"'} alt="{e(first[2][k])}" width="1600" height="900" fetchpriority="high" /></picture>
         <div class="vt-pano" id="vtPano"></div>
       </div>
       <div class="vt-ui">
@@ -511,7 +511,7 @@ def inner_pages(src, lang):
             tour_f = "virtual-tour.html" if lang == "en" else "virtual-tour-ar.html"
             key = tour.SCENES[0][0]
             return (f'<section class="ip-sec"><div class="wrap"><a class="vt-teaser reveal" href="{tour_f}">'
-                    f'<img src="images/360/{key}/poster.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />'
+                    f'<img src="images/360/{key}/poster.webp?v=3" srcset="images/360/{key}/poster.webp?v=3 1600w, images/360/{key}/poster-2x.webp?v=3 2880w" sizes="(min-width: 1200px) 1160px, 100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />'
                     f'<span class="vt-teaser-in"><small>360°</small><b>{L["teaser"]}</b><span class="vt-teaser-go">{L["open"]}<svg><use href="#i-arrow"/></svg></span></span></a></div></section>')
         if typ == "lightbox":
             items = "".join(f'<a class="lb-item" href="images/{lg}.webp" data-cap="{e(c[k])}"><img src="images/{sm}.webp" alt="{e(c[k])}" width="700" height="525" loading="lazy" decoding="async" /><span>{e(c[k])}</span></a>' for sm, lg, c in b["items"])

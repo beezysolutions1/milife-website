@@ -23,7 +23,9 @@
   var viewer = null, cur = keys[0];
 
   function cube(k) {
-    return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + x + '.jpg' + (lo[k] ? '?v=2' : ''); });   /* v=2: sharpened faces */
+    /* Large or high-density screens get the 2560 px faces (the VR set) where a place has them; phones keep 2048 px. */
+    var big = hi[k] && !lo[k] && ((document.getElementById('vtViewer') || {}).clientWidth || window.innerWidth) * (window.devicePixelRatio || 1) >= 1900 && window.matchMedia('(pointer: fine)').matches;
+    return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + (big ? 'vr/' : '') + x + '.jpg' + (lo[k] ? '?v=2' : ''); });   /* v=2: sharpened faces */
   }
   /* bring the viewer into view with an eased glide (smooth-scroll engine on desktop, native smooth elsewhere) */
   function glideTo(el) {
@@ -81,7 +83,12 @@
     nameEl.textContent = names[k];
     showLoc(loc[k], k);
     if (idxEl) { var lk = locKeys(loc[k]); idxEl.textContent = pad(lk.indexOf(k) + 1) + ' / ' + pad(lk.length); }
-    if (!viewer && poster) { poster.src = 'images/360/' + k + '/poster.webp' + (lo[k] ? '?v=2' : ''); poster.alt = names[k]; }
+    if (!viewer && poster) {
+      var pb = 'images/360/' + k + '/', pv = '.webp?v=3', ps = poster.previousElementSibling;
+      if (ps && ps.tagName === 'SOURCE') ps.srcset = pb + 'poster-m' + pv;
+      if (lo[k]) poster.removeAttribute('srcset'); else { poster.srcset = pb + 'poster' + pv + ' 1600w, ' + pb + 'poster-2x' + pv + ' 2880w'; poster.sizes = '100vw'; }
+      poster.src = pb + 'poster' + pv; poster.alt = names[k];
+    }
     thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-scene') === k ? 'true' : 'false'); });
   }
   /* walk-through arrows (from the client's 3DVista tour): a gold ring with the next place's name */
