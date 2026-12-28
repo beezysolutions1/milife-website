@@ -455,7 +455,7 @@ def inner_pages(src, lang):
             def lowres(key, _c={}):
                 if key not in _c:
                     from PIL import Image
-                    with Image.open(f"images/360/{key}/f.jpg") as im: _c[key] = im.size[0] < 1024
+                    with Image.open(f"images/360/{key}/f.jpg") as im: _c[key] = im.size[0] < 1500   # originals were 512 px (enlarged + sharpened); full-res faces are 2048
                 return _c[key]
             data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg), [list(x) for x in tour.LINKS.get(key, [])], int(lowres(key))]
                             for key, gg, lab in tour.SCENES], ensure_ascii=False)
