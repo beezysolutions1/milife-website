@@ -21,6 +21,8 @@ GROUPS = [
     ("va-campus", "valanchery", ("Campus", "الحرم")),
     ("va-therapy", "valanchery", ("Therapy & rehabilitation", "العلاج والتأهيل")),
     ("va-rooms", "valanchery", ("Villas & suites", "الفلل والأجنحة")),
+    # "walk" places are reached only by in-scene arrows: their photo is already listed under another name
+    ("walk", "kottakkal", ("", "")),
 ]
 
 # (key, group, (en, ar))
@@ -47,13 +49,12 @@ SCENES = [
     ("eeba7d4c", "rooms", ("Ruby room", "غرفة روبي")),
     ("eebad871", "rooms", ("Ruby room balcony", "شرفة غرفة روبي")),
     ("21346e45", "rooms", ("Ruby room, 2nd floor", "غرفة روبي، الطابق الثاني")),
-    ("eeba0d85", "rooms", ("Ruby room, 3rd floor", "غرفة روبي، الطابق الثالث")),
     ("eebaa7e6", "rooms", ("Emerald bedroom 1", "غرفة نوم إميرالد 1")),
     ("83da1849", "rooms", ("Emerald bedroom 2", "غرفة نوم إميرالد 2")),
     ("bd692d57", "rooms", ("Emerald bedroom with balcony 1", "غرفة نوم إميرالد مع شرفة 1")),
     ("8bf966ad", "rooms", ("Emerald bedroom with balcony 2", "غرفة نوم إميرالد مع شرفة 2")),
     ("bd69a51c", "rooms", ("Emerald double living room with balcony", "غرفة معيشة إميرالد المزدوجة مع شرفة")),
-    ("eebd62fa", "rooms", ("Emerald double living room", "غرفة معيشة إميرالد المزدوجة")),
+    ("eebd62fa", "walk", ("Emerald double living room", "غرفة معيشة إميرالد المزدوجة")),
     ("03e2df16", "rooms", ("Platinum room 2", "غرفة بلاتينيوم 2")),
     ("eebd978e", "rooms", ("Platinum villa living room", "غرفة معيشة فيلا بلاتينيوم")),
     ("eeba0d9a", "rooms", ("Diamond suite villa", "فيلا جناح دايموند")),
@@ -81,9 +82,8 @@ SCENES = [
     ("14b73085", "ch-rooms", ("Gold room", "غرفة جولد")),
     ("bf0ccb37", "ch-rooms", ("Gold bedroom", "غرفة نوم جولد")),
     ("e4ba2da5", "ch-rooms", ("Gold, living room", "جولد، غرفة المعيشة")),
-    ("1f13a302", "ch-rooms", ("Platinum room 1", "غرفة بلاتينيوم 1")),
-    ("e4ba2af8", "ch-rooms", ("Platinum room 2", "غرفة بلاتينيوم 2")),
-    ("e4b8601e", "ch-rooms", ("Platinum room 3", "غرفة بلاتينيوم 3")),
+    ("e4ba2af8", "ch-rooms", ("Platinum room 1", "غرفة بلاتينيوم 1")),
+    ("e4b8601e", "ch-rooms", ("Platinum room 2", "غرفة بلاتينيوم 2")),
     ("e4b882f9", "ch-rooms", ("Platinum, living room", "بلاتينيوم، غرفة المعيشة")),
     ("e4bb0889", "ch-rooms", ("Platinum, kitchen", "بلاتينيوم، المطبخ")),
     ("e3d5eed7", "va-campus", ("Campus from above", "الحرم من الأعلى")),

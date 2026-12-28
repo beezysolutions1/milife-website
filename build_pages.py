@@ -444,6 +444,7 @@ def inner_pages(src, lang):
                 return _c[key]
             gnum = {}
             for g, gloc, gl in tour.GROUPS:
+                if g == "walk": continue   # reached only by in-scene arrows, never listed
                 gnum[gloc] = gnum.get(gloc, 0) + 1
                 sc = [(key, lab) for key, gg, lab in tour.SCENES if gg == g]
                 items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" data-now="{L["now"]}" aria-pressed="{'true' if key == first[0] else 'false'}">'
@@ -460,7 +461,7 @@ def inner_pages(src, lang):
             data = J.dumps([[key, lab[k], tour.PITCH.get(key, 0), int(os.path.isdir(f"images/360/{key}/vr")), tour.YAW.get(key, 0), tour.loc_of(gg), [list(x) for x in tour.LINKS.get(key, [])], int(lowres(key))]
                             for key, gg, lab in tour.SCENES], ensure_ascii=False)
             ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
-            n0 = sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == loc0)
+            n0 = sum(1 for _, gg, _ in tour.SCENES if tour.loc_of(gg) == loc0 and gg != "walk")
             intro = (f'<div class="vt-intro">{b.get("crumb", "")}<p class="vt-kicker">{L["kicker"]}</p>'
                      f'<h1 id="ip-title">{e(b["h1"])}</h1><p class="vt-lede">{e(b["lede"])}</p>'
                      f'<button type="button" class="vt-start" id="vtStart"><span class="vt-start-i">{ic('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><path d="M12 3v18"/>')}</span><span>{L["start"]}</span></button><button type="button" class="vt-vr2" id="vtVR2" hidden>{L["vr"]}</button></div>') if b.get("h1") else \

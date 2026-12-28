@@ -37,7 +37,9 @@
     if (L) { L.scrollTo(el, { offset: -off, duration: 1.1, easing: function (x) { return 1 - Math.pow(1 - x, 4); } }); return; }
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
   }
-  function locKeys(l) { return keys.filter(function (x) { return loc[x] === l; }); }
+  /* listed places of a campus (a few "walk" places have no thumbnail: they reuse a listed photo and are reached by arrows only) */
+  var listed = {}; thumbs.forEach(function (t) { listed[t.getAttribute('data-scene')] = 1; });
+  function locKeys(l) { return keys.filter(function (x) { return loc[x] === l && listed[x]; }); }
   /* places: one category of the current campus at a time, as a single strip */
   var catBtns = Array.prototype.slice.call(document.querySelectorAll('.vt-cat'));
   var groupOf = {};
@@ -85,7 +87,7 @@
     cur = k;
     nameEl.textContent = names[k];
     showLoc(loc[k], k);
-    if (idxEl) { var lk = locKeys(loc[k]); idxEl.textContent = pad(lk.indexOf(k) + 1) + ' / ' + pad(lk.length); }
+    if (idxEl) { var lk = locKeys(loc[k]), ix = lk.indexOf(k); idxEl.hidden = ix < 0; if (idxEl.previousElementSibling) idxEl.previousElementSibling.hidden = ix < 0; if (ix >= 0) idxEl.textContent = pad(ix + 1) + ' / ' + pad(lk.length); }
     if (!viewer && poster) {
       var pb = 'images/360/' + k + '/', pv = '.webp?v=3', ps = poster.previousElementSibling;
       if (ps && ps.tagName === 'SOURCE') ps.srcset = pb + 'poster-m' + pv;
@@ -190,8 +192,10 @@
     mark(k);
   }
   function step(d) {
-    var lk = locKeys(loc[cur]);
-    start(lk[(lk.indexOf(cur) + d + lk.length) % lk.length]);
+    /* walk in list order; from an unlisted place, continue from where it sits in the tour */
+    var all = keys.filter(function (x) { return loc[x] === loc[cur]; }), i = all.indexOf(cur);
+    do { i = (i + d + all.length) % all.length; } while (!listed[all[i]]);
+    start(all[i]);
   }
   locBtns.forEach(function (b) {
     b.addEventListener('click', function () {

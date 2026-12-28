@@ -3202,3 +3202,9 @@ html[lang="ar"] .vt--cine .vt-th-t { font-family: "Cairo", var(--sans); font-siz
   .gx-it span { inset-inline: 10px; bottom: 9px; font-size: .78rem; }
   .gx-it.is-lead span { font-size: 1.2rem; inset-inline: 14px; bottom: 12px; }
 }
+
+/* VR button: keep the headset icon at full size on phones (it was squeezed to a sliver by the label) */
+.vt-btn.vt-btn--vr svg { flex: none; width: 22px; height: 22px; }
+@media (max-width: 640px) { .vt-btn.vt-btn--vr svg { width: 20px; height: 20px; } }
+/* ...and never squeeze the VR pill into the round 40–42px icon buttons */
+.vt--cine .vt-ctrl .vt-btn.vt-btn--vr, .vt--cine .vt-btn.vt-btn--vr { width: auto; min-width: 0; padding: 0 14px 0 12px; gap: 6px; }
