@@ -133,4 +133,10 @@ def loc_of(group):
 
 # Places whose 512px source faces were enlarged x4 (512 -> 2048) with Real-ESRGAN (AI), approved as a stopgap
 # until the client sends the original 360° photos. Replace these with real originals when they arrive.
-AI_UPSCALED = {"bf0ccb37", "e4629d1a", "e46287d5", "e4bbd5f2"}
+AI_UPSCALED = {
+    "14b73085", "bf0ccb37", "e22072e0", "e355439b", "e3d5eed7", "e46206b4",
+    "e4625131", "e462832b", "e46287d5", "e4629d1a", "e462a47e", "e462ae9a",
+    "e4a27b75", "e4a61ab4", "e4a6302e", "e4b8601e", "e4b882f9", "e4b8ed3c",
+    "e4ba2af8", "e4ba2da5", "e4bb0889", "e4bbc324", "e4bbd5f2", "e4bbdb0e",
+    "e4bbe807", "e4bbf083", "e4bbff47",
+}
