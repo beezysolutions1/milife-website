@@ -3208,3 +3208,16 @@ html[lang="ar"] .vt--cine .vt-th-t { font-family: "Cairo", var(--sans); font-siz
 @media (max-width: 640px) { .vt-btn.vt-btn--vr svg { width: 20px; height: 20px; } }
 /* ...and never squeeze the VR pill into the round 40–42px icon buttons */
 .vt--cine .vt-ctrl .vt-btn.vt-btn--vr, .vt--cine .vt-btn.vt-btn--vr { width: auto; min-width: 0; padding: 0 14px 0 12px; gap: 6px; }
+
+/* Language label "عربي": tiny self-hosted Cairo subset (4 glyphs, 2 KB), so English pages make no
+   blocking Google Fonts request just for this word. */
+@font-face { font-family: "Cairo Label"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/cairo-label.woff2") format("woff2"); unicode-range: U+628, U+631, U+639, U+64A; }
+.ls-opt[lang="ar"], .lang-switch .ls-opt[lang="ar"], html[lang="ar"] .lang-switch .ls-opt[lang="ar"] { font-family: "Cairo Label", "Cairo", system-ui, sans-serif !important; }
+
+/* Gallery campus pills on the narrowest phones (≤360px): size to the name so "Perashannoor" never
+   overruns its pill (equal thirds left it 5px short at 320px). */
+@media (max-width: 360px) { .gx-camp-b { flex: 1 1 auto; padding: 0 9px; font-size: .96rem; } }
+
+/* About: the campuses band follows the beige "what we offer" section, so its top margin showed as a
+   96px white strip (56px on phones). Butt the two coloured sections together there. */
+.ab-offer + .ip-campuses { margin-top: 0; }

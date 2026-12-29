@@ -450,7 +450,7 @@ def inner_pages(src, lang):
                 gnum[gloc] = gnum.get(gloc, 0) + 1
                 sc = [(key, lab) for key, gg, lab in tour.SCENES if gg == g]
                 items = "".join(f'<li><button type="button" class="vt-th" data-scene="{key}" data-now="{L["now"]}" aria-pressed="{'true' if key == first[0] else 'false'}">'
-                                f'<span class="vt-th-img"><img src="images/360/{key}/t.webp?v={iv(key)}" alt="" width="960" height="720" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
+                                f'<span class="vt-th-img"><img src="images/360/{key}/t-480.webp?v={iv(key)}" srcset="images/360/{key}/t-480.webp?v={iv(key)} 480w, images/360/{key}/t-720.webp?v={iv(key)} 720w, images/360/{key}/t.webp?v={iv(key)} 960w" sizes="(max-width: 640px) 66vw, 300px" alt="" width="960" height="720" loading="lazy" decoding="async" /></span><span class="vt-th-t">{e(lab[k])}</span></button></li>'
                                 for key, lab in sc)
                 first_g = gnum[gloc] == 1
                 groups += (f'<div class="vt-group" data-loc="{gloc}" data-g="{g}"{"" if gloc == loc0 and first_g else " hidden"}>'
@@ -1183,6 +1183,46 @@ def photo_heroes():
     print(f"Photo heroes on {n} pages")
 
 
+def perf_pass():
+    """Page-speed pass over every page (runs after all generators, idempotent):
+    1. Preload each page's hero photo. Heroes are CSS backgrounds, so without this the browser only finds
+       the photo after styles.css has downloaded and parsed (measured: 2-3 s later on a mid-range phone).
+    2. Drop the render-blocking Google Fonts request for the 4-letter "عربي" language label; that subset
+       is self-hosted as fonts/cairo-label.woff2 ("Cairo Label" in styles.css).
+    3. Serve a minified copy of styles.css (styles.min.css, ~23% smaller over the wire). styles.css stays
+       the file we edit."""
+    import glob, re
+    css = open("styles.css", encoding="utf-8").read()
+    try:
+        import rcssmin
+        css = rcssmin.cssmin(css)
+    except ImportError:
+        print("rcssmin not installed (pip install rcssmin): styles.min.css is an unminified copy")
+    open("styles.min.css", "w", encoding="utf-8").write(css)
+    label = re.compile(r'\s*<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=Cairo:wght@500&amp;text=[^"]*" />')
+    n = 0
+    for f in glob.glob("*.html"):
+        s = open(f, encoding="utf-8").read()
+        t = label.sub("", s)
+        t = re.sub(r'\s*<link rel="preload" as="image" data-hero[^>]*>', "", t)
+        m = re.search(r'--hero-img:url\((images/[^)]+)\)', t)
+        t = re.sub(r'href="styles(?:\.min)?\.css(\?v=\w+)?"', 'href="styles.min.css"', t)   # stamp_assets re-adds ?v=
+        t = re.sub(r'\s*<link rel="preload" as="image" data-poster[^>]*>', "", t)
+        vp = re.search(r'<source media="\(orientation: portrait\)" srcset="([^"]+)" /><img class="vt-poster" src="[^"]+" srcset="([^"]+)" sizes="([^"]+)"', t)
+        if vp:   # 360° tour: fetch the first place's photo before thumbnails and fonts compete for bandwidth
+            t = t.replace('<link rel="stylesheet" href="styles.min.css"',
+                          f'<link rel="preload" as="image" data-poster href="{vp.group(1)}" media="(orientation: portrait)" fetchpriority="high" />\n'
+                          f'  <link rel="preload" as="image" data-poster imagesrcset="{vp.group(2)}" imagesizes="{vp.group(3)}" media="(orientation: landscape)" fetchpriority="high" />\n'
+                          '  <link rel="stylesheet" href="styles.min.css"', 1)
+        if m:
+            t = t.replace('<link rel="stylesheet" href="styles.min.css"',
+                          f'<link rel="preload" as="image" data-hero href="{m.group(1)}" fetchpriority="high" />\n  <link rel="stylesheet" href="styles.min.css"', 1)
+            n += 1
+        if t != s:
+            open(f, "w", encoding="utf-8").write(t)
+    print(f"Speed pass: hero preloads on {n} pages, minified CSS {len(css) // 1024} KB")
+
+
 def stamp_assets():
     """Add a content version to our CSS/JS links (styles.css?v=1a2b3c4d) so each deploy reaches visitors
     at once instead of browsers reusing yesterday's cached copy."""
@@ -1192,7 +1232,7 @@ def stamp_assets():
         for f in files:
             h.update(open(f, "rb").read())
         return h.hexdigest()[:8]
-    v = {"styles.css": ver("styles.css"), "main.js": ver("main.js"), "tour.js": ver("tour.js", "tour-vr.js")}
+    v = {"styles.min.css": ver("styles.css"), "main.js": ver("main.js"), "tour.js": ver("tour.js", "tour-vr.js")}
     for f in glob.glob("*.html"):
         s = open(f, encoding="utf-8").read()
         t = s
@@ -1229,5 +1269,6 @@ if __name__ == "__main__":
     import round6
     round6.run()
     photo_heroes()
+    perf_pass()
     stamp_assets()
     seo_files()
