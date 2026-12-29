@@ -437,8 +437,8 @@ def inner_pages(src, lang):
             first = tour.SCENES[0]
             loc0 = tour.loc_of(first[1])
             groups = cats = ""
-            iv = lambda key: 4 if key in tour.AI_UPSCALED else 3   # cache version of posters/thumbs (4 = AI-upscaled set)
-            fv = lambda key: 3 if key in tour.AI_UPSCALED else (2 if lowres(key) else 0)   # cache version of the cube faces
+            iv = lambda key: 5 if key in tour.SIGN_FIXED else (4 if key in tour.AI_UPSCALED else 3)   # cache version of posters/thumbs (4 = AI-upscaled set)
+            fv = lambda key: 4 if key in tour.SIGN_FIXED else 3 if key in tour.AI_UPSCALED else (2 if lowres(key) else 0)   # cache version of the cube faces
             def lowres(key, _c={}):
                 if key not in _c:
                     from PIL import Image
@@ -512,7 +512,7 @@ def inner_pages(src, lang):
             import tour
             L = TOUR_LBL[lang]
             tour_f = "virtual-tour.html" if lang == "en" else "virtual-tour-ar.html"
-            key = tour.SCENES[0][0]; tv = 4 if key in tour.AI_UPSCALED else 3
+            key = tour.SCENES[0][0]; tv = 5 if key in tour.SIGN_FIXED else (4 if key in tour.AI_UPSCALED else 3)
             return (f'<section class="ip-sec"><div class="wrap"><a class="vt-teaser reveal" href="{tour_f}">'
                     f'<img src="images/360/{key}/poster.webp?v={tv}" srcset="images/360/{key}/poster.webp?v={tv} 1600w, images/360/{key}/poster-2x.webp?v={tv} 2880w" sizes="(min-width: 1200px) 1160px, 100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />'
                     f'<span class="vt-teaser-in"><small>360°</small><b>{L["teaser"]}</b><span class="vt-teaser-go">{L["open"]}<svg><use href="#i-arrow"/></svg></span></span></a></div></section>')

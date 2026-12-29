@@ -144,3 +144,8 @@ AI_UPSCALED = {
     "e4ba2da5", "e4bb0889", "e4bbc324", "e4bbd5f2", "e4bbdb0e", "e4bbe807",
     "e4bbf083", "e4bbff47",
 }
+
+# Places whose Milife sign was rebuilt from the official logo after upscaling (the AI had garbled the
+# lettering). Their files changed again, so they get their own cache version.
+SIGN_FIXED = {"e4625131", "e462a47e"}
+

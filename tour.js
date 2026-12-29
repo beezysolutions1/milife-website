@@ -90,7 +90,7 @@
     showLoc(loc[k], k);
     if (idxEl) { var lk = locKeys(loc[k]), ix = lk.indexOf(k); idxEl.hidden = ix < 0; if (idxEl.previousElementSibling) idxEl.previousElementSibling.hidden = ix < 0; if (ix >= 0) idxEl.textContent = pad(ix + 1) + ' / ' + pad(lk.length); }
     if (!viewer && poster) {
-      var pb = 'images/360/' + k + '/', pv = '.webp?v=' + (ver[k] === 3 ? 4 : 3), ps = poster.previousElementSibling;
+      var pb = 'images/360/' + k + '/', pv = '.webp?v=' + (ver[k] === 4 ? 5 : ver[k] === 3 ? 4 : 3), ps = poster.previousElementSibling;
       if (ps && ps.tagName === 'SOURCE') ps.srcset = pb + 'poster-m' + pv;
       if (lo[k]) poster.removeAttribute('srcset'); else { poster.srcset = pb + 'poster' + pv + ' 1600w, ' + pb + 'poster-2x' + pv + ' 2880w'; poster.sizes = '100vw'; }
       poster.src = pb + 'poster' + pv; poster.alt = names[k];
