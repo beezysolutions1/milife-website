@@ -121,11 +121,18 @@
   (function () {
     var bar = document.querySelector('.mobile-bar'); if (!bar || !('IntersectionObserver' in window)) return;
     var targets = [document.querySelector('.close'), document.querySelector('.footer')].filter(Boolean), vis = new Set();
+    /* on a phone held sideways the dock would sit over the 360° tour's own buttons, so it steps aside while the tour is in view */
+    var tour = document.getElementById('vtViewer'), short = window.matchMedia('(orientation: landscape) and (max-height: 500px)'), tourIn = false;
+    function sync() { bar.classList.toggle('is-tucked', vis.size > 0 || (tourIn && short.matches)); }
     var io2 = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) vis.add(x.target); else vis.delete(x.target); });
-      bar.classList.toggle('is-tucked', vis.size > 0);
+      sync();
     }, { threshold: 0.15 });
     targets.forEach(function (t) { io2.observe(t); });
+    if (tour) {
+      new IntersectionObserver(function (en) { tourIn = en[0].isIntersecting; sync(); }, { threshold: 0.4 }).observe(tour);
+      if (short.addEventListener) short.addEventListener('change', sync);
+    }
   })();
 
 
