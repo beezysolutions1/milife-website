@@ -31,6 +31,17 @@
     var big = !safe && hi[k] && !lo[k] && dpr >= 1.5 && ((document.getElementById('vtViewer') || {}).clientWidth || window.innerWidth) * dpr >= 2440 && window.matchMedia('(pointer: fine)').matches;
     return ['f', 'r', 'b', 'l', 'u', 'd'].map(function (x) { return 'images/360/' + k + '/' + (big ? 'vr/' : '') + x + '.jpg' + (ver[k] ? '?v=' + ver[k] : ''); });
   }
+  /* Tiled pyramid of each place (512 px WebP tiles, 3 levels): a light 512 px view appears at once, then only the
+     tiles in sight are fetched sharper. The whole-face JPEGs above stay for VR and the after-error fallback. */
+  function tiles(k) {
+    return { basePath: 'images/360/' + k + '/mr', path: '/%l/%s%y_%x', extension: 'webp' + (ver[k] ? '?v=' + ver[k] : ''),
+      tileResolution: 512, maxLevel: 3, cubeResolution: 2048 };
+  }
+  function tileUrls(k, lv) {
+    var t = tiles(k), n = 1 << (lv - 1), out = [];
+    'frblud'.split('').forEach(function (s) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) out.push(t.basePath + '/' + lv + '/' + s + y + '_' + x + '.' + t.extension); });
+    return out;
+  }
   /* bring the viewer into view with an eased glide (smooth-scroll engine on desktop, native smooth elsewhere) */
   function glideTo(el) {
     var head = document.getElementById('header'), off = head ? head.getBoundingClientRect().height + 12 : 0;
@@ -118,9 +129,16 @@
   function warm(k) {
     links[k].forEach(function (l) {
       if (warmed[l[0]]) return; warmed[l[0]] = true;
-      cube(l[0]).forEach(function (u) { var im = new Image(); im.crossOrigin = 'anonymous'; im.src = u; });
+      tileUrls(l[0], 1).forEach(fetchImg);
     });
+    /* once the visitor has had a moment in this place, also fetch the next places' mid-level tiles */
+    clearTimeout(warmT);
+    warmT = setTimeout(function () {
+      links[k].forEach(function (l) { if (warmed[l[0]] === 2) return; warmed[l[0]] = 2; tileUrls(l[0], 2).forEach(fetchImg); });
+    }, 4000);
   }
+  var warmT = 0;
+  function fetchImg(u) { var im = new Image(); im.crossOrigin = 'anonymous'; im.src = u; }
   /* names shown on arrival must never overlap: keep the ones nearest the centre, mute the rest */
   function unclash() {
     var v = root.getBoundingClientRect(), cx = v.left + v.width / 2, cy = v.top + v.height / 2, kept = [];
@@ -146,7 +164,8 @@
   function start(k) {
     if (viewer) { if (k !== viewer.getScene()) viewer.loadScene(k); mark(k); return; }
     var scenes = {};
-    keys.forEach(function (key) { scenes[key] = { type: 'cubemap', cubeMap: cube(key), hfov: 100, pitch: pitch[key], yaw: yaw[key], hotSpots: hotSpots(key) };
+    keys.forEach(function (key) { scenes[key] = safe ? { type: 'cubemap', cubeMap: cube(key) } : { type: 'multires', multiRes: tiles(key) };
+      scenes[key].hfov = 100; scenes[key].pitch = pitch[key]; scenes[key].yaw = yaw[key]; scenes[key].hotSpots = hotSpots(key);
       /* places only available as small originals: open wider and don't allow zooming into blur */
       if (lo[key]) { scenes[key].hfov = 112; scenes[key].minHfov = 92; scenes[key].maxHfov = 120; } });
     viewer = window.pannellum.viewer('vtPano', {
@@ -207,6 +226,11 @@
     });
   });
 
+  /* the first place's light tiles are fetched while the page is idle, so pressing play shows it at once */
+  function prime() { if (!viewer && !warmed[cur]) { warmed[cur] = true; tileUrls(cur, 1).forEach(fetchImg); } }
+  if (document.readyState === 'complete') setTimeout(prime, 1200); else window.addEventListener('load', function () { setTimeout(prime, 1200); });
+  root.addEventListener('pointerenter', prime);
+  root.addEventListener('touchstart', prime, { passive: true });
   document.getElementById('vtStart').addEventListener('click', function () { start(cur); });
   root.addEventListener('click', function (e) { if (!viewer && e.target.closest('.vt-poster')) start(cur); });
   document.getElementById('vtPrev').addEventListener('click', function () { step(-1); });
