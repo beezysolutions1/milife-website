@@ -204,6 +204,8 @@
     viewer.on('mousedown', quiet);
     viewer.on('touchstart', quiet);
     viewer.on('scenechange', quiet);
+    ['scenechange', 'mouseup', 'touchend'].forEach(function (ev) { viewer.on(ev, function () { setTimeout(gyroSync, 60); }); });
+    gyroSync();
     root.classList.add('is-live');
     stage.classList.add('is-live');
     hint(true);
@@ -232,7 +234,8 @@
   root.addEventListener('pointerenter', prime);
   root.addEventListener('touchstart', prime, { passive: true });
   document.getElementById('vtStart').addEventListener('click', function () { start(cur); });
-  root.addEventListener('click', function (e) { if (!viewer && e.target.closest('.vt-poster')) start(cur); });
+  /* on the opening screen, a tap anywhere on the photo (not on a button or link) starts the tour */
+  root.addEventListener('click', function (e) { if (!viewer && !vrOn && !e.target.closest('a, button, input, select, textarea, [role="button"]')) start(cur); });
   document.getElementById('vtPrev').addEventListener('click', function () { step(-1); });
   document.getElementById('vtNext').addEventListener('click', function () { step(1); });
   document.getElementById('vtIn').addEventListener('click', function () { if (viewer) viewer.setHfov(viewer.getHfov() - 15); });
@@ -251,16 +254,18 @@
     viewer.setHfov(viewer.getHfov() + (e.deltaY > 0 ? 6 : -6), false);
   }, { passive: false });
 
+  /* the button always shows the real state (the viewer turns motion off when the visitor drags, or after an error) */
+  function gyroSync() { if (gyroBtn) gyroBtn.setAttribute('aria-pressed', viewer && viewer.isOrientationActive() ? 'true' : 'false'); }
   /* Gyroscope: phones and tablets only */
   if ('DeviceOrientationEvent' in window && window.matchMedia('(hover: none)').matches) {
     gyroBtn.hidden = false;
     gyroBtn.addEventListener('click', function () {
       function on() {
         if (!viewer) start(cur);
-        var go = function () { viewer.startOrientation(); gyroBtn.setAttribute('aria-pressed', 'true'); };
+        var go = function () { viewer.startOrientation(); setTimeout(gyroSync, 400); };
         viewer.isLoaded() ? go() : viewer.on('load', function once() { viewer.off('load', once); go(); });
       }
-      if (viewer && viewer.isOrientationActive()) { viewer.stopOrientation(); gyroBtn.setAttribute('aria-pressed', 'false'); return; }
+      if (viewer && viewer.isOrientationActive()) { viewer.stopOrientation(); gyroSync(); return; }
       var DOE = window.DeviceOrientationEvent;
       if (typeof DOE.requestPermission === 'function') {
         DOE.requestPermission().then(function (s) { if (s === 'granted') on(); }).catch(function () {});
