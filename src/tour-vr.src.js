@@ -127,7 +127,7 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
     const lk = locKeys(w.cur), i = lk.indexOf(w.cur);
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = GOLD2; c.font = `600 30px ${fam}`;
-    c.fillText(loading ? L.loading : `${locs ? locLabel(locOf(w.cur)) + '  ·  ' : ''}${i + 1} / ${lk.length}`, W / 2, 70);
+    c.fillText(loading && !w.revealed ? L.loading : `${locs ? locLabel(locOf(w.cur)) + '  ·  ' : ''}${i + 1} / ${lk.length}`, W / 2, 70);
     c.fillStyle = INK; c.font = `600 60px ${serif}`;
     c.fillText(names[w.cur], W / 2, 142, 900);
     button(p, rtl ? 'next' : 'prev', 40, 60, 150, 150, rtl ? '›' : '‹', { font: `400 86px ${fam}` });
@@ -193,25 +193,57 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   function loadTex(url) {
     return new Promise((res, rej) => loader.load(url, t => { t.colorSpace = SRGBColorSpace; t.anisotropy = maxAniso; res(t); }, undefined, rej));
   }
-  async function show(k) {
-    const ticket = ++loading; w.cur = k; veilTarget = 1; dock.redraw(); if (places.mesh.visible) places.redraw();
-    hs.forEach(p => { p.mesh.visible = false; });
-    o.onScene && o.onScene(k);
-    const base = `${o.base}${k}/`;
-    const sets = cfg.hires && o.hi && o.hi[k] ? [`${base}vr/`, base] : [base];
-    let tex = null;
-    for (const d of sets) {
-      try { tex = await Promise.all('frbldu'.split('').map(f => loadTex(`${d}${f}.jpg${o.ver && o.ver[k] ? `?v=${o.ver[k]}` : ''}`))); break; } catch (e) {}
-    }
-    if (!tex) { if (ticket === loading) { loading = 0; dock.redraw(); } return; }
-    if (w.closed || ticket !== loading) { tex.forEach(t => t.dispose()); return; }
+  /* one face from its four 512 px tiles (tour tile level 2), drawn into a 1024 px texture */
+  function loadTiled(dir, f, v) {
+    const urls = [0, 1].flatMap(y => [0, 1].map(x => `${dir}mr/2/${f}${y}_${x}.webp${v}`));
+    return Promise.all(urls.map(u => new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = u; })))
+      .then(ims => {
+        const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d');
+        ims.forEach((im, i) => c.drawImage(im, (i % 2) * 512, (i >> 1) * 512));
+        const t = new CanvasTexture(cv); t.colorSpace = SRGBColorSpace; t.anisotropy = maxAniso; return t;
+      });
+  }
+  function apply(tex) {
     'frbldu'.split('').forEach((f, i) => {
       const m = faces[f].material; if (m.map) m.map.dispose();
       m.map = tex[i]; m.color.set(0xffffff); m.needsUpdate = true;
     });
-    if (o.yaw) pano.rotation.y = yawNow() + (o.yaw[k] || 0) * Math.PI / 180;   // open facing the place's start view
-    setArrows(k);
-    loading = 0; veilTarget = 0; dock.redraw();
+  }
+  async function show(k) {
+    const ticket = ++loading; w.cur = k; veilTarget = 1; dock.redraw(); if (places.mesh.visible) places.redraw();
+    hs.forEach(p => { p.mesh.visible = false; });
+    o.onScene && o.onScene(k);
+    const base = `${o.base}${k}/`, v = o.ver && o.ver[k] ? `?v=${o.ver[k]}` : '';
+    const stale = () => w.closed || ticket !== loading;
+    let shown = false; w.revealed = false;
+    const reveal = () => {   // first picture of this place is up: face it the right way, show arrows, lift the veil
+      if (o.yaw) pano.rotation.y = yawNow() + (o.yaw[k] || 0) * Math.PI / 180;   // open facing the place's start view
+      setArrows(k); veilTarget = 0; shown = true; w.revealed = true; dock.redraw();
+    };
+    /* 1. the light 512 px tiles (usually already fetched by the flat tour) so the place appears at once */
+    if (o.tiles) {
+      try {
+        const quick = await Promise.all('frbldu'.split('').map(f => loadTex(`${base}mr/1/${f}0_0.webp${v}`)));
+        if (stale()) { quick.forEach(t => t.dispose()); return; }
+        apply(quick); reveal();
+      } catch (e) {}
+    }
+    /* 2. the sharp set: phones 1024 px per face (finer than half a phone screen can show), headsets the full photos */
+    let tex = null;
+    if (o.tiles && cfg.faceRes === 1024) {
+      try { tex = await Promise.all('frbldu'.split('').map(f => loadTiled(base, f, v))); } catch (e) {}
+    }
+    if (!tex) {
+      const sets = cfg.hires && o.hi && o.hi[k] ? [`${base}vr/`, base] : [base];
+      for (const d of sets) {
+        try { tex = await Promise.all('frbldu'.split('').map(f => loadTex(`${d}${f}.jpg${v}`))); break; } catch (e) {}
+      }
+    }
+    if (!tex) { if (ticket === loading) { loading = 0; if (!shown) veilTarget = 0; dock.redraw(); } return; }
+    if (stale()) { tex.forEach(t => t.dispose()); return; }
+    apply(tex);
+    if (!shown) reveal();
+    loading = 0; dock.redraw();
   }
   function step(d) { const lk = locKeys(w.cur); show(lk[(lk.indexOf(w.cur) + d + lk.length) % lk.length]); }
   w.step = (d) => step(rtl ? -d : d);   // thumbstick: right = the arrow on the right
@@ -391,7 +423,7 @@ export async function enterCardboard(o) {
   eyeL.position.x = -0.032; eyeR.position.x = 0.032; head.add(eyeL, eyeR);
 
   let done = false;
-  const w = createWorld(o, renderer, () => head, () => leave(), fonts, { hires: false, placesDist: 1.7 });
+  const w = createWorld(o, renderer, () => head, () => leave(), fonts, { hires: false, faceRes: 1024, placesDist: 1.7 });
   w.scene.add(head);
 
   /* head orientation from the phone's motion sensors (or drag where there are none) */

@@ -206,6 +206,7 @@
     viewer.on('scenechange', quiet);
     root.classList.add('is-live');
     stage.classList.add('is-live');
+    stage.dispatchEvent(new Event('vt-live'));
     hint(true);
     viewer.on('mousedown', function () { hint(false); });
     viewer.on('touchstart', function () { hint(false); });
@@ -283,7 +284,13 @@
         vrMode = 'xr'; vrBtn.hidden = false;
         vrMod = import('./tour-vr.js' + VER);
         vrMod.catch(function () { vrBtn.hidden = true; });
-      } else if (canCardboard()) { vrMode = 'cb'; vrBtn.hidden = false; }
+      } else if (canCardboard()) {
+        vrMode = 'cb'; vrBtn.hidden = false;
+        var early = function () { if (!vrMod) { vrMod = import('./tour-vr.js' + VER); vrMod.catch(function () { vrMod = null; }); } };
+        vrBtn.addEventListener('pointerdown', early);
+        var v2 = document.getElementById('vtVR2'); if (v2) v2.addEventListener('pointerdown', early);
+        stage.addEventListener('vt-live', function () { setTimeout(early, 5000); }, { once: true });
+      }
     });
     /* on the opening screen, VR is offered next to "Begin the tour" */
     var vr2 = document.getElementById('vtVR2');
@@ -310,22 +317,26 @@
       });
       vrOn = true;
       vrBtn.setAttribute('aria-pressed', 'true');
+      /* a phone can't comfortably hold two 3D views: the flat tour steps aside while VR runs and comes back after */
+      var wasLive = !!viewer;
+      if (vrMode === 'cb' && viewer) { try { viewer.destroy(); } catch (e) {} viewer = null; document.getElementById('vtPano').innerHTML = ''; }
       var d = vrBtn.dataset;
       Promise.all([vrMod].concat(waits)).then(function (r) {
         var opts = {
-          keys: keys, names: names, hi: hi, ver: Object.keys(ver).reduce(function (m, x) { if (ver[x]) m[x] = ver[x]; return m; }, {}), groups: groups, start: cur, base: 'images/360/',
+          keys: keys, names: names, hi: hi, tiles: true, ver: Object.keys(ver).reduce(function (m, x) { if (ver[x]) m[x] = ver[x]; return m; }, {}), groups: groups, start: cur, base: 'images/360/',
           loc: loc, yaw: yaw, links: links, locs: locBtns.map(function (b) { var l = b.getAttribute('data-loc'); return { id: l, label: locNames[l] || l }; }),
           lang: (document.documentElement.lang || 'en').slice(0, 2),
           labels: { all: d.all, exit: d.exit, close: d.close, loading: d.loading, rotate: d.rotate, put: d.put },
           onScene: function (k) { mark(k); },
           onEnd: function (k) {
             vrOn = false; vrBtn.setAttribute('aria-pressed', 'false');
-            if (viewer) start(k); else mark(k);
+            if (viewer || wasLive) start(k); else mark(k);
           }
         };
         return vrMode === 'xr' ? r[0].enterVR(opts) : r[0].enterCardboard(opts);
       }).catch(function (err) {
         vrOn = false; vrBtn.setAttribute('aria-pressed', 'false');
+        if (wasLive && !viewer) start(cur);
         if (window.console) console.warn('VR could not start', err);
       });
     });

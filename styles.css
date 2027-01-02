@@ -3224,3 +3224,6 @@ html[lang="ar"] .vt--cine .vt-th-t { font-family: "Cairo", var(--sans); font-siz
 
 /* touch screens: campus switch in the 360° tour gets a full finger-size target */
 @media (pointer: coarse) { .vt--cine .vt-loc { min-height: 44px; } }
+
+/* phone VR: the opening tip sits under the close button, clear of the in-view panel at the bottom */
+.vt-cb .vt-cb-tip { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 64px); }
