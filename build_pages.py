@@ -989,7 +989,10 @@ def therapy_pages(src, lang):
         img = THERAPY_IMG.get(slug, "ay-2-1000")
         self_f, other_f = f"therapy-{slug}{sfx}.html", f'therapy-{slug}{"-ar" if lang == "en" else ""}.html'
         header = header0.replace(f'class="ls-opt" href="{other_home}"', f'class="ls-opt" href="{other_f}"')
-        wa = "https://wa.me/919526360000?text=" + ("Hello%20Milife%20Medicity%2C%20I%20would%20like%20to%20ask%20about%20" + name.replace(" ", "%20").replace("&", "%26") if k == 0 else "")
+        hello = (f"Hello Milife Medicity, I would like to ask about {name}." if lang == "en"
+                 else f"مرحبًا ماي لايف مدسيتي، أرغب في الاستفسار عن {name}.")
+        from urllib.parse import quote
+        wa = "https://wa.me/919526360000?text=" + quote(hello)
         main = f"""  <section class="ip-hero ph-hero" style="--hero-img:url(images/{img}.webp)" aria-labelledby="ip-title">
     <div class="wrap"><div>
       <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="{home}">{t["home"]}</a><span aria-hidden="true">/</span>{crumb_mid}<span aria-current="page">{e(name)}</span></nav>
