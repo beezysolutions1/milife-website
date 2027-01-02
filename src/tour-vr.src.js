@@ -1,6 +1,5 @@
 /* Milife 360° tour: VR modes.
    - enterVR():        immersive WebXR for headsets (Meta Quest, Pico, Apple Vision Pro)
-   - enterCardboard(): split-screen stereo for phones in a Cardboard-style viewer (iPhone, Android)
    Source file: bundled with esbuild into /tour-vr.js (see build_vr.sh). Loaded on demand by tour.js. */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, PlaneGeometry, SphereGeometry, RingGeometry,
@@ -193,16 +192,6 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
   function loadTex(url) {
     return new Promise((res, rej) => loader.load(url, t => { t.colorSpace = SRGBColorSpace; t.anisotropy = maxAniso; res(t); }, undefined, rej));
   }
-  /* one face from its four 512 px tiles (tour tile level 2), drawn into a 1024 px texture */
-  function loadTiled(dir, f, v) {
-    const urls = [0, 1].flatMap(y => [0, 1].map(x => `${dir}mr/2/${f}${y}_${x}.webp${v}`));
-    return Promise.all(urls.map(u => new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = u; })))
-      .then(ims => {
-        const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c = cv.getContext('2d');
-        ims.forEach((im, i) => c.drawImage(im, (i % 2) * 512, (i >> 1) * 512));
-        const t = new CanvasTexture(cv); t.colorSpace = SRGBColorSpace; t.anisotropy = maxAniso; return t;
-      });
-  }
   function apply(tex) {
     'frbldu'.split('').forEach((f, i) => {
       const m = faces[f].material; if (m.map) m.map.dispose();
@@ -228,16 +217,11 @@ function createWorld(o, renderer, head, exit, fonts, cfg) {
         apply(quick); reveal();
       } catch (e) {}
     }
-    /* 2. the sharp set: phones 1024 px per face (finer than half a phone screen can show), headsets the full photos */
+    /* 2. the sharp set: the full photos */
     let tex = null;
-    if (o.tiles && cfg.faceRes === 1024) {
-      try { tex = await Promise.all('frbldu'.split('').map(f => loadTiled(base, f, v))); } catch (e) {}
-    }
-    if (!tex) {
-      const sets = cfg.hires && o.hi && o.hi[k] ? [`${base}vr/`, base] : [base];
-      for (const d of sets) {
-        try { tex = await Promise.all('frbldu'.split('').map(f => loadTex(`${d}${f}.jpg${v}`))); break; } catch (e) {}
-      }
+    const sets = cfg.hires && o.hi && o.hi[k] ? [`${base}vr/`, base] : [base];
+    for (const d of sets) {
+      try { tex = await Promise.all('frbldu'.split('').map(f => loadTex(`${d}${f}.jpg${v}`))); break; } catch (e) {}
     }
     if (!tex) { if (ticket === loading) { loading = 0; if (!shown) veilTarget = 0; dock.redraw(); } return; }
     if (stale()) { tex.forEach(t => t.dispose()); return; }
@@ -397,129 +381,4 @@ export async function enterVR(o) {
   });
   w.start();
   return session;
-}
-
-/* =================== 2. Phones: Cardboard-style split screen =================== */
-export async function enterCardboard(o) {
-  const rtl = o.lang === 'ar', L = o.labels;
-  const fonts = await loadFonts(rtl);
-
-  /* full-viewport layer above the page */
-  const box = document.createElement('div');
-  box.className = 'vt-cb'; box.setAttribute('dir', rtl ? 'rtl' : 'ltr');
-  box.innerHTML = `<div class="vt-cb-mid" aria-hidden="true"></div>
-    <button type="button" class="vt-cb-x" aria-label="${L.exit}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <p class="vt-cb-tip" role="status"><span class="vt-cb-rot">${L.rotate}</span><span class="vt-cb-put">${L.put}</span></p>`;
-  document.body.appendChild(box);
-  document.documentElement.classList.add('vt-lock');
-
-  const renderer = new WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = SRGBColorSpace;
-  box.prepend(renderer.domElement);
-
-  const head = new PerspectiveCamera(75, 1, 0.05, 200);
-  const eyeL = new PerspectiveCamera(90, 1, 0.05, 200), eyeR = eyeL.clone();
-  eyeL.position.x = -0.032; eyeR.position.x = 0.032; head.add(eyeL, eyeR);
-
-  let done = false;
-  const w = createWorld(o, renderer, () => head, () => leave(), fonts, { hires: false, faceRes: 1024, placesDist: 1.7 });
-  w.scene.add(head);
-
-  /* head orientation from the phone's motion sensors (or drag where there are none) */
-  const zee = new Vector3(0, 0, 1), eu = new Euler(), q0 = new Quaternion(), q1 = new Quaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2);
-  const qDev = new Quaternion(), qYaw = new Quaternion();
-  let sensor = null, yaw0 = null, dragYaw = 0, dragPitch = 0;
-  const screenAngle = () => (screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : (window.orientation || 0)) * Math.PI / 180;
-  function onOrient(e) {
-    if (e.alpha == null && e.beta == null) return;
-    sensor = e;
-  }
-  window.addEventListener('deviceorientation', onOrient);
-  function poseFromSensor() {
-    const d = Math.PI / 180;
-    eu.set((sensor.beta || 0) * d, (sensor.alpha || 0) * d, -(sensor.gamma || 0) * d, 'YXZ');
-    qDev.setFromEuler(eu).multiply(q1).multiply(q0.setFromAxisAngle(zee, -screenAngle()));
-    if (yaw0 === null) {   // start facing the same way as the flat tour's opening view
-      const f = new Vector3(0, 0, -1).applyQuaternion(qDev); yaw0 = Math.atan2(-f.x, -f.z);
-    }
-    qYaw.setFromAxisAngle(new Vector3(0, 1, 0), -yaw0);
-    head.quaternion.copy(qYaw).multiply(qDev);
-  }
-
-  /* touch: a tap (or the viewer's button) selects what the reticle is on; a drag looks around without sensors */
-  let tStart = null;
-  const cv = renderer.domElement;
-  cv.addEventListener('pointerdown', e => { tStart = { x: e.clientX, y: e.clientY, yaw: dragYaw, pitch: dragPitch, moved: false }; });
-  cv.addEventListener('pointermove', e => {
-    if (!tStart) return;
-    const dx = e.clientX - tStart.x, dy = e.clientY - tStart.y;
-    if (Math.hypot(dx, dy) > 10) tStart.moved = true;
-    if (!sensor && tStart.moved) {
-      dragYaw = tStart.yaw + dx * 0.005; dragPitch = Math.max(-1.45, Math.min(1.45, tStart.pitch + dy * 0.005));
-    }
-  });
-  cv.addEventListener('pointerup', () => { if (tStart && !tStart.moved) w.tapGaze(); tStart = null; });
-  box.querySelector('.vt-cb-x').addEventListener('click', () => leave());
-
-  /* keep the screen awake, try landscape lock (Android, in full screen) */
-  let wake = null;
-  try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) {}
-  try { if (document.fullscreenElement && screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) {}
-
-  /* phone back button leaves VR */
-  history.pushState({ vtcb: 1 }, '');
-  const onPop = () => leave(true);
-  window.addEventListener('popstate', onPop);
-
-  function size() {
-    const W = window.innerWidth, H = window.innerHeight;
-    renderer.setSize(W, H, false);
-    box.classList.toggle('is-portrait', H > W);
-  }
-  size();
-  window.addEventListener('resize', size);
-  setTimeout(() => box.classList.add('tip-done'), 5000);
-
-  let last = performance.now();
-  renderer.setAnimationLoop(() => {
-    const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (sensor) poseFromSensor();
-    else head.quaternion.setFromEuler(eu.set(dragPitch, dragYaw, 0, 'YXZ'));
-    head.updateMatrixWorld(true);
-    w.update(dt, {}, true);
-    const W = cv.width, H = cv.height, stereo = W > H;
-    if (stereo) {
-      renderer.setScissorTest(true);
-      [[eyeL, 0], [eyeR, W / 2]].forEach(([eye, x]) => {
-        eye.aspect = (W / 2) / H; eye.updateProjectionMatrix();
-        const pr = renderer.getPixelRatio();
-        renderer.setViewport(x / pr, 0, W / 2 / pr, H / pr); renderer.setScissor(x / pr, 0, W / 2 / pr, H / pr);
-        renderer.render(w.scene, eye);
-      });
-      renderer.setScissorTest(false);
-    } else {   // portrait: one view, with a hint to turn the phone
-      const pr = renderer.getPixelRatio();
-      renderer.setViewport(0, 0, W / pr, H / pr);
-      head.aspect = W / H; head.updateProjectionMatrix();
-      renderer.render(w.scene, head);
-    }
-  });
-
-  function leave(fromPop) {
-    if (done) return; done = true;
-    renderer.setAnimationLoop(null);
-    window.removeEventListener('deviceorientation', onOrient);
-    window.removeEventListener('resize', size);
-    window.removeEventListener('popstate', onPop);
-    if (!fromPop && history.state && history.state.vtcb) history.back();
-    try { if (wake) wake.release(); } catch (e) {}
-    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
-    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
-    w.dispose(); renderer.dispose(); box.remove();
-    document.documentElement.classList.remove('vt-lock');
-    o.onEnd && o.onEnd(w.cur);
-  }
-  w.start();
-  return { leave };
 }

@@ -486,7 +486,7 @@ def inner_pages(src, lang):
               <span class="vt-sep" aria-hidden="true"></span><button type="button" class="vt-btn vt-only-live vt-zoom" id="vtOut" aria-label="{L["out"]}">{ic('<path d="M5 12h14"/>')}</button>
               <button type="button" class="vt-btn vt-only-live vt-zoom" id="vtIn" aria-label="{L["in"]}">{ic('<path d="M12 5v14M5 12h14"/>')}</button>
               <button type="button" class="vt-btn" id="vtGyro" aria-pressed="false" aria-label="{L["gyro"]}" hidden>{ic('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>')}</button>
-              <button type="button" class="vt-btn vt-btn--vr" id="vtVR" data-all="{L["vr_all"]}" data-exit="{L["vr_exit"]}" data-close="{L["vr_close"]}" data-loading="{L["vr_loading"]}" data-rotate="{L["vr_rotate"]}" data-put="{L["vr_put"]}" aria-label="{L["vr"]}" hidden>{ic('<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.9-2.6a1.7 1.7 0 0 0-2.8 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/>')}<span class="vt-vr-l">{L["vr"]}</span><span class="vt-vr-s" aria-hidden="true">VR</span></button>
+              <button type="button" class="vt-btn vt-btn--vr" id="vtVR" data-all="{L["vr_all"]}" data-exit="{L["vr_exit"]}" data-close="{L["vr_close"]}" data-loading="{L["vr_loading"]}" aria-label="{L["vr"]}" hidden>{ic('<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h13A2.5 2.5 0 0 1 21 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-3.2l-1.9-2.6a1.7 1.7 0 0 0-2.8 0L8.7 17H5.5A2.5 2.5 0 0 1 3 14.5z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/>')}<span class="vt-vr-l">{L["vr"]}</span><span class="vt-vr-s" aria-hidden="true">VR</span></button>
               <button type="button" class="vt-btn" id="vtFull" aria-pressed="false" aria-label="{L["full"]}">{ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>
             </div>
           </div>
@@ -616,14 +616,12 @@ TOUR_LBL = {
                gyro="Look around by moving your phone", full="Full screen",
                hint="Drag to look around, and follow the arrows to walk through.", places="places", places_l="Places", campus="Choose a campus", explore="Explore every space", explore_k="All places", go="Go to",
                teaser="Walk through Milife in 360°", open="Start the virtual tour",
-               vr="Enter VR", vr_all="All places", vr_exit="Exit VR", vr_close="Close", vr_loading="Loading…",
-               vr_rotate="Turn your phone sideways to use a VR viewer", vr_put="Place your phone in your VR viewer. Look at a button for a moment, or tap, to choose it."),
+               vr="Enter VR", vr_all="All places", vr_exit="Exit VR", vr_close="Close", vr_loading="Loading…"),
     "ar": dict(start="ابدأ الجولة", kicker="جولة افتراضية 360°", now="تشاهد الآن", prev="المنظر السابق", next="المنظر التالي", out="تصغير", **{"in": "تكبير"},
                gyro="انظر حولك بتحريك هاتفك", full="ملء الشاشة",
                hint="اسحب للنظر حولك، واتبع الأسهم للتجوّل في المكان.", places="مكانًا", places_l="الأماكن", campus="اختر الحرم", explore="استكشف كل الأماكن", explore_k="كل الأماكن", go="انتقل إلى",
                teaser="تجوّل في ماي لايف بزاوية 360°", open="ابدأ الجولة الافتراضية",
-               vr="الواقع الافتراضي", vr_all="كل الأماكن", vr_exit="خروج", vr_close="إغلاق", vr_loading="جارٍ التحميل…",
-               vr_rotate="أدر هاتفك أفقيًا لاستخدام نظارة الواقع الافتراضي", vr_put="ضع هاتفك في نظارة الواقع الافتراضي. انظر إلى الزر لحظة، أو اضغط، لاختياره."),
+               vr="الواقع الافتراضي", vr_all="كل الأماكن", vr_exit="خروج", vr_close="إغلاق", vr_loading="جارٍ التحميل…"),
 }
 
 
